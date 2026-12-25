@@ -48,8 +48,12 @@
   .pen-hand .pen-cross{--key:max(54px,min(28vw,calc((100dvh - 238px)/3)))}
 }
 @media(orientation:landscape) and (max-height:500px){
-  .pen-hand:has(.pen-cross){grid-template-columns:1fr auto;max-width:none;align-items:center}
-  .pen-hand:has(.pen-cross)>b{font-size:14px}
-  .pen-hand .pen-cross{--key:max(50px,min(17vw,calc((100dvh - 112px)/3)));grid-column:2;grid-row:1/4}
+  /* One- and two-key roles also need their controls beside the clue on short screens. */
+  .pen-hand:has(.pen-pad){grid-template-columns:1fr 52%;max-width:none;align-items:center}
+  .pen-hand:has(.pen-pad)>b{font-size:14px}
+  .pen-hand:has(.pen-pad:not(.pen-cross)) .pen-team{display:block;width:fit-content;margin:0 auto 4px}
+  .pen-hand .pen-pad{grid-column:2;grid-row:1/4}
+  .pen-hand:has(.pen-cross){grid-template-columns:1fr auto}
+  .pen-hand .pen-cross{--key:max(50px,min(17vw,calc((100dvh - 112px)/3)))}
   .pen-hand .pen-cross button:not(:only-child){font-size:12px;border-radius:12px}
 }
