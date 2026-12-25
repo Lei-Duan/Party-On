@@ -4,6 +4,7 @@ const songGame = (() => {
   const trial = () => !!Party.trial?.();
   const team = () => trial()?0:turn%2;
   const lastTurn = () => trial()?1:3;
+  const firstPair = () => !trial() && turn===1;
   const roundNumber = () => trial()?turn+1:Math.floor(turn/2)+1;
   const teamName = () => trial()?'试测队':team() ? '蓝队' : '红队';
   const label = i => i===0 ? '首唱' : i===seats.length-1 ? '猜手' : '接唱';
@@ -84,7 +85,8 @@ const songGame = (() => {
   function standing() {
     if (!root || trial()) return null;
     const judged=judgedTurns();
-    return {rounds:Math.floor(judged/2),raw:paired.slice(),pending:judged%2===1};
+    // A completed pair can finish the match until the GM opts into the next pair.
+    return {rounds:Math.floor(judged/2),raw:paired.slice(),pending:judged%2===1,early:judged<roundNumber()*2};
   }
 
   function rosterIds(reserved=phase==='check') {
@@ -496,7 +498,16 @@ const songGame = (() => {
       phase = 'reveal';
       protectAnswer();
     } else if (phase === 'reveal' && (matched===null?['yes','no'].includes(op):op==='next')) {
-      if(matched===null)award(op==='yes');
+      if(matched===null){
+        matched=op==='yes';
+        award(matched);
+        // Pause at the same decision as a phone submission. Unsubmitted picks are not an oral answer.
+        if(firstPair()){
+          picks=[];
+          protectAnswer();
+          return publish();
+        }
+      }
       if (turn < lastTurn()) { turn++; return newQuestion(); }
       phase = 'done';
     } else return;
@@ -611,17 +622,18 @@ const songGame = (() => {
       tag = demo ? '试跑判分' : '原曲揭晓';
       heading = esc(target.title);
       hint = (target.artist ? esc(target.artist) + '　·　' : '') + '房主判定本题正误，' +
-        (turn===lastTurn() ? '本题结束后查看成绩。' : trial()?'下一题两人换位。':'下一题换' + (team() ? '红队' : '蓝队') + '。');
+        (turn===lastTurn() ? '本题结束后查看成绩。' : trial()?'下一题两人换位。':firstPair()?'判分后完成第一轮。':'下一题换蓝队。');
       if(matched===null)buttons = action('no','没猜中') + action('yes','猜中 ＋1',true,true);
       else {
         tag=matched?'命中原曲　·　'+teamName()+' ＋1':'未命中　·　本题 0 分';
-        hint=name(index)+' 选了 '+picks.map(i=>'《'+esc(options[i])+'》').join('、');
-        buttons=action('next',turn===lastTurn()?'查看成绩':'下一题',true,true);
+        hint=picks.length?name(index)+' 选了 '+picks.map(i=>'《'+esc(options[i])+'》').join('、'):'房主已判定口答';
+        if(firstPair())hint+='。红蓝各答一题，点右上角「结束并入榜」，或加赛一轮。';
+        buttons=action('next',firstPair()?'继续加赛':turn===lastTurn()?'查看成绩':'下一题',true,!firstPair());
       }
     } else {
       tag = '红蓝已完成 2 轮';
       heading = shown[0]===shown[1] ? '平局' : (shown[0]>shown[1]?'红队':'蓝队')+'获胜';
-      hint = '红队 ' + shown[0] + ' 分　/　蓝队 ' + shown[1] + ' 分。点右上角「结算」，本场按累计比分分 10 分。';
+      hint = '红队 ' + shown[0] + ' 分　/　蓝队 ' + shown[1] + ' 分。点右上角「结束并入榜」。';
     }
     if(trial()&&phase==='done'){
       tag='双人试测结束';heading='猜中 '+shown[0]+' / 2 题';hint='试测不计入总榜。点「退出试测」返回大厅。';
@@ -656,7 +668,7 @@ const songGame = (() => {
       }).join('')+'</aside>':'';
     const playingClip = phase==='memory' ? target : distractors[index];
     const onStage = meter;
-    const board=phase==='guess' || (phase==='reveal' && matched!==null);
+    const board=phase==='guess' || (phase==='reveal' && matched!==null && picks.length>0);
     let screen=board?choiceBoard(phase==='reveal'):'';
     if (onStage) {
       const memory=phase==='memory';
@@ -674,7 +686,7 @@ const songGame = (() => {
     root.innerHTML =
       '<div class="broadcast'+(board?' song-projector':'')+'"><div class="linehead"><b class="song-'+(team()?'blue':'red')+'">'+
       (phase==='done'?'全场结束':teamName()+'　/　第 '+roundNumber()+' 题')+
-      '　·　A 歌 B 调 2.0</b><span>'+(demo?'无声试跑　·　':'大屏静音　·　')+(trial()?'试测队 '+shown[0]+' 分':'红 '+shown[0]+'　蓝 '+shown[1]+'　·　已完成 '+standing().rounds+' 轮')+'</span></div>'+
+      '　·　A 歌 B 调 2.0</b><span>'+(demo?'无声试跑　·　':'大屏静音　·　')+(trial()?'试测队 '+shown[0]+' 分':'局内分　红 '+shown[0]+'　蓝 '+shown[1]+'　·　已完成 '+standing().rounds+' 轮')+'</span></div>'+
       '<div class="relayview'+(onStage?' song-onstage':'')+'">'+(!board && !onStage && typeof art==='function'?'<div>'+art(1)+'</div>':'')+
       '<section><small>'+tag+'</small><h2>'+heading+'</h2><p>'+hint+'</p></section>'+
       (phase==='guess'?'<b class="song-status" aria-live="polite"></b>':'')+'</div>'+screen+
@@ -682,7 +694,7 @@ const songGame = (() => {
       '</div>'+(sortable?'<div class="song-sort">'+(picked?'已选 '+esc(player(picked).name)+'，点目标棒次移到那里，再点本人取消。':'拖动整张卡调整棒次，或先点姓名、再点目标位置。')+'</div><span class="song-moving" hidden></span>':'')+
       (phase==='done'?'':'<div class="song-seats">'+seatsHtml+vacant+'</div>')+
       standby+(buttons?'<div class="song-actions">'+buttons+'</div>':'')+
-      (phase==='check'?'<p class="song-rule">'+rule+(trial()?'':' 每队 2 题，猜中得 1 分。红蓝各答一题算一轮。')+'也可点「换人」切换队员。</p>':'');
+      (phase==='check'?'<p class="song-rule">'+rule+(trial()?'':' 猜中得 1 分。红蓝各答一题算一轮，可加赛一轮。')+'也可点「换人」切换队员。</p>':'');
     if (drag?.moved) showDrag();
     if (armAt>Date.now()) {
       for(const button of root.querySelectorAll('[data-song=reveal],[data-song=yes],[data-song=no],[data-song=next]')) button.disabled=true;
