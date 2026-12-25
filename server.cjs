@@ -162,5 +162,5 @@ module.exports={createParty};
 if(require.main===module){
  const online=require('./online.cjs').optionsFromEnv(process.env);
  const app=createParty({online,port:Number(process.env.PORT||4286)});
- app.start().then(()=>console.log(online?'Online room listening':'Game Night  http://127.0.0.1:'+app.server.address().port)).catch(e=>{console.error(e);process.exit(1)});
+ app.start().then(()=>console.log(online?'Online room listening':'party-on  http://127.0.0.1:'+app.server.address().port)).catch(e=>{console.error(e);process.exit(1)});
 }

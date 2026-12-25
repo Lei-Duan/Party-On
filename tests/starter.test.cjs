@@ -29,3 +29,13 @@ test('fresh install has real tracks, timed words and an audible relay as the fir
   await page.waitForSelector('#song-host');
   assert.doesNotMatch(await page.innerText('#song-host'),/模拟|无声|试跑/);
 });
+
+test('inventory keeps the import state of the personal library',t=>{
+  const fs=require('node:fs'),path=require('node:path');
+  const dir=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'party-user-'));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const info={stopped:false,entries:[{id:'GN001',status:'missing'}]};
+  fs.writeFileSync(path.join(dir,'inventory.json'),JSON.stringify(info));
+  const store=require('../storage.cjs').createStore(dir);
+  assert.deepEqual(store.inventory(),info);
+});

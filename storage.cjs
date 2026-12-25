@@ -40,11 +40,12 @@ function createStore(dir=path.join(__dirname,'media'),starter=null){
   return starter && custom.length<24 ? [[dir,custom],[starter,files(starter)]] : [[dir,custom]];
  }
  function inventory(){
-  const entries=folders().flatMap(([folder])=>{
+  // Keep local import metadata (e.g. stopped) even when supplementing a short library.
+  const lists=folders().map(([folder])=>{
    const index=path.join(folder,'inventory.json');
-   return fs.existsSync(index)?JSON.parse(fs.readFileSync(index,'utf8')).entries||[]:[];
+   return fs.existsSync(index)?JSON.parse(fs.readFileSync(index,'utf8')):{entries:[]};
   });
-  return {entries};
+  return {...lists[0],entries:lists.flatMap(list=>list.entries||[])};
  }
  function catalog(ip){
   for(const [token,item] of tickets)if(item.until<Date.now())tickets.delete(token);

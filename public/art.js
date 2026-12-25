@@ -39,5 +39,5 @@ if(i===6)a+=gr(280,166,1,rr(-171,-99,342,202,redC,20,ink,6)+rr(-153,-78,306,136,
 return svg(560,332,a)}
 const gift=svg(84,84,gr(43,47,1.15,present(0,0,1,blueC,gold,-9))+st(71,12,8,'#e34233'));
 const symbol=(i=0)=>'<i class="shape '+(i?'bl':'')+'">'+(i?'▲':'●')+'</i>';
-const logo=()=>'<div class="logo">'+gift+'<div>今晚开局<small>GAME NIGHT</small></div></div>';
+const logo=()=>'<div class="logo">'+gift+'<div>今晚开局<small>party-on</small></div></div>';
 const qr=()=>svg(25,25,rr(0,0,25,25,white)+loops(21,a=>loops(21,b=>{if((a<8&&(b<8||b>12))||(a>12&&b<8))return '';return (a*a*3+b*43+a*b*7+Math.floor(b/2)+a)%13<6?rr(a+2,b+2,1,1,ink):''}))+[[2,2],[16,2],[2,16]].map(([a,b])=>rr(a,b,7,7,ink)+rr(a+1,b+1,5,5,white)+rr(a+2,b+2,3,3,ink)).join(''));

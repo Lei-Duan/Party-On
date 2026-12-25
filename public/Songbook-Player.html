@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<title>今晚开局 · A 歌 B 调 2.0 · 随身听</title>
+<title>party-on · 今晚开局 · A 歌 B 调 2.0 · 随身听</title>
 <style>
 *{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body,button,select,input{font-family:'Avenir Next','PingFang SC','Microsoft YaHei',sans-serif;color:#1c1917}body{background:#f5f3ec;font-weight:530}button,input,select{font-size:15px;font-weight:650}button,select{cursor:pointer}button,input,select{border:1.5px solid #beb9ad;background:#fffdf8;border-radius:7px;padding:10px 14px}button:not(:disabled):hover{border-color:#1c1917;box-shadow:0 2px #1c1917}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #5b96ff;outline-offset:2px}button:disabled{opacity:.43;cursor:default}button.solid{background:#1c1917;color:#fffaf0;border-color:#1c1917}.red{background:#cc3724;color:#fff;border-color:#bc2f21}header{background:#1c1917;color:#fffdf8}.bar,main{max-width:1410px;width:94%;margin:auto}.bar,.logo,.line,.tools,.fileops,.player,.call,.tabs,footer,.caption,.row,.miniopt,.topline,.steps{display:flex;align-items:center;gap:10px;justify-content:space-between}.bar{height:72px}.logo{font-size:20px;font-weight:850;letter-spacing:1px;gap:9px}.logo svg{width:43px;height:45px}.logo small{letter-spacing:2px;color:#c3b8a8;font-size:10px;display:block}.bar>b{font-size:14px;color:#d5cebf}.bar .fileops button{background:#393530;color:white;border-color:#635e58;font-size:14px}
 main{padding:24px 0 36px}h1{font-size:29px;line-height:1.38;margin-bottom:3px}p{line-height:1.65;color:#655e54;font-size:15px}h2{font-size:22px;line-height:1.3}h3{font-size:18px}small{font-size:13px}button{white-space:nowrap}.layout{display:grid;grid-template-columns:1.08fr 1fr;align-items:start;gap:23px;margin:22px 0}.panel{min-width:0;background:#fffdf8;border:1.5px solid #dad5c9;border-radius:12px;overflow:hidden}.tools{padding:16px 17px 12px;gap:10px;flex-wrap:wrap}.tools input{flex:1;width:100%;min-width:170px;background:#f5f2ea}.tools select{max-width:48%;font-size:14px}.caption{font-size:13px;padding:0 18px 12px;color:#726c62}.caption b{color:#2353a3}.list{height:615px;overflow:auto;border-top:1px solid #ded8cb;scrollbar-color:#b9b09f #f6f4ec;scrollbar-width:thin}.row{cursor:pointer;height:62px;border:0;border-radius:0;background:#fffdf8;width:100%;text-align:left;padding:0 17px;border-bottom:1px solid #e6e2d9;gap:14px;white-space:normal}.row:not(:disabled):hover{background:#f0ebde;box-shadow:none;border-color:#e6e2d9}.row i{font-weight:650;color:#867d72;text-align:center;min-width:25px;font-style:normal;font-size:13px}.row .track{min-width:0;flex:1}.track b,.track small{display:block;line-height:1.42;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track b{font-size:17px}.track small{color:#736a5e;font-size:13px;font-weight:500}.row .badge{background:#eee9de;border-radius:4px;padding:4px 8px;font-size:12px;white-space:nowrap;color:#6e6356}.badge.linked{background:#f8d884;color:#3e2a15}.badge.matched{background:#d1e8d7;color:#144730}.row.active{box-shadow:inset 5px 0 #2353a3;background:#e4edf9}.row.active:hover{background:#d7e5f8;box-shadow:inset 5px 0 #2353a3}
@@ -1717,7 +1717,7 @@ if(i===6)a+=gr(280,166,1,rr(-171,-99,342,202,redC,20,ink,6)+rr(-153,-78,306,136,
 return svg(560,332,a)}
 const gift=svg(84,84,gr(43,47,1.15,present(0,0,1,blueC,gold,-9))+st(71,12,8,'#e34233'));
 const symbol=(i=0)=>'<i class="shape '+(i?'bl':'')+'">'+(i?'▲':'●')+'</i>';
-const logo=()=>'<div class="logo">'+gift+'<div>今晚开局<small>GAME NIGHT</small></div></div>';
+const logo=()=>'<div class="logo">'+gift+'<div>今晚开局<small>party-on</small></div></div>';
 const qr=()=>svg(25,25,rr(0,0,25,25,white)+loops(21,a=>loops(21,b=>{if((a<8&&(b<8||b>12))||(a>12&&b<8))return '';return (a*a*3+b*43+a*b*7+Math.floor(b/2)+a)%13<6?rr(a+2,b+2,1,1,ink):''}))+[[2,2],[16,2],[2,16]].map(([a,b])=>rr(a,b,7,7,ink)+rr(a+1,b+1,5,5,white)+rr(a+2,b+2,3,3,ink)).join(''));
 
 const $=x=>document.getElementById(x);
@@ -2067,7 +2067,7 @@ $('folder').onchange=$('files').onchange=async e=>{
 };
 $('save').onclick=()=>{
  const out={...collection,songs:songs.map(t=>{let {id,title,artist,chartYears,extraIndex}=t;let item={id,title,artist,chartYears,extraIndex};let old=progress[id];return {...item,...(old&&!t.file?{audioKey:old.audioKey,lyricKey:old.lyricKey,clip:old.clip}:{audioKey:t.file?sig(t.file):null,lyricKey:t.lrc?sig(t.lrc):null,clip:t.clip||null})}})};
- let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));link.download='GameNight-141-progress.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+ let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));link.download='party-on-141-progress.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
 };
 $('load').onclick=()=>{$('readJson').value='';$('readJson').click()};
 $('readJson').onchange=async e=>{

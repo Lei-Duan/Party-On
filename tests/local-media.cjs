@@ -51,7 +51,7 @@ function instrument() {
   };
 }
 async function run() {
-  check(root && [4,6,8].includes(count),'configuration');
+  check(root && [4,6,8,10,12,14].includes(count),'configuration');
   const mediaDir = process.env.GNMEDIA || path.join(root,fs.existsSync(path.join(root,'media','manifest.json'))?'media':'starter');
   check(fs.existsSync(path.join(mediaDir,'manifest.json')),'missing manifest');
   const {createParty}=require(path.join(root,'server.cjs'));
