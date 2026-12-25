@@ -1,0 +1,1549 @@
+{
+  "songCount": 141,
+  "clipPolicy": {
+    "minSeconds": 30,
+    "preferredSeconds": 45,
+    "maxSeconds": 60
+  },
+  "songs": [
+    {
+      "id": "GN001",
+      "title": "黄昏",
+      "artist": "周传雄",
+      "chartYears": [
+        2001
+      ],
+      "extraIndex": 19,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN002",
+      "title": "流星雨",
+      "artist": "F4",
+      "chartYears": [
+        2001
+      ],
+      "extraIndex": 41,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN003",
+      "title": "双截棍",
+      "artist": "周杰伦",
+      "chartYears": [
+        2001
+      ],
+      "extraIndex": 61,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN004",
+      "title": "分手快乐",
+      "artist": "梁静茹",
+      "chartYears": [
+        2002
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN005",
+      "title": "他一定很爱你",
+      "artist": "阿杜",
+      "chartYears": [
+        2002
+      ],
+      "extraIndex": 63,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN006",
+      "title": "爱的主打歌",
+      "artist": "萧亚轩",
+      "chartYears": [
+        2002
+      ],
+      "extraIndex": 94,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN007",
+      "title": "Super Star",
+      "artist": "S.H.E",
+      "chartYears": [
+        2003
+      ],
+      "extraIndex": 5,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN008",
+      "title": "十年",
+      "artist": "陈奕迅",
+      "chartYears": [
+        2003
+      ],
+      "extraIndex": 60,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN009",
+      "title": "遇见",
+      "artist": "孙燕姿",
+      "chartYears": [
+        2003
+      ],
+      "extraIndex": 87,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN010",
+      "title": "七里香",
+      "artist": "周杰伦",
+      "chartYears": [
+        2004
+      ],
+      "extraIndex": 25,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN011",
+      "title": "江南",
+      "artist": "林俊杰",
+      "chartYears": [
+        2004
+      ],
+      "extraIndex": 2,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN012",
+      "title": "老鼠爱大米",
+      "artist": "杨臣刚",
+      "chartYears": [
+        2004
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN013",
+      "title": "童话",
+      "artist": "光良",
+      "chartYears": [
+        2005
+      ],
+      "extraIndex": 68,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN014",
+      "title": "夜曲",
+      "artist": "周杰伦",
+      "chartYears": [
+        2005
+      ],
+      "extraIndex": 78,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN015",
+      "title": "暧昧",
+      "artist": "杨丞琳",
+      "chartYears": [
+        2005
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN016",
+      "title": "千里之外",
+      "artist": "周杰伦 / 费玉清",
+      "chartYears": [
+        2006
+      ],
+      "extraIndex": 50,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN017",
+      "title": "隐形的翅膀",
+      "artist": "张韶涵",
+      "chartYears": [
+        2006
+      ],
+      "extraIndex": 83,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN018",
+      "title": "舞娘",
+      "artist": "蔡依林",
+      "chartYears": [
+        2006
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN019",
+      "title": "日不落",
+      "artist": "蔡依林",
+      "chartYears": [
+        2007
+      ],
+      "extraIndex": 58,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN020",
+      "title": "青花瓷",
+      "artist": "周杰伦",
+      "chartYears": [
+        2007
+      ],
+      "extraIndex": 53,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN021",
+      "title": "自由飞翔",
+      "artist": "凤凰传奇",
+      "chartYears": [
+        2007
+      ],
+      "extraIndex": 92,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN022",
+      "title": "北京欢迎你",
+      "artist": "群星",
+      "chartYears": [
+        2008
+      ],
+      "extraIndex": 9,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN023",
+      "title": "稻香",
+      "artist": "周杰伦",
+      "chartYears": [
+        2008
+      ],
+      "extraIndex": 1,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN024",
+      "title": "小酒窝",
+      "artist": "林俊杰",
+      "chartYears": [
+        2008
+      ],
+      "extraIndex": 74,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN025",
+      "title": "爱情买卖",
+      "artist": "慕容晓晓",
+      "chartYears": [
+        2009
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN026",
+      "title": "我叫小沈阳",
+      "artist": "小沈阳",
+      "chartYears": [
+        2009
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN027",
+      "title": "偏爱",
+      "artist": "张芸京",
+      "chartYears": [
+        2009
+      ],
+      "extraIndex": 49,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN028",
+      "title": "荷塘月色",
+      "artist": "凤凰传奇",
+      "chartYears": [
+        2010
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN029",
+      "title": "我很快乐",
+      "artist": "刘惜君",
+      "chartYears": [
+        2010
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN030",
+      "title": "素颜",
+      "artist": "许嵩 / 何曼婷",
+      "chartYears": [
+        2010
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN031",
+      "title": "那些年",
+      "artist": "胡夏",
+      "chartYears": [
+        2011
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN032",
+      "title": "后会无期",
+      "artist": "汪苏泷 / 徐良",
+      "chartYears": [
+        2011
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN033",
+      "title": "爱的供养",
+      "artist": "杨幂",
+      "chartYears": [
+        2011
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN034",
+      "title": "逆战",
+      "artist": "张杰",
+      "chartYears": [
+        2012
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN035",
+      "title": "最炫民族风",
+      "artist": "凤凰传奇",
+      "chartYears": [
+        2012
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN036",
+      "title": "有点甜",
+      "artist": "汪苏泷 / By2",
+      "chartYears": [
+        2012
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN037",
+      "title": "致青春",
+      "artist": "王菲",
+      "chartYears": [
+        2013
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN038",
+      "title": "修炼爱情",
+      "artist": "林俊杰",
+      "chartYears": [
+        2013
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN039",
+      "title": "一万个舍不得",
+      "artist": "庄心妍",
+      "chartYears": [
+        2013
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN040",
+      "title": "小苹果",
+      "artist": "筷子兄弟",
+      "chartYears": [
+        2014
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN041",
+      "title": "平凡之路",
+      "artist": "朴树",
+      "chartYears": [
+        2014
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN042",
+      "title": "匆匆那年",
+      "artist": "王菲",
+      "chartYears": [
+        2014
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN043",
+      "title": "小幸运",
+      "artist": "田馥甄",
+      "chartYears": [
+        2015
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN044",
+      "title": "默",
+      "artist": "那英",
+      "chartYears": [
+        2015
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN045",
+      "title": "演员",
+      "artist": "薛之谦",
+      "chartYears": [
+        2015
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN046",
+      "title": "告白气球",
+      "artist": "周杰伦",
+      "chartYears": [
+        2016
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN047",
+      "title": "成都",
+      "artist": "赵雷",
+      "chartYears": [
+        2016,
+        2017
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN048",
+      "title": "刚好遇见你",
+      "artist": "李玉刚",
+      "chartYears": [
+        2016
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN049",
+      "title": "凉凉",
+      "artist": "杨宗纬 / 张碧晨",
+      "chartYears": [
+        2017
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN050",
+      "title": "追光者",
+      "artist": "岑宁儿",
+      "chartYears": [
+        2017
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN051",
+      "title": "体面",
+      "artist": "于文文",
+      "chartYears": [
+        2018
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN052",
+      "title": "学猫叫",
+      "artist": "小潘潘 / 小峰峰",
+      "chartYears": [
+        2018
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN053",
+      "title": "卡路里",
+      "artist": "火箭少女",
+      "chartYears": [
+        2018
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN054",
+      "title": "野狼disco",
+      "artist": "宝石Gem",
+      "chartYears": [
+        2019
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN055",
+      "title": "芒种",
+      "artist": "音阙诗听",
+      "chartYears": [
+        2019
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN056",
+      "title": "飞鸟和蝉",
+      "artist": "任然",
+      "chartYears": [
+        2020
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN057",
+      "title": "少年",
+      "artist": "梦然",
+      "chartYears": [
+        2020
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN058",
+      "title": "Mojito",
+      "artist": "周杰伦",
+      "chartYears": [
+        2020
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN059",
+      "title": "白月光与朱砂痣",
+      "artist": "大籽",
+      "chartYears": [
+        2021
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN060",
+      "title": "星辰大海",
+      "artist": "黄霄雲",
+      "chartYears": [
+        2021
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN061",
+      "title": "孤勇者",
+      "artist": "陈奕迅",
+      "chartYears": [
+        2022
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN062",
+      "title": "可能",
+      "artist": "程响",
+      "chartYears": [
+        2022
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN063",
+      "title": "跳楼机",
+      "artist": "LBI利比",
+      "chartYears": [
+        2025
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN064",
+      "title": "大展鸿图",
+      "artist": "揽佬",
+      "chartYears": [
+        2025
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN065",
+      "title": "爱转角",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 3,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN066",
+      "title": "三国恋",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 4,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN067",
+      "title": "就是爱你",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 6,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN068",
+      "title": "快乐崇拜",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 7,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN069",
+      "title": "我怀念的",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 8,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN070",
+      "title": "痴心绝对",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 10,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN071",
+      "title": "大城小爱",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 11,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN072",
+      "title": "月牙湾",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 12,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN073",
+      "title": "布拉格广场",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 13,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN074",
+      "title": "倔强",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 14,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN075",
+      "title": "独家记忆",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 15,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN076",
+      "title": "浮夸",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 16,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN077",
+      "title": "后来",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 17,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN078",
+      "title": "说谎",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 18,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN079",
+      "title": "挥着翅膀的女孩",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 20,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN080",
+      "title": "会呼吸的痛",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 21,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN081",
+      "title": "唯一",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 22,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN082",
+      "title": "老人与海",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 23,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN083",
+      "title": "波斯猫",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 24,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN084",
+      "title": "2002年的第一场雪",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 26,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN085",
+      "title": "等一分钟",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 27,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN086",
+      "title": "东风破",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 28,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN087",
+      "title": "发如雪",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 29,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN088",
+      "title": "给我一首歌的时间",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 30,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN089",
+      "title": "好心分手",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 31,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN090",
+      "title": "画心",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 32,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN091",
+      "title": "灰色空间",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 33,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN092",
+      "title": "寂寞沙洲冷",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 34,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN093",
+      "title": "今天你要嫁给我",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 35,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN094",
+      "title": "精舞门",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 36,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN095",
+      "title": "菊花台",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 37,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN096",
+      "title": "可惜不是你",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 38,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN097",
+      "title": "蓝莲花",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 39,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN098",
+      "title": "恋爱达人",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 40,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN099",
+      "title": "绿光",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 42,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN100",
+      "title": "没那么简单",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 43,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN101",
+      "title": "美丽的神话",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 44,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN102",
+      "title": "你不是真正的快乐",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 45,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN103",
+      "title": "宁夏",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 46,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN104",
+      "title": "怒放的生命",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 47,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN105",
+      "title": "欧若拉",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 48,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN106",
+      "title": "千年之恋",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 51,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN107",
+      "title": "亲爱的，那不是爱情",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 52,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN108",
+      "title": "情非得已",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 54,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN109",
+      "title": "晴天",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 55,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN110",
+      "title": "秋天不回来",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 56,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN111",
+      "title": "求佛",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 57,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN112",
+      "title": "盛夏的果实",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 59,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN113",
+      "title": "说爱你",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 62,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN114",
+      "title": "套马杆",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 64,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN115",
+      "title": "天黑黑",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 65,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN116",
+      "title": "天路",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 66,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN117",
+      "title": "听妈妈的话",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 67,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN118",
+      "title": "突然的自我",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 69,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN119",
+      "title": "突然好想你",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 70,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN120",
+      "title": "王妃",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 71,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN121",
+      "title": "我们的爱",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 72,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN122",
+      "title": "下一站天后",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 73,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN123",
+      "title": "小情歌",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 75,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN124",
+      "title": "心墙",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 76,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN125",
+      "title": "星月神话",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 77,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN126",
+      "title": "一千年以后",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 79,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN127",
+      "title": "一生有你",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 80,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN128",
+      "title": "一直很安静",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 81,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN129",
+      "title": "因为爱所以爱",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 82,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN130",
+      "title": "樱花草",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 84,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN131",
+      "title": "勇气",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 85,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN132",
+      "title": "雨爱",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 86,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN133",
+      "title": "月亮之上",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 88,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN134",
+      "title": "只对你有感觉",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 89,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN135",
+      "title": "至少还有你",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 90,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN136",
+      "title": "中国话",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 91,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN137",
+      "title": "爱不单行",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 93,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN138",
+      "title": "爱你",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 95,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN139",
+      "title": "爱情转移",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 96,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN140",
+      "title": "暗香",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 97,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN141",
+      "title": "背对背拥抱",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 98,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+#pen-game{margin:16px auto}
+.pen-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,28%);align-items:center;gap:22px;margin-top:17px}
+.pen-board{width:100%;background:#fffdf7 radial-gradient(#dcd4c6 1px,transparent 1px) 0 0/22px 22px;border:2px solid #1c1917;border-radius:8px;overflow:visible}
+.pen-intro{display:block;text-align:center;max-width:700px;margin:40px auto}
+.pen-intro h2{font-size:32px}
+.pen-tools{display:grid;gap:12px}
+.pen-tools p{font-size:15px}
+.pen-time{font-variant-numeric:tabular-nums;font-size:44px;line-height:1.1}
+.pen-slots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pen-slot{display:grid;min-width:0;gap:5px;padding:10px;text-align:center;background:#fffdf7;border:2px solid #1c1917;border-radius:7px}
+.pen-slot b{color:#b43021;font-size:19px}
+.pen-slot:nth-child(n+3) b{color:#2353a3}
+.pen-slot select,.pen-slot span{font:inherit;font-weight:650;width:100%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.pen-slot select{background:#fffdf7;padding:7px;border-radius:5px;border:1px solid #cdc7bb}
+.pen-slot.pen-on{background:#f1bf2c}
+.pen-actions{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+.pen-actions button{background:#1c1917;color:white;border-color:#1c1917;font-size:17px;flex:auto}
+.pen-intro button{flex:none;padding:12px 35px}
+.pen-actions [data-pen=red]{background:#c83523}
+.pen-actions [data-pen=blue]{background:#2353a3}
+.pen-actions [data-pen=pause],.pen-actions [data-pen=undo]{color:#1c1917;background:transparent}
+.pen-actions button:disabled{opacity:.45}
+.pen-hand{text-align:center;margin:18px auto;max-width:460px;display:grid;gap:17px}
+.pen-secret{font-size:38px}
+.pen-hand button{border:3px solid #1c1917;border-radius:22px;box-shadow:0 6px #1c1917;background:#f1bf2c;height:clamp(170px,39dvh,360px);font-size:24px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pen-hand button span{display:block;font-size:clamp(80px,17dvh,157px);line-height:1}
+.pen-hand button.pen-on{transform:translateY(5px);box-shadow:none;background:#2353a3;color:#fff}
+@media(max-width:850px){.pen-layout{grid-template-columns:1fr}.pen-slots{grid-template-columns:repeat(2,minmax(0,1fr))}.pen-layout .pen-time{font-size:32px}.pen-tools{gap:8px}}
+.pen-pad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pen-pad button:only-child{grid-column:1/-1}
+.pen-pad button:not(:only-child){font-size:20px;padding:6px 0}
+.pen-pad button:not(:only-child) span{font-size:clamp(64px,20vw,96px)}
+.pen-coop .pen-actions :is([data-pen=finish],[data-pen=start],[data-pen=next]){color:#1c1917;background:#f1bf2c}
+
+.pen-hand .pen-team{display:inline-block;margin-right:9px;border-radius:5px;padding:5px 8px;font-size:14px;background:#bd3320;color:#fff}
+.pen-hand .pen-team-blue{background:#2353a3}
+.pen-hand .pen-cross{--key:min(28vw,calc((100dvh - 278px)/3),136px);grid-template-areas:". up ." "left center right" ". down .";grid-template-columns:repeat(3,var(--key));grid-template-rows:repeat(3,var(--key));gap:9px;justify-content:center;touch-action:none}
+.pen-hand .pen-cross [data-axis="0"]{grid-area:up}
+.pen-hand .pen-cross [data-axis="1"]{grid-area:down}
+.pen-hand .pen-cross [data-axis="2"]{grid-area:left}
+.pen-hand .pen-cross [data-axis="3"]{grid-area:right}
+.pen-hand .pen-cross:before{content:"";grid-area:center;place-self:center;width:22%;aspect-ratio:1;border:3px solid;border-radius:50%;background:#fffdf7;box-shadow:0 0 0 7px #e1dbcf}
+.pen-hand .pen-cross button:not(:only-child){height:100%;width:100%;border-radius:17px;line-height:1.25;font-size:clamp(14px,calc(var(--key)*.17),19px);padding:0}
+.pen-hand .pen-cross button:not(:only-child) span{font-size:calc(var(--key)*.53)}
+@media(max-height:600px){
+  .pen-hand{gap:10px;margin:10px auto}
+  .pen-hand .pen-secret{font-size:30px}
+  .pen-hand .pen-cross{--key:max(54px,min(28vw,calc((100dvh - 238px)/3)))}
+}
+@media(orientation:landscape) and (max-height:500px){
+  .pen-hand:has(.pen-cross){grid-template-columns:1fr auto;max-width:none;align-items:center}
+  .pen-hand:has(.pen-cross)>b{font-size:14px}
+  .pen-hand .pen-cross{--key:max(50px,min(17vw,calc((100dvh - 112px)/3)));grid-column:2;grid-row:1/4}
+  .pen-hand .pen-cross button:not(:only-child){font-size:12px;border-radius:12px}
+}

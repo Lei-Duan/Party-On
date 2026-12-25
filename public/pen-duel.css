@@ -1,0 +1,41 @@
+.pen-duel .linehead{flex-wrap:wrap;row-gap:2px}
+.pen-duel .linehead span{font-size:16px;color:inherit}
+.pen-stage{display:grid;gap:14px;padding-top:12px}
+.pen-instruction,.pen-side header,.pen-foot{display:flex;gap:14px;align-items:center;justify-content:space-between}
+.pen-instruction h2{font-size:clamp(20px,2vw,30px)}
+.pen-duel .pen-time{font-size:clamp(26px,3vw,40px);white-space:nowrap}
+.pen-sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pen-side{--ink:#b43121;display:grid;gap:8px;min-width:0}
+.pen-side[data-pen-team="1"]{--ink:#2353a3}
+.pen-side header{background:var(--ink);color:white;padding:6px 13px;border-radius:7px;font-size:18px;min-height:41px;flex-wrap:wrap;row-gap:5px}
+.pen-side label{display:flex;align-items:center;gap:10px;font-size:16px;min-width:0}
+.pen-side label b{max-width:14em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pen-side select{font:inherit;font-weight:700;color:#1c1917;padding:4px 8px;background:#fffdf7;border:1px solid #1c1917;border-radius:4px;max-width:15em}
+.pen-side .pen-board{max-height:44vh;aspect-ratio:9/5;justify-self:center;width:auto;max-width:100%}
+.pen-side .pen-slots{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pen-side .pen-slot{gap:0;padding:4px 2px}
+.pen-side .pen-slot b{color:var(--ink);font-size:16px}
+.pen-side .pen-slot span{font-size:15px}
+.pen-foot{font-size:15px;line-height:1.65;flex-wrap:wrap}
+.pen-foot .pen-actions{flex:1 0 auto;max-width:100%}
+.pen-foot .pen-actions button{min-width:85px}
+.pen-foot :is([data-pen=start],[data-pen=practice],[data-pen=next]){background:#f1bf2c;color:#1c1917}
+.pen-duel:has(select) .pen-stage{gap:22px;padding:20px 0 6px}
+.pen-duel:has(select) .pen-slot{padding:20px 2px;gap:5px}
+.pen-duel:has(select) .pen-slot b{font-size:21px}
+@media(min-width:801px) and (max-height:760px){
+  #pen-game.pen-duel{margin:9px auto;padding-bottom:12px}
+  .pen-stage{gap:8px;padding-top:7px}
+  .pen-side{gap:6px}
+  .pen-side .pen-board{max-height:41vh}
+}
+@media(max-width:800px){
+  .pen-duel .linehead span{font-size:13px}
+  .pen-sides{grid-template-columns:1fr;gap:14px}
+  .pen-side header,.pen-side label{font-size:14px}
+  .pen-foot .pen-actions{flex-basis:100%}
+  .pen-duel:has(select) .pen-slot{padding:8px 2px}
+  .pen-side .pen-slot span,.pen-side .pen-slot b,.pen-duel:has(select) .pen-slot b{font-size:14px}
+  .pen-side select{max-width:10em}
+  .pen-duel .pen-actions button{font-size:15px;padding:9px}
+}

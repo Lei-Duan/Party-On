@@ -1,0 +1,138 @@
+[hidden]{display:none!important}
+body{min-height:100dvh}
+#hostbar{position:sticky;top:0;z-index:20}
+#hostbar>div,#stage{max-width:1450px;width:min(94%,1400px)}
+#hostbar>div{min-height:66px;padding:9px 0;gap:14px;flex-wrap:nowrap}
+#hostbar #connect{margin-left:auto;font-size:14px;color:#e1d5c5}
+#hostbar button{color:#fcf8ef;border:1px solid #685f56;background:#342f2b;font-size:15px}
+#hostbar #guests{background:#d53629;border-color:#d53629}
+#hostbar #record{background:#f4c444;border-color:#f4c444;color:#191611}
+.hosttools,.under,.lobbytitle,.modaltop,.scoreline,.guests>div,.phonebar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#stage{padding-bottom:40px}
+body.home{background:#1c1917;color:#fff9ee}
+.home .feature{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;background:#254e73;min-height:clamp(302px,32vw,495px);display:flex;align-items:center}
+.keyart,.keyart:after{position:absolute;inset:0;z-index:-1}
+.keyart svg{position:absolute;right:0;width:65%;height:100%;object-fit:cover}
+.keyart:after{content:"";background:linear-gradient(92deg,#101923 4%,#101923ee 31%,#10192300 70%);z-index:0}
+.feature:has(.keyart) .headline{padding:3% 4.3%;max-width:65%}
+.headline small{letter-spacing:4px;font-weight:800;font-size:15px;color:#ffda80}
+.headline h1{font-size:clamp(38px,4.8vw,74px);line-height:1.27;margin:.16em 0 .32em;letter-spacing:1px}
+.headline b{color:#ffe3a0;font-size:clamp(15px,1.3vw,21px)}
+.headline p{margin:10px 0 24px;color:#fffcf5;font-size:clamp(16px,1.3vw,22px);font-weight:650}
+.headline button{font-size:18px;padding:.78em 1.5em;background:#fffaf0}
+.headline #rules{background:#26231e66;color:#fcf8ef;border-color:#ffffff88;margin-left:6px}
+.lobbytitle{margin:22px 0 13px}
+.lobbytitle small,.lobbytitle span,.under,.under a{font-size:14px;color:#d8cdbc;text-decoration:none}
+.under{padding:21px 0}
+.under a:hover{text-decoration:underline;color:white}
+.games{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.games button{border:0;border-radius:10px;overflow:hidden;padding:0;position:relative;box-shadow:none;transition:transform .15s}
+.games button:after{content:"";position:absolute;inset:15% 0 0;background:linear-gradient(transparent 30%,#1a1413d9)}
+.games button>b,.games button>small{position:absolute;z-index:1}
+.games button>b{bottom:7%;left:7%;font-size:clamp(13px,1.23vw,20px);color:#fffaf0;text-shadow:0 1px 5px #0008}
+.games button>small{font-size:12px;top:8%;left:6%;padding:3px 6px;color:white;background:#1c1917d9;border-radius:4px}
+@media(min-width:761px) and (max-width:1050px){.games{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.games .chosen{outline:3px solid #f1bf2c;outline-offset:3px}
+.games button:hover{transform:translateY(-3px)}
+.games svg{height:auto}
+#sheet{border:3px solid #1c1917;border-radius:14px;width:min(92%,765px);padding:26px;color:#1c1917;background:#f8f5ed}
+#sheet::backdrop{background:#151210bb}
+.modaltop{padding-bottom:14px;margin-bottom:18px;border-bottom:2px solid}
+.pairing{display:grid;grid-template-columns:1fr 1.25fr;gap:28px}
+.pairing img{border-radius:6px;width:min(100%,280px)}
+.pairing input{width:100%;background:transparent;border:1px solid #cfc7ba;padding:8px;border-radius:4px;margin:10px 0}
+.guests>div,.scoreline{padding:8px 0;border-bottom:1px solid #dbd5ca}
+.guests>div>span{margin-right:auto;overflow-wrap:anywhere}
+.guests button{font-size:14px;padding:6px 10px}
+.guests [data-team]{color:white}
+.guests p{font-size:14px;margin-top:14px}
+.scoreline{margin-bottom:10px}
+.directions{font-size:19px;margin:20px 0}
+.phonebar{background:#1c1917;color:#fcf8ef;min-height:60px;padding:10px 5%;font-size:18px}
+.phonebar strong{font-size:15px;padding:6px 10px;border-radius:5px}
+.onblue{background:#2353a3}.onred{background:#c03924}
+.remote main{max-width:700px;width:92%;padding-bottom:env(safe-area-inset-bottom)}
+.remote #entry{margin:72px auto 25px;max-width:400px}
+.ticket{display:inline-block;background:#f1bf2c;border:2px solid;padding:6px 14px;transform:rotate(-4deg);font-weight:900;letter-spacing:3px}
+.remote #entry h1{font-size:34px;margin:18px 0 6px}
+.remote #entry label{display:block;font-weight:700;margin-top:26px}
+.remote #entry input,.remote #entry button{display:block;width:100%;margin:10px 0 18px;border:2px solid #1c1917;border-radius:8px;font-size:20px;padding:16px}
+.remote #wire:not(:empty){background:#ffdf88;border-radius:6px;padding:12px;margin:14px 0;font-weight:700}
+.remote .standby{text-align:center;padding:20vh 5px 0}
+.standby em{font-style:normal;color:#dc3f29;font-size:48px}
+.remote:has(.onblue) .standby em{color:#2353a3}
+.standby p{margin-top:12px}
+@media(max-width:1000px){.games{grid-template-columns:repeat(3,1fr)}.games button>b{font-size:18px}#hostbar #connect{display:none}#brand{margin-right:auto}.headline button{font-size:15px}}
+@media(max-width:720px){
+#hostbar>div{gap:6px;flex-wrap:wrap}#hostbar button{font-size:12px;padding:9px 8px}
+#hostbar .hosttools{gap:5px}.playing #brand{display:none}.logo{font-size:16px}.logo svg{width:30px}
+.home .feature{min-height:390px;align-items:flex-end}.keyart svg{height:auto;width:100%;top:-6%}
+.keyart:after{background:linear-gradient(0deg,#101923 23%,#101923ef 43%,#10192300 85%)}
+.feature:has(.keyart) .headline{max-width:100%;padding:20px}.headline h1{font-size:34px}.headline p{font-size:14px;margin:7px 0 16px}
+.games{grid-template-columns:repeat(2,1fr)}.games button>b{font-size:16px}
+.under,.under a,.lobbytitle span,.lobbytitle small{font-size:11px}.lobbytitle h2{font-size:18px}.pairing{grid-template-columns:1fr}.pairing img{width:175px}.pairing>div:first-child{text-align:center}
+}
+.individual,.soloadd{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ccc7ba;margin-bottom:9px}.individual b{margin-right:auto;font-size:18px;overflow-wrap:anywhere}.individual span{font-weight:800;background:#f6d47a;padding:8px 13px;border-radius:5px;white-space:nowrap}.soloadd input{padding:11px;min-width:0;flex:1;border:1px solid #ccc7ba;border-radius:5px;font-size:16px}.individual button{min-height:40px;min-width:44px}
+
+.headline #trial{margin-left:6px;color:#f9d784;background:#19181488;border-color:#f9d784}
+.headline #trial:hover{background:#f9d784;color:#191814}
+@media(max-width:930px){.headline #trial:not([hidden]){margin:8px 0 0}.headline>div{display:flex;gap:7px;flex-wrap:wrap;align-items:baseline}.headline>div button{margin:0!important;padding:10px 14px;font-size:15px}}
+.partySize{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:3px 0 16px;padding:11px 18px;background:#292522;border:1px solid #534c42;border-radius:12px}
+.partySize>b{font-size:16px}
+.partySize>div{display:flex;align-items:center;gap:6px}
+.partySize button{font:inherit;font-weight:750;min-width:38px;padding:7px 10px;border:1px solid #5c544c;background:#393430;color:#fffaf0;box-shadow:none}
+.partySize button[aria-pressed=true]{color:#231b10;background:#f7c745;border-color:#f7c745}
+.partySize button:hover{border-color:#f7c745}
+.partySize>span{margin-left:auto;font-size:15px;color:#ffdf98}
+@media(max-width:940px){.partySize{gap:10px}.partySize>div{order:3;width:100%;display:grid;grid-template-columns:1.45fr repeat(9,1fr)}.partySize button{min-width:0;padding:9px 0;font-size:15px}}
+@media(max-width:480px){.partySize{padding:9px;gap:7px}.partySize>div{gap:4px;grid-template-columns:repeat(5,1fr)}.partySize>b{font-size:14px}.partySize>span{font-size:12px}}
+
+/* Keep settlement available while a game is open, including before the last round. */
+#hostbar #record{font-weight:850;min-width:72px}
+#hostbar #record:disabled{opacity:.58;cursor:not-allowed}
+#settleHint{font-weight:600;font-size:14px;color:#ffe2a5}
+#sheet.ranking{width:min(94%,790px);font-variant-numeric:tabular-nums}
+.ranking .modaltop{margin-bottom:14px}
+.rankSummary,.scorePending,.boardActions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rankSummary>b{font-size:18px}
+.ranking button{font-size:15px}
+.ranking .scorecards{margin:12px 0 16px;gap:12px}
+.ranking .scorecards b{font-size:clamp(18px,2.5vw,30px);letter-spacing:1px}
+.boardNote,.scorePending{background:#fff1c7;border-radius:6px;padding:12px 14px;margin:8px 0;line-height:1.6}
+.boardNote{border-left:5px solid #ecb02d}
+.boardHelp,.ranking h3 small,.ranking .scoreline small,.scoreLabels{color:#6a5a51;font-size:14px}
+.boardHelp{margin:12px 0;line-height:1.65}
+.scoreLabels,.ranking .scoreline{display:grid;align-items:center;grid-template-columns:1.25fr .65fr 1fr;gap:10px;padding:10px 2px;margin:0}
+.scoreLabels{font-weight:750;border-bottom:2px solid #352d25}
+.ranking .scoreline>div>*{display:block}
+.ranking .scoreline small{margin-bottom:3px}
+.ranking .scoreline>span:nth-child(2){font-weight:700}
+.ranking .scoreline>span:last-child{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.rPlus{color:#b02c1e}.bPlus{color:#2353a3}
+.boardActions{margin:18px 0 8px}
+@media(max-width:1130px){#hostbar #settleHint{display:none}}
+@media(max-width:800px){#hostbar>div,.hosttools{flex-wrap:wrap;gap:7px}#hostbar .hosttools{margin-left:auto;justify-content:flex-end}}
+@media(max-width:570px){
+ #sheet.ranking{padding:14px}
+ .rankSummary>b{font-size:16px}
+ .ranking .scoreline,.scoreLabels{grid-template-columns:1.3fr .74fr .95fr;gap:6px;font-size:14px}
+ .ranking .scoreline small{font-size:12px}
+ .ranking .scoreline>span:last-child{display:grid}
+ .ranking button{font-size:14px;padding:9px 10px}
+}
+
+/* The GM enters cumulative totals. Keep both sides visible on a small screen. */
+#hostbar #manual{border-color:#f4c444;color:#ffe2a5}
+.manualTeams,.manualActions{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.manualTeams section{background:#ac3227;color:#fff9ee;padding:18px 12px;border-radius:12px;min-width:0}
+.manualTeams section+section{background:#214f82}
+.manualTeams label{display:block;text-align:center;font-size:20px;font-weight:800;margin-bottom:12px}
+.manualTeams section div{display:flex;align-items:center;justify-content:center;gap:10px}
+.manualTeams input{appearance:textfield;border:none;background:#fffaf0;font-weight:900;text-align:center;width:45%;border-radius:8px;padding:10px 2px;font-size:clamp(26px,4vw,42px);font-variant-numeric:tabular-nums}
+.manualTeams input::-webkit-inner-spin-button,.manualTeams input::-webkit-outer-spin-button{appearance:none}
+.manualTeams button{background:transparent;color:inherit;border:2px solid currentColor;border-radius:50%;height:44px;width:44px;font-size:23px;padding:0;box-shadow:none}
+#manualPreview{font-weight:800;font-size:18px;text-align:center;margin:19px 0}
+.manualActions button{padding:13px 6px}
+@media(max-width:1250px){#hostbar #settleHint{display:none}}
+@media(max-width:960px){#hostbar>div{flex-wrap:wrap}}
+@media(max-width:560px){.manualTeams{grid-template-columns:1fr}.manualActions{gap:6px}.manualActions button{font-size:14px}#manualPreview{font-size:15px}}

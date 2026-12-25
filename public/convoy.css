@@ -1,0 +1,36 @@
+#cvGame{padding:16px 0 32px;color:#211e19}
+.cvTop,.cvTop>div,.cvPicker,.cvLane header,.cvHelp{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cvTop{justify-content:space-between}
+.cvTop h1{margin:0;font-size:clamp(24px,2.6vw,36px);letter-spacing:-1px}
+.cvTop h1+b{background:#ffcb4a;padding:5px 11px;border-radius:7px;font-size:16px;white-space:nowrap}
+.cvPicker{gap:5px}
+.cvPicker select,.cvPicker button{font:inherit;font-weight:750;border-radius:9px;background:#fffdf8;color:inherit;padding:7px 12px;border:2px solid #332d29;height:42px;cursor:pointer}
+.cvPicker button{font:900 26px/1 system-ui;padding:0;width:40px}
+.cvPicker button:hover{background:#ffcb4a}
+.cvTime{font-size:24px;font-variant-numeric:tabular-nums;min-width:72px;text-align:center}
+.cvTime.cvHurry{color:#bc2d19}
+.cvHint{font-size:17px;font-weight:650;color:#594635;margin:7px 0 14px;overflow-wrap:anywhere}
+.cvLanes{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cvLanes.cvSolo{grid-template-columns:1fr;max-width:min(100%,840px);margin:auto}
+.cvLane{min-width:0;border:3px solid #211e19;border-radius:16px;background:#fffdf5;overflow:hidden;box-shadow:0 4px 0 #211e19}
+.cvLane header{background:var(--cv);color:white;padding:8px 15px;font-size:18px;justify-content:space-between;line-height:1.35}
+.cvProgress{font-size:clamp(18px,1.65vw,25px);font-weight:900;font-variant-numeric:tabular-nums}
+.cvScore{font-size:16px}
+.cvRoad{position:relative;background:#daeae6}
+.cvRoad svg{display:block;width:100%;height:auto}
+.cvBanner{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;padding:8px 14px;border:3px solid #191715;border-radius:12px;box-shadow:0 4px #191715;background:#ffcf45;font-size:clamp(14px,1.45vw,22px)}
+.cvGate .cvLamp{fill:#59e6a0}
+.cvGate:not(.cvBusy) .cvStop{display:none}
+.cvGate.cvBusy .cvLamp{fill:#ed452e}
+.cvDrivers{display:flex;gap:10px;padding:10px 12px;border-top:2px solid #211e19;font-size:15px;min-height:46px}
+.cvDriver{min-width:0;display:flex;align-items:center;gap:5px;flex:1}
+.cvDriver b{flex:none;display:grid;place-items:center;border-radius:50%;width:24px;height:24px;color:white;background:var(--cv)}
+.cvDriver span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:750}
+.cvDriver small{flex:none;color:#675e54;font-weight:750}
+.cvDriver.cvArrived small{color:#08654b}
+.cvDriver.cvYield small{color:#99470d;background:#ffe3a1;border-radius:5px;padding:1px 3px}
+.cvHelp{margin-top:18px}
+.cvHelp b{color:#185a4c}
+#cvGame p{font-size:15px;margin:7px 0;color:#62564b;overflow-wrap:anywhere}
+@media(max-width:1040px){.cvDrivers{display:grid;grid-template-columns:1fr 1fr;gap:5px}.cvLane header{padding:7px 9px;font-size:16px}.cvScore{font-size:14px}.cvTop,.cvTop>div{gap:8px}}
+@media(max-width:720px){.cvLanes{grid-template-columns:minmax(0,1fr)}.cvPicker select{max-width:calc(94vw - 100px)}.cvTop>div,.cvPicker{max-width:100%}.cvHint{font-size:15px}.cvBanner{padding:5px 8px}.cvTime{font-size:20px}}

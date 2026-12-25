@@ -1,0 +1,37 @@
+.controlstrip,.scorecards,.goBtns,.wordchoices,.recent,.librarylink{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.controlstrip{background:#ede6d6;padding:19px 32px;border:2px solid #171516;border-radius:10px;margin-top:17px}.controlstrip>section,.controlstrip>div:first-child{flex:1}.controlstrip>section b{font-size:21px}.controlstrip p{margin-top:6px}.pad{min-width:110px;width:132px;margin:0 22px}.scorecards{margin:21px 0}.scorecards b{flex:1;text-align:center;color:white;padding:15px 7px;font-size:22px;border:2px solid #1c1917;border-radius:7px}.warm{text-align:center;min-height:288px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}.warm h2,.timerboard>h2{font-size:42px;margin:6px 0}.warm small,.warm b{font-size:18px}.goBtns button,.warm button,.timerboard>button{padding:12px 25px;font-size:18px}.wordchoices button{font-size:27px;padding:14px 27px}.recent{margin-top:19px}.timerboard{text-align:center;padding-bottom:18px}.timerboard>h2{margin:38px 0 14px}.timerboard>p{margin-bottom:20px}.warm #clockNum{font-size:71px;line-height:1.05;font-variant-numeric:tabular-nums}.timebar{width:55%;height:17px;border:2px solid #171516;background:#fffcf1}.timebar i{height:100%;width:100%;display:block;background:#f1bf2c}.warm .stop{background:#d63b26;color:white;border-color:#1c1917}.warm .stop:disabled{opacity:.4}.historyrow{display:grid;grid-template-columns:1fr 2fr 1.4fr 1.3fr .6fr;border-top:1px solid #ded5c7;padding:13px 0;font-size:15px}.librarylink{justify-content:start;margin-bottom:28px} .librarylink a{padding:12px 18px;border-radius:5px;font-size:17px;text-decoration:none;background:#2353a3;color:#fff}.librarylink a+a{background:#1c1917}.cake header{font-size:18px}.cake section>svg{width:100%}
+@media(max-width:670px){.controlstrip,.goBtns,.wordchoices,.librarylink{flex-wrap:wrap;gap:8px}.controlstrip{padding:14px}.pad{margin:0;min-width:76px;width:100px}.controlstrip>div:first-child{min-width:145px}.controlstrip>div:first-child h2,.controlstrip>section b{font-size:17px}.controlstrip p{font-size:13px}.controlstrip section{min-width:100%}.warm h2{font-size:27px}.warm button,.wordchoices button{font-size:16px;padding:12px}.scorecards b{font-size:17px}.historyrow{font-size:12px;gap:4px}.librarylink a{font-size:14px}.timerboard{padding:0 10px 20px}.goBtns,.wordchoices{justify-content:center}.warm{min-height:325px}.timerboard>h2{font-size:25px}}
+.rewindPage .wordchoices{display:grid;grid-template-columns:1fr 1fr;max-width:100%;gap:12px}
+.rewindPage .wordchoices button{padding:14px 18px;font-size:clamp(20px,2.6vw,32px);line-height:1.45}
+.rewindPage #reveal{font-size:clamp(19px,5.7vw,68px);letter-spacing:.075em;line-height:1.4;margin:6px 0}
+.rewindPage .rewindAnswer{display:grid;gap:9px;max-width:100%}
+.rewindPage .rewindAnswer div{display:flex;align-items:center;gap:18px}
+.rewindPage .rewindAnswer small{background:#e0d6c4;border:1px solid #c3bba9;border-radius:4px;padding:2px 9px;font-size:16px;font-weight:750}
+.rewindPage .rewindAnswer div+div small{background:#f1bf2c;border-color:#1c1917}
+.rewindPage .rewindAnswer strong{font-size:clamp(22px,3.2vw,46px);letter-spacing:.085em;line-height:1.26}
+.rewindPage .rewindAnswer div:first-child strong{color:#665f54;font-weight:600}
+.rewindPage .recent button{flex-shrink:0}
+.rewindPage .historyrow{grid-template-columns:1fr 3.7fr 1.5fr 1.3fr .6fr;gap:6px}
+@media(max-width:980px){
+ .rewindPage .wordchoices{grid-template-columns:1fr}
+ .rewindPage .goBtns{flex-wrap:wrap;justify-content:center}
+}
+@media(max-width:670px){
+ .rewindPage .wordchoices button{padding:11px 10px;font-size:clamp(16px,5vw,24px)}
+ .rewindPage .rewindAnswer div{flex-direction:column;gap:6px}
+ .rewindPage .rewindAnswer strong{font-size:clamp(16px,5.55vw,28px);letter-spacing:.04em}
+ .rewindPage .rewindAnswer small{font-size:13px}
+ .rewindPage .historyrow{grid-template-columns:.8fr 1.35fr 1.25fr .5fr;gap:7px;font-size:14px}
+ .rewindPage .historyrow span:first-of-type{grid-row:1;grid-column:1/-1;font-size:18px;font-weight:700}
+ .rewindPage .linehead{font-size:14px;gap:3px;flex-wrap:wrap}
+ .rewindPage .warm h2{font-size:clamp(19px,5.6vw,25px)}
+ .rewindPage :is(.warm b,.warm small){font-size:clamp(14px,4vw,17px)}
+ .rewindPage .recent{gap:8px;font-size:14px}
+ .rewindPage .recent button{padding:8px}
+}
+.rewindPage .rewindPhase{display:flex;align-items:center;justify-content:center;gap:12px}
+.rewindPage .rewindPhase b{background:#f1bf2c;padding:5px 12px;border:2px solid #1c1917;border-radius:7px}
+.rewindPage .running .rewindPhase b,.rewindPage .running .timebar i{background:#2353a3;color:#fff}
+.rewindPage .preview .stop:disabled{background:transparent;border:0;box-shadow:none;color:#534836;opacity:1}
+.rewindPage .rewindClock #clockNum{font-size:clamp(36px,5vw,68px);min-width:2ch}
+.rewindPage .rewindClock #reveal{font-size:clamp(18px,5.55vw,68px)}

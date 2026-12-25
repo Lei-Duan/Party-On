@@ -1,0 +1,2151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>今晚开局 · A 歌 B 调 2.0 · 随身听</title>
+<style>
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body,button,select,input{font-family:'Avenir Next','PingFang SC','Microsoft YaHei',sans-serif;color:#1c1917}body{background:#f5f3ec;font-weight:530}button,input,select{font-size:15px;font-weight:650}button,select{cursor:pointer}button,input,select{border:1.5px solid #beb9ad;background:#fffdf8;border-radius:7px;padding:10px 14px}button:not(:disabled):hover{border-color:#1c1917;box-shadow:0 2px #1c1917}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #5b96ff;outline-offset:2px}button:disabled{opacity:.43;cursor:default}button.solid{background:#1c1917;color:#fffaf0;border-color:#1c1917}.red{background:#cc3724;color:#fff;border-color:#bc2f21}header{background:#1c1917;color:#fffdf8}.bar,main{max-width:1410px;width:94%;margin:auto}.bar,.logo,.line,.tools,.fileops,.player,.call,.tabs,footer,.caption,.row,.miniopt,.topline,.steps{display:flex;align-items:center;gap:10px;justify-content:space-between}.bar{height:72px}.logo{font-size:20px;font-weight:850;letter-spacing:1px;gap:9px}.logo svg{width:43px;height:45px}.logo small{letter-spacing:2px;color:#c3b8a8;font-size:10px;display:block}.bar>b{font-size:14px;color:#d5cebf}.bar .fileops button{background:#393530;color:white;border-color:#635e58;font-size:14px}
+main{padding:24px 0 36px}h1{font-size:29px;line-height:1.38;margin-bottom:3px}p{line-height:1.65;color:#655e54;font-size:15px}h2{font-size:22px;line-height:1.3}h3{font-size:18px}small{font-size:13px}button{white-space:nowrap}.layout{display:grid;grid-template-columns:1.08fr 1fr;align-items:start;gap:23px;margin:22px 0}.panel{min-width:0;background:#fffdf8;border:1.5px solid #dad5c9;border-radius:12px;overflow:hidden}.tools{padding:16px 17px 12px;gap:10px;flex-wrap:wrap}.tools input{flex:1;width:100%;min-width:170px;background:#f5f2ea}.tools select{max-width:48%;font-size:14px}.caption{font-size:13px;padding:0 18px 12px;color:#726c62}.caption b{color:#2353a3}.list{height:615px;overflow:auto;border-top:1px solid #ded8cb;scrollbar-color:#b9b09f #f6f4ec;scrollbar-width:thin}.row{cursor:pointer;height:62px;border:0;border-radius:0;background:#fffdf8;width:100%;text-align:left;padding:0 17px;border-bottom:1px solid #e6e2d9;gap:14px;white-space:normal}.row:not(:disabled):hover{background:#f0ebde;box-shadow:none;border-color:#e6e2d9}.row i{font-weight:650;color:#867d72;text-align:center;min-width:25px;font-style:normal;font-size:13px}.row .track{min-width:0;flex:1}.track b,.track small{display:block;line-height:1.42;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track b{font-size:17px}.track small{color:#736a5e;font-size:13px;font-weight:500}.row .badge{background:#eee9de;border-radius:4px;padding:4px 8px;font-size:12px;white-space:nowrap;color:#6e6356}.badge.linked{background:#f8d884;color:#3e2a15}.badge.matched{background:#d1e8d7;color:#144730}.row.active{box-shadow:inset 5px 0 #2353a3;background:#e4edf9}.row.active:hover{background:#d7e5f8;box-shadow:inset 5px 0 #2353a3}
+.stage{border-radius:11px;overflow:hidden;border:2.5px solid #1c1917;box-shadow:0 4px #1c1917;background:#ebe5d6;margin-bottom:16px}.stage:before{height:6px;background:linear-gradient(90deg,#f1bf2c 0 33.33%,#d63b26 33.33% 66.66%,#2353a3 66.66%);display:block;content:''}.tabs{margin:13px 18px 0;padding-bottom:12px;border-bottom:1.5px solid #1c1917;justify-content:start;gap:7px}.tabs button{background:transparent;border-color:transparent;border-radius:4px;padding:8px 10px;color:#564f47;font-size:14px}.tabs .active{color:#fffdf7;background:#1c1917}.now{padding:18px 22px}.info{display:flex;gap:17px;align-items:center}.cover{width:123px;min-width:105px;border:2px solid #1c1917;box-shadow:3px 3px #1c1917}.cover svg{display:block;width:100%;height:auto}.info h2{font-size:26px}.info p{font-size:14px;margin-top:4px}.info .kicker{display:block;font-size:12px;font-weight:800;letter-spacing:1.1px;color:#655b51}.lyricwindow{margin:18px 0 13px;background:#fdfaf0;border:2px solid #1c1917;padding:16px 14px;text-align:center;min-height:138px;display:flex;flex-direction:column;justify-content:center;gap:8px}.lyricwindow small{color:#7a746b;line-height:1.4}.lyricwindow strong{font-size:23px;line-height:1.4;color:#2353a3;overflow-wrap:anywhere}.player{gap:12px;font-size:14px}.player input{flex:1;min-width:35px;accent-color:#2353a3;width:100%;padding:0}.player span{white-space:nowrap;font-variant-numeric:tabular-nums}.statehelp{font-size:14px;margin-top:12px}.miniopt{margin-top:14px;justify-content:start;flex-wrap:wrap}.miniopt button{font-size:14px;padding:8px 11px}.miniopt button.solid{margin-left:auto}.edit{padding:18px 20px}.edit .line>small{color:#715e3b}.edit .line{flex-wrap:wrap}.inputs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;align-items:end;margin:14px 0}.inputs input{width:100%;display:block;font-size:16px;padding:8px 10px;margin-top:5px}.inputs label{font-size:13px;color:#675e55}.inputs input:disabled{background:#eeeae1;color:#837f77}.edit p{font-size:14px;margin-top:10px}.edit .fileops{justify-content:start;flex-wrap:wrap}.edit button{font-size:14px;padding:9px 12px}.notice{border-left:4px solid #f1bf2c;margin-top:11px;padding:10px 14px;background:#e9e4d7;line-height:1.6;font-size:14px}.notice:empty{display:none}.steps{align-items:stretch;gap:22px;margin:22px 0}.steps>div{flex:1;border-top:2px solid #1c1917;padding:15px 0}.steps b{padding:3px 7px;background:#f1bf2c;font-size:13px;margin-right:8px}.steps>div+div b{background:#d63b26;color:#fff}.steps>div:last-child b{background:#2353a3}.steps p{margin-top:9px}footer{border-top:1px solid #c7c1b5;padding-top:18px;color:#746b60;font-size:13px;align-items:start}footer a{color:#2353a3}details{font-size:14px;background:#eeeade;margin:15px 0 25px;padding:15px;border-radius:6px;line-height:1.8}summary{cursor:pointer;font-weight:700}details p{margin-top:11px;font-size:14px}.hint{border:1px solid #d6cebb;padding:13px;margin:20px}.tabs .number{margin-left:auto;color:#6c6454;font-size:12px}.tip{margin-top:6px;font-size:12px}.introText{margin:0}.frameDemo{padding:18px;background:#22201e;color:white;border-radius:8px;display:grid;grid-template-columns:1fr 1fr;gap:20px}.frameDemo h3{margin:8px 0}.frameDemo small{color:#d8c9ab}.frameDemo .screen{background:#ebe5d6;border-radius:6px;padding:21px;color:#1c1917;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px}.screen>span{font-size:14px}.frameDemo strong{font-size:22px}.screen button{font-size:14px}.frameDemo .screen small{color:#645d52}.frameDemo .screen p{text-align:center}.frameDemo .screen .gold{background:#f1bf2c;border:1.5px solid #1c1917;padding:3px 9px;font-weight:800}.footnote{font-size:13px}
+@media(max-width:1000px){.fileops{flex-wrap:wrap}.line{align-items:start;flex-wrap:wrap}.layout{grid-template-columns:1fr 1.12fr;gap:12px}.bar>b,.tabs .number{display:none}.row{padding:0 11px;gap:8px}.tabs button{padding:8px}.now{padding:16px}.bar,.line{gap:15px}.miniopt button.solid{margin-left:0}.list{height:665px}.cover{width:94px;min-width:85px}.player button{padding:8px 10px}.steps p{font-size:14px}}
+@media(max-width:740px){.layout,.frameDemo{grid-template-columns:1fr}.list{height:205px}.steps,footer,.bar{flex-wrap:wrap}.bar{height:auto;padding:10px 0}.steps{display:block}.logo{font-size:17px}.bar .fileops button{font-size:12px;padding:8px 10px}.fileops{gap:6px}.line .fileops button{font-size:13px;padding:9px 11px}h1{font-size:24px}main{padding-top:13px}.layout{margin-top:14px;gap:14px}.tools{padding:12px 12px 8px}.tools input{min-width:125px;font-size:14px}.caption{padding:0 13px 8px}.row{height:55px}.row .track b{font-size:16px}.info h2{font-size:22px}.tabs{margin:12px 12px 0;gap:4px}.tabs button{font-size:13px;padding:8px 6px}.edit{padding:14px}.lyricwindow strong{font-size:20px}.miniopt{gap:6px}.miniopt button{font-size:13px}.bar .fileops{margin-left:auto}.player{gap:7px}.info p{font-size:13px}.stage{margin-bottom:14px}.steps{margin:12px auto}.inputs{gap:8px}.inputs input{padding:8px}.screen>strong{font-size:19px}}
+
+[hidden]{display:none!important}
+#issues,#attached,.notice{overflow-wrap:anywhere}
+.right{min-width:0}
+.list{height:760px}
+.demo{background:#f5c643;border-color:#211d19;box-shadow:0 2px #211d19}
+#focus{margin-left:auto;border-color:#938b7c}
+.viewbox{margin:16px 0 8px;overflow:hidden;position:relative;border-radius:8px;background:#22201e}
+.lyricwindow{min-height:160px;margin:0;background:transparent;color:white;border:none}
+.lyricwindow strong{color:#f6ca48}
+.lyricwindow small{color:#dfd7c6;font-size:14px}
+#rollBox{height:230px;overflow:hidden;position:relative;mask-image:linear-gradient(transparent,#000 21%,#000 79%,transparent)}
+#ribbon{position:absolute;left:0;top:0;width:100%;transition:transform .38s cubic-bezier(.19,.9,.28,1)}
+#ribbon button{border:none;background:none;display:block;white-space:normal;width:100%;padding:.38em 8%;font-size:18px;line-height:1.5;transition:transform .28s,color .28s;color:#bcb4a6;font-weight:600;overflow-wrap:anywhere}
+#ribbon button:hover{color:white;box-shadow:none}
+#ribbon button.current{color:#f8cb43;transform:scale(1.1);font-weight:800}
+.listenrow{display:flex;gap:9px;align-items:center;justify-content:space-between;margin:0 0 10px;color:#655e54;font-weight:600;font-size:13px}
+.listenrow button{padding:6px 10px;font-size:12px}
+#play{min-width:66px}
+#duration{font-variant-numeric:tabular-nums}
+#issues{margin-bottom:10px}#filesToCheck{max-height:200px;overflow:auto}
+body.focused{overflow:hidden}
+.focused .stage{position:fixed;inset:0;z-index:20;margin:0;display:flex;flex-direction:column;border:0;border-radius:0;background:#201e1b;color:#fffced;overflow-y:auto;padding:0 max(0px,calc((100vw - 1010px)/2)) env(safe-area-inset-bottom,0px)}
+.focused .stage:before{min-height:6px}
+.focused .tabs{border-color:#726a60;margin:16px 18px 0}
+.focused .tabs button,.focused .miniopt button,.focused #toggleRange{background:#312e2a;border-color:#514c43;color:#fffdf7}
+.focused .tabs button.active,.focused #play{background:#f5c745;color:#201e1b}
+.focused .miniopt button.solid{background:#c93527;border-color:#c93527}
+.focused .now{flex:1;display:flex;flex-direction:column;min-height:470px}
+.focused .info h2{font-size:clamp(22px,3vw,32px);margin-top:3px}
+.focused .info p,.focused .listenrow,.focused .statehelp{color:#d5ccbd}
+.focused .info .kicker{color:#f5c745}
+.focused .cover{width:124px;box-shadow:2px 2px #f5c745}
+.focused .viewbox{flex:1;min-height:135px;background:transparent}
+.focused .lyricwindow,.focused #rollBox{position:absolute;inset:0;height:auto;min-height:0}
+.focused #ribbon button{font-size:clamp(22px,3.25vh,40px);padding:.41em 7%}
+.focused #seek{accent-color:#f5c745}
+.focused .player{font-size:16px}
+.focused #play{min-width:86px;padding:12px}
+.focused .miniopt{margin-top:18px}
+.focused .miniopt button{padding:10px 13px}
+@media(max-width:740px){.list{height:188px}.focused .player{font-size:13px}.focused .miniopt button{padding:8px 9px}.focused .statehelp{font-size:13px}.focused .cover{width:87px;min-width:75px}.focused .info{gap:12px}.focused #ribbon button{font-size:clamp(19px,5.3vw,27px)}.focused .tabs{margin:12px 9px 0}.focused #play{min-width:63px}.tools{flex-wrap:wrap}.introText{font-size:13px}.line .fileops{gap:8px}.focused .now{padding:14px}.focused .miniopt{margin-top:13px}.tabs button{font-size:12px;padding:8px 6px}.focused .tabs button{padding:9px 5px}.focused .listenrow{font-size:12px}}
+@media(max-width:360px){.tabs,.focused .tabs{margin:9px 5px 0;flex-wrap:wrap}.tabs button,.focused .tabs button{padding:7px 4px}.now{padding:12px}.info{gap:10px}#play{min-width:55px}.player{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#ribbon,#ribbon button{transition:none}}
+.openTv{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:17px 0}
+.openTv small{color:#686055}.openTv button{font-size:14px}
+.theater{grid-column:1/-1;background:#22201d;color:#f9f5ec;padding:25px;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:265px;gap:12px;position:relative}
+.tvtop,.tvbase{display:flex;align-items:center;justify-content:space-between;gap:15px;color:#d7cdbc;font-size:15px}
+.tvtop{border-bottom:1px solid #514a41;padding-bottom:17px}.tvbase{border-top:1px solid #514a41;padding-top:17px}
+#screenMode{background:#f5c541;color:#201e1a;padding:5px 11px;font-size:15px;border-radius:4px}
+#tvProgress{height:7px;background:linear-gradient(to right,#f5c541 var(--played),#524d44 var(--played));flex:1;border-radius:12px}
+#tvClock{font-variant-numeric:tabular-nums}
+#screenHint{font-size:14px}
+.tvbody{text-align:center;margin:6px auto;width:100%;overflow-wrap:anywhere}
+#broadcast{display:grid;gap:12px;align-items:center;font-size:23px;color:#c2b9ab}
+#tvLine{font-size:1.45em;color:#f5cc45;line-height:1.45}
+#tvNext,#tvPrev{min-height:1.5em;line-height:1.5}
+#close{display:none}
+.projecting .theater{min-height:100dvh;border-radius:0;padding:4vw}
+.projecting #broadcast{font-size:clamp(30px,4.6vw,78px);gap:3.4vh}
+.projecting #screenAction{font-size:clamp(24px,5vw,62px)}
+.projecting .tvtop,.projecting .tvbase,.projecting #screenMode,.projecting #screenHint,.projecting #tvClock{font-size:clamp(18px,1.75vw,32px)}
+.shared .layout{display:grid;position:fixed;inset:0;z-index:15;margin:0;padding:clamp(18px,4vw,70px);grid-template-columns:1.65fr 1fr;align-items:center;gap:4vw;background:#eae4d6;overflow:auto}
+.shared .layout>.panel,.shared .right>.edit,.shared .openTv{display:none}
+.shared .right{grid-column:2;grid-row:1}
+.shared .stage{position:relative;inset:auto;height:calc(100dvh - 10vw);min-height:550px;max-height:860px;padding:0;border:3px solid #171411;border-radius:26px;box-shadow:5px 5px #171411}
+.shared .stage .cover{width:84px;min-width:63px}
+.shared .stage .now{padding:16px}
+.shared .stage .info h2{font-size:23px}
+.shared .stage .tabs{margin:13px 10px 0;gap:5px;flex-wrap:wrap}
+.shared .stage button{font-size:13px;padding:9px 7px}
+.shared .stage #ribbon button{font-size:clamp(18px,1.5vw,25px);padding:.42em 8%}
+.shared .theater{grid-column:1;grid-row:1;border-radius:15px;box-shadow:5px 5px #151310;border:3px solid #171411;min-height:clamp(390px,38vw,675px)}
+.shared .theater:before{content:"共同大屏";position:absolute;left:0;top:-46px;font-size:19px;color:#201e1a;font-weight:750}
+.shared #broadcast{font-size:clamp(20px,2vw,38px);gap:1.3em}
+.shared .theater .tvbase,.shared .theater .tvtop{flex-wrap:wrap;gap:12px}
+.shared .stage .statehelp{font-size:13px}
+.shared .stage .miniopt{gap:6px}
+.shared .stage .miniopt button:disabled,.focused .stage .miniopt button:disabled{display:none}
+.shared #close{display:inline-block;position:fixed;top:12px;right:12px;padding:7px 13px;background:#f5c541;border:2px solid #25221e;font-size:14px}
+@media(max-width:900px){.shared .layout{padding:45px 14px 20px;gap:17px;grid-template-columns:1.18fr 1fr}.shared .theater{padding:18px}.shared .stage .tabs{gap:3px}.shared .stage button{padding:7px 5px;font-size:12px}}
+@media(max-width:740px){.shared .layout{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:12px;gap:10px;align-items:start}.shared .right{grid-column:1;grid-row:2}.shared .theater{padding:12px 14px;min-height:max(200px,29dvh);gap:6px;box-shadow:none}.shared .theater:before,.shared #close{display:none}.shared .stage{height:calc(71dvh - 38px);min-height:482px;border-radius:14px;box-shadow:none}.shared #broadcast{font-size:14px;gap:4px}.shared .stage .now{min-height:385px;padding:10px 13px}.shared .stage .cover{width:62px}.shared .stage .viewbox{margin-top:8px}.shared .stage .info h2{font-size:19px}.shared .stage .info p{margin-top:1px;font-size:12px}.shared .stage .info .kicker{font-size:10px}.shared .stage .statehelp{display:none}.shared .stage .tabs{margin-top:6px;padding-bottom:6px}.tvtop,.tvbase,#screenMode,#screenHint,#tvClock{font-size:11px}.tvbase{padding-top:8px}.tvtop{padding-bottom:8px}.tvbody{margin:0}.tvtop,.tvbase{gap:6px;flex-wrap:wrap}#broadcast{font-size:18px}#screenAction{font-size:19px}.theater{padding:15px}.openTv{gap:7px}.openTv button{padding:8px;font-size:13px}}
+
+</style></head>
+<body>
+<header><div class="bar"><div id="brand"></div><b>A 歌 B 调 2.0　 /　 选段与接力</b><div class="fileops"><button id="load">载入进度</button><button id="save">导出曲库</button></div></div></header>
+<main>
+<div class="line"><div><h1>今晚听哪一首？</h1><p class="introText">141 首歌　·　选择本地音频和同步歌词，文件只在这台设备上读取。</p></div><div class="fileops"><button id="demo" class="demo">试看双屏滚词</button><button id="directory" class="solid">选曲库文件夹</button><button id="many">批量选文件</button><button id="single">关联当前歌曲</button></div></div>
+<input type="file" id="folder" webkitdirectory multiple hidden><input type="file" id="files" hidden multiple accept="audio/*,.mp3,.m4a,.ogg,.wav,.wave,.wavn,.flac,.aac,.lrc,.mp4"><input type="file" id="readJson" hidden accept=".json">
+<p id="sizeHint" style="font-size:14px;margin:6px 0 0"></p><div role="status" class="notice" id="status"></div>
+<details id="issues" hidden><summary id="trouble"></summary><p>可在曲库里选中目标曲，点「关联当前歌曲」，手动指定同一版本的音频与 LRC。</p><ul id="filesToCheck"></ul></details><div class="layout">
+<section class="panel"><div class="tools"><input id="search" placeholder="搜歌名、歌手或榜单年份" type="search" aria-label="搜索歌曲"><select id="filter" aria-label="筛选"><option value="all">全部 141 首</option><option value="year">年度榜 64 首</option><option value="extra">补充单新增 77 首</option><option value="dup">合并记录 22 首</option><option value="linked">已有音频</option><option value="noAudio">缺少音频</option><option value="noLrc">有音频，缺歌词</option><option value="pending">建议待确认</option><option value="ready">可用于接唱</option></select></div>
+<div class="caption"><span id="result"></span><b id="count"></b></div><div id="list" class="list"></div></section>
+<div class="right"><section class="stage" id="stage"><nav class="tabs"><button id="wait" class="active">等候畅听</button><button id="receive">听上一棒</button><button id="sing">轮到我唱</button><button id="focus" aria-pressed="false">全屏歌词</button></nav>
+<div class="now"><div class="info"><div class="cover" id="cover"></div><div><span id="kicker" class="kicker"></span><h2 id="title"></h2><p id="author"></p></div></div>
+<div class="viewbox"><div id="rollBox" hidden><div id="ribbon"></div></div><div id="fallback" class="lyricwindow"><small id="prevLine"></small><strong id="line"></strong><small id="nextLine"></small></div></div><div class="listenrow"><span id="timeInfo"></span><button id="toggleRange">切换片段</button></div>
+<div class="player"><button class="solid" id="play" disabled>播放</button><input aria-label="播放进度" id="seek" type="range" min="0" max="1" step=".05" value="0" disabled><span id="timer">--:-- / --:--</span></div>
+<div class="miniopt"><button id="prev">上一首</button><button id="next">下一首</button><button id="shuffle">随机听</button><button id="inOrder" aria-pressed="true">连播开</button><button id="assign" class="solid">模拟接棒 →</button></div><p class="statehelp" id="desc"></p></div></section>
+<div class="openTv"><button id="shared">双屏预览</button><button id="projection">独立大屏 ↗</button><small id="mirrorStatus">同一台电脑可接电视</small></div><section class="panel edit"><div class="line"><h3>选一个最有辨识度的片段</h3><small>30–60 秒 · 优先 45 秒</small></div>
+<div class="inputs"><label>从第几秒开始<input id="start" type="number" step=".1" min="0" disabled placeholder="待匹配"></label><label>片段时长（秒）<input id="len" type="number" step=".1" min="30" max="60" disabled placeholder="30–60"></label><label>结束时间<input id="end" disabled placeholder="--:--"></label></div>
+<div class="fileops"><button id="mark">从当前秒数开始</button><button id="suggest" disabled>定位重复段</button><button id="listen" disabled>从起点试听</button><button id="accept" class="red" disabled>确认选段</button></div><p id="review"></p><p class="tip" id="attached"></p></section>
+</div>
+<section class="theater" id="theater">
+<div class="tvtop"><span id="tvFlag"></span><strong id="screenMode"></strong><span id="screenStatus"></span></div>
+<div class="tvbody"><h2 id="screenAction"></h2><div id="broadcast" hidden><div id="tvPrev"></div><strong id="tvLine"></strong><div id="tvNext"></div></div></div>
+<div class="tvbase"><strong id="screenHint"></strong><div id="tvProgress" hidden></div><small id="tvClock"></small><button id="close">退出预览</button></div>
+</section></div>
+<div class="steps"><div><h3><b>01</b>等候时自由听</h3><p>点「随机听」播放，听过一轮后再重排。已确认选段的歌优先播放选段。关联歌词后，拖动进度或点某一行都能直接跳转。此页模拟单个玩家的操作。</p></div><div><h3><b>02</b>接棒先停歌</h3><p>轮到接收旋律时暂停等候曲，听前一位现场唱。点“轮到我唱”后分配一首干扰曲，同一选段循环播放，手机和大屏同步滚词，按收到的旋律唱。</p></div><div><h3><b>03</b>猜手和等候者背屏</h3><p>大屏只在演唱时给出干扰曲歌词，不显示目标歌名。等候者和猜手背对电视。点「独立大屏」可把静音窗口拖到电视。</p></div></div>
+<details><summary>音频、歌词和选段进度怎么用</summary>
+<p>① 选择同版本音频与带时间标签的 LRC 歌词。建议用完全相同的文件名，例如「稻香.mp3」和「稻香.lrc」。也可使用编号或「周杰伦 - 稻香」。多份版本、歌手冲突、文件名不一致会列入待核对。补充歌单仅有歌名，确认选段前请核对演唱版本。本机读取，不上传文件。</p>
+<p>② 用歌词时间找到至少三句连续重复的段落，优先从第一遍开始，尽量在换句处结束。重复主歌也可能被选中，需听后确认。时间轴缺失或无可靠重复段时，保留空白，可手动设起点。时长以文件为准，不能超过歌曲末尾。</p>
+<p>③ 只有已经确认选段、音频可用且片段里有带时间的歌词，才进入自动接唱候选。本页在素材不齐时只切换流程示意，不播放示例音乐。歌词跟随音频播放位置，拖动进度也会同步。</p>
+<p>④ 导出 JSON 保存编号、来源、选段时间和文件指纹，不包含音频或歌词正文。下次先载入 JSON 再选择原文件。版本变化需要重新核对。关闭页面前请保存进度。要在派对使用，请运行「导入曲库.command」，选择同一源文件夹及这份 JSON。</p>
+</details>
+<footer><span>今晚开局　/　音乐准备间　·　先导出进度，再用导入工具加入游戏。</span><a href="Songbook-141.csv" download>下载去重清单 CSV</a></footer>
+<audio id="audio" preload="metadata"></audio></main>
+<script>
+const collection={
+  "songCount": 141,
+  "clipPolicy": {
+    "minSeconds": 30,
+    "preferredSeconds": 45,
+    "maxSeconds": 60
+  },
+  "songs": [
+    {
+      "id": "GN001",
+      "title": "黄昏",
+      "artist": "周传雄",
+      "chartYears": [
+        2001
+      ],
+      "extraIndex": 19,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN002",
+      "title": "流星雨",
+      "artist": "F4",
+      "chartYears": [
+        2001
+      ],
+      "extraIndex": 41,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN003",
+      "title": "双截棍",
+      "artist": "周杰伦",
+      "chartYears": [
+        2001
+      ],
+      "extraIndex": 61,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN004",
+      "title": "分手快乐",
+      "artist": "梁静茹",
+      "chartYears": [
+        2002
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN005",
+      "title": "他一定很爱你",
+      "artist": "阿杜",
+      "chartYears": [
+        2002
+      ],
+      "extraIndex": 63,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN006",
+      "title": "爱的主打歌",
+      "artist": "萧亚轩",
+      "chartYears": [
+        2002
+      ],
+      "extraIndex": 94,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN007",
+      "title": "Super Star",
+      "artist": "S.H.E",
+      "chartYears": [
+        2003
+      ],
+      "extraIndex": 5,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN008",
+      "title": "十年",
+      "artist": "陈奕迅",
+      "chartYears": [
+        2003
+      ],
+      "extraIndex": 60,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN009",
+      "title": "遇见",
+      "artist": "孙燕姿",
+      "chartYears": [
+        2003
+      ],
+      "extraIndex": 87,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN010",
+      "title": "七里香",
+      "artist": "周杰伦",
+      "chartYears": [
+        2004
+      ],
+      "extraIndex": 25,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN011",
+      "title": "江南",
+      "artist": "林俊杰",
+      "chartYears": [
+        2004
+      ],
+      "extraIndex": 2,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN012",
+      "title": "老鼠爱大米",
+      "artist": "杨臣刚",
+      "chartYears": [
+        2004
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN013",
+      "title": "童话",
+      "artist": "光良",
+      "chartYears": [
+        2005
+      ],
+      "extraIndex": 68,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN014",
+      "title": "夜曲",
+      "artist": "周杰伦",
+      "chartYears": [
+        2005
+      ],
+      "extraIndex": 78,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN015",
+      "title": "暧昧",
+      "artist": "杨丞琳",
+      "chartYears": [
+        2005
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN016",
+      "title": "千里之外",
+      "artist": "周杰伦 / 费玉清",
+      "chartYears": [
+        2006
+      ],
+      "extraIndex": 50,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN017",
+      "title": "隐形的翅膀",
+      "artist": "张韶涵",
+      "chartYears": [
+        2006
+      ],
+      "extraIndex": 83,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN018",
+      "title": "舞娘",
+      "artist": "蔡依林",
+      "chartYears": [
+        2006
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN019",
+      "title": "日不落",
+      "artist": "蔡依林",
+      "chartYears": [
+        2007
+      ],
+      "extraIndex": 58,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN020",
+      "title": "青花瓷",
+      "artist": "周杰伦",
+      "chartYears": [
+        2007
+      ],
+      "extraIndex": 53,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN021",
+      "title": "自由飞翔",
+      "artist": "凤凰传奇",
+      "chartYears": [
+        2007
+      ],
+      "extraIndex": 92,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN022",
+      "title": "北京欢迎你",
+      "artist": "群星",
+      "chartYears": [
+        2008
+      ],
+      "extraIndex": 9,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN023",
+      "title": "稻香",
+      "artist": "周杰伦",
+      "chartYears": [
+        2008
+      ],
+      "extraIndex": 1,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN024",
+      "title": "小酒窝",
+      "artist": "林俊杰",
+      "chartYears": [
+        2008
+      ],
+      "extraIndex": 74,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN025",
+      "title": "爱情买卖",
+      "artist": "慕容晓晓",
+      "chartYears": [
+        2009
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN026",
+      "title": "我叫小沈阳",
+      "artist": "小沈阳",
+      "chartYears": [
+        2009
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN027",
+      "title": "偏爱",
+      "artist": "张芸京",
+      "chartYears": [
+        2009
+      ],
+      "extraIndex": 49,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN028",
+      "title": "荷塘月色",
+      "artist": "凤凰传奇",
+      "chartYears": [
+        2010
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN029",
+      "title": "我很快乐",
+      "artist": "刘惜君",
+      "chartYears": [
+        2010
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN030",
+      "title": "素颜",
+      "artist": "许嵩 / 何曼婷",
+      "chartYears": [
+        2010
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN031",
+      "title": "那些年",
+      "artist": "胡夏",
+      "chartYears": [
+        2011
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN032",
+      "title": "后会无期",
+      "artist": "汪苏泷 / 徐良",
+      "chartYears": [
+        2011
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN033",
+      "title": "爱的供养",
+      "artist": "杨幂",
+      "chartYears": [
+        2011
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN034",
+      "title": "逆战",
+      "artist": "张杰",
+      "chartYears": [
+        2012
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN035",
+      "title": "最炫民族风",
+      "artist": "凤凰传奇",
+      "chartYears": [
+        2012
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN036",
+      "title": "有点甜",
+      "artist": "汪苏泷 / By2",
+      "chartYears": [
+        2012
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN037",
+      "title": "致青春",
+      "artist": "王菲",
+      "chartYears": [
+        2013
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN038",
+      "title": "修炼爱情",
+      "artist": "林俊杰",
+      "chartYears": [
+        2013
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN039",
+      "title": "一万个舍不得",
+      "artist": "庄心妍",
+      "chartYears": [
+        2013
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN040",
+      "title": "小苹果",
+      "artist": "筷子兄弟",
+      "chartYears": [
+        2014
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN041",
+      "title": "平凡之路",
+      "artist": "朴树",
+      "chartYears": [
+        2014
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN042",
+      "title": "匆匆那年",
+      "artist": "王菲",
+      "chartYears": [
+        2014
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN043",
+      "title": "小幸运",
+      "artist": "田馥甄",
+      "chartYears": [
+        2015
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN044",
+      "title": "默",
+      "artist": "那英",
+      "chartYears": [
+        2015
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN045",
+      "title": "演员",
+      "artist": "薛之谦",
+      "chartYears": [
+        2015
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN046",
+      "title": "告白气球",
+      "artist": "周杰伦",
+      "chartYears": [
+        2016
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN047",
+      "title": "成都",
+      "artist": "赵雷",
+      "chartYears": [
+        2016,
+        2017
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN048",
+      "title": "刚好遇见你",
+      "artist": "李玉刚",
+      "chartYears": [
+        2016
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN049",
+      "title": "凉凉",
+      "artist": "杨宗纬 / 张碧晨",
+      "chartYears": [
+        2017
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN050",
+      "title": "追光者",
+      "artist": "岑宁儿",
+      "chartYears": [
+        2017
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN051",
+      "title": "体面",
+      "artist": "于文文",
+      "chartYears": [
+        2018
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN052",
+      "title": "学猫叫",
+      "artist": "小潘潘 / 小峰峰",
+      "chartYears": [
+        2018
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN053",
+      "title": "卡路里",
+      "artist": "火箭少女",
+      "chartYears": [
+        2018
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN054",
+      "title": "野狼disco",
+      "artist": "宝石Gem",
+      "chartYears": [
+        2019
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN055",
+      "title": "芒种",
+      "artist": "音阙诗听",
+      "chartYears": [
+        2019
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN056",
+      "title": "飞鸟和蝉",
+      "artist": "任然",
+      "chartYears": [
+        2020
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN057",
+      "title": "少年",
+      "artist": "梦然",
+      "chartYears": [
+        2020
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN058",
+      "title": "Mojito",
+      "artist": "周杰伦",
+      "chartYears": [
+        2020
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN059",
+      "title": "白月光与朱砂痣",
+      "artist": "大籽",
+      "chartYears": [
+        2021
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN060",
+      "title": "星辰大海",
+      "artist": "黄霄雲",
+      "chartYears": [
+        2021
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN061",
+      "title": "孤勇者",
+      "artist": "陈奕迅",
+      "chartYears": [
+        2022
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN062",
+      "title": "可能",
+      "artist": "程响",
+      "chartYears": [
+        2022
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN063",
+      "title": "跳楼机",
+      "artist": "LBI利比",
+      "chartYears": [
+        2025
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN064",
+      "title": "大展鸿图",
+      "artist": "揽佬",
+      "chartYears": [
+        2025
+      ],
+      "extraIndex": null,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN065",
+      "title": "爱转角",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 3,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN066",
+      "title": "三国恋",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 4,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN067",
+      "title": "就是爱你",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 6,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN068",
+      "title": "快乐崇拜",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 7,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN069",
+      "title": "我怀念的",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 8,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN070",
+      "title": "痴心绝对",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 10,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN071",
+      "title": "大城小爱",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 11,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN072",
+      "title": "月牙湾",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 12,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN073",
+      "title": "布拉格广场",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 13,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN074",
+      "title": "倔强",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 14,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN075",
+      "title": "独家记忆",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 15,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN076",
+      "title": "浮夸",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 16,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN077",
+      "title": "后来",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 17,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN078",
+      "title": "说谎",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 18,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN079",
+      "title": "挥着翅膀的女孩",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 20,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN080",
+      "title": "会呼吸的痛",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 21,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN081",
+      "title": "唯一",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 22,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN082",
+      "title": "老人与海",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 23,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN083",
+      "title": "波斯猫",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 24,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN084",
+      "title": "2002年的第一场雪",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 26,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN085",
+      "title": "等一分钟",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 27,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN086",
+      "title": "东风破",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 28,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN087",
+      "title": "发如雪",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 29,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN088",
+      "title": "给我一首歌的时间",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 30,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN089",
+      "title": "好心分手",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 31,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN090",
+      "title": "画心",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 32,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN091",
+      "title": "灰色空间",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 33,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN092",
+      "title": "寂寞沙洲冷",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 34,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN093",
+      "title": "今天你要嫁给我",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 35,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN094",
+      "title": "精舞门",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 36,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN095",
+      "title": "菊花台",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 37,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN096",
+      "title": "可惜不是你",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 38,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN097",
+      "title": "蓝莲花",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 39,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN098",
+      "title": "恋爱达人",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 40,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN099",
+      "title": "绿光",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 42,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN100",
+      "title": "没那么简单",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 43,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN101",
+      "title": "美丽的神话",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 44,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN102",
+      "title": "你不是真正的快乐",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 45,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN103",
+      "title": "宁夏",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 46,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN104",
+      "title": "怒放的生命",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 47,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN105",
+      "title": "欧若拉",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 48,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN106",
+      "title": "千年之恋",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 51,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN107",
+      "title": "亲爱的，那不是爱情",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 52,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN108",
+      "title": "情非得已",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 54,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN109",
+      "title": "晴天",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 55,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN110",
+      "title": "秋天不回来",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 56,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN111",
+      "title": "求佛",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 57,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN112",
+      "title": "盛夏的果实",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 59,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN113",
+      "title": "说爱你",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 62,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN114",
+      "title": "套马杆",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 64,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN115",
+      "title": "天黑黑",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 65,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN116",
+      "title": "天路",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 66,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN117",
+      "title": "听妈妈的话",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 67,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN118",
+      "title": "突然的自我",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 69,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN119",
+      "title": "突然好想你",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 70,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN120",
+      "title": "王妃",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 71,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN121",
+      "title": "我们的爱",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 72,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN122",
+      "title": "下一站天后",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 73,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN123",
+      "title": "小情歌",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 75,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN124",
+      "title": "心墙",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 76,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN125",
+      "title": "星月神话",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 77,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN126",
+      "title": "一千年以后",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 79,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN127",
+      "title": "一生有你",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 80,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN128",
+      "title": "一直很安静",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 81,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN129",
+      "title": "因为爱所以爱",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 82,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN130",
+      "title": "樱花草",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 84,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN131",
+      "title": "勇气",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 85,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN132",
+      "title": "雨爱",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 86,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN133",
+      "title": "月亮之上",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 88,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN134",
+      "title": "只对你有感觉",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 89,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN135",
+      "title": "至少还有你",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 90,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN136",
+      "title": "中国话",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 91,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN137",
+      "title": "爱不单行",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 93,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN138",
+      "title": "爱你",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 95,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN139",
+      "title": "爱情转移",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 96,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN140",
+      "title": "暗香",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 97,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    },
+    {
+      "id": "GN141",
+      "title": "背对背拥抱",
+      "artist": null,
+      "chartYears": [],
+      "extraIndex": 98,
+      "clip": null,
+      "lyrics": null,
+      "audio": null
+    }
+  ]
+};
+const ink='#1c1917',paper='#ebe5d6',white='#fcf8ef',blueC='#2353a3',redC='#d63b26',gold='#f1bf2c',sky='#97c8dc',light='#e5f2fa';
+const loops=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const svg=(w,h,html)=>'<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+html+'</svg>';
+const gr=(x,y,k,body,r=0)=>'<g transform="translate('+x+' '+y+') rotate('+r+') scale('+k+')">'+body+'</g>';
+const rr=(x,y,w,h,c,rd=0,stroke='none',sw=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${rd}" stroke="${stroke}" stroke-width="${sw}"/>`;
+const circ=(x,y,r,c,s='none',sw=0)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${s}" stroke-width="${sw}"/>`;
+const path=(d,c='none',s='none',sw=0)=>`<path d="${d}" fill="${c}" stroke="${s}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const st=(x,y,r,c=white)=>gr(x,y,r/20,path('M0-24Q1-3 20 0Q1 2 0 24Q-1 2-20 0Q-1-2 0-24',c));
+const snow=(n,w,h,col=white)=>loops(n,i=>{let x=(i*97+i*i*13+21)%w,y=(i*43+i*i*7+7)%h;return i%8?circ(x,y,1.1+i%3*.7,col):st(x,y,5+i%9,col)});
+function present(x,y,k,c,b,r){return gr(x,y,k,path('M0 -23C-38 -56 -33 -11 0 -22C36 -57 35 -11 0 -22','none',ink,9)+path('M0 -23C-38 -56 -33 -11 0 -22C36 -57 35 -11 0 -22','none',b,5)+rr(-26,-18,52,46,c,2,ink,3)+rr(-30,-23,60,14,c,2,ink,3)+rr(-5,-21,10,47,b),r)}
+function skier(red=true){let c=red?redC:blueC;
+return path('M-43 40L-35 53M30 38L35 53','none',ink,5)+path('M-60 55H59Q80 55 83 39','none',ink,6)+path('M-57 55H59Q80 55 83 39','none',gold,2.3)+
+present(-47,1,.89,gold,red?blueC:redC,-10)+
+path('M-17 4Q-64 -17 -69 -3L-93 -19L-81 -21L-86 -33Q-60 -31 -40 -23L-9 -12Z',c,ink,3)+
+path('M-32 26Q-30 -28 9 -18Q31 -15 33 25',white,ink,3.7)+
+circ(0,-33,29,white,ink,3.6)+path('M-18 -14Q0 -8 19 -19L24 -7 Q2 2 -25 -5Z',c,ink,3)+
+path('M-30 -43Q-29 -81 -69 -64Q-35 -107 -5 -77Q11 -69 17 -48Z',c,ink,3.5)+circ(-68,-64,10,white,ink,3)+rr(-35,-54,62,14,white,6,ink,3)+
+circ(11,-31,3.6,ink)+path('M24 -33L49 -26L25 -23Z','#e88927',ink,2.6)+circ(0,-21,4,'#ed9177')+
+path('M-5 -14L30 -1L46 -6','none',ink,4)+circ(44,-6,7,c,ink,2.5)+
+path('M-83 6H-39L-31 14H49L62 -6H80L67 24Q62 44 40 44H-44Q-64 43 -71 28Z',c,ink,3.5)+
+path('M-67 20L-64 27M-55 20L-52 27','none',white,3)+st(20,28,11,gold)+st(-10,29,6,white)}
+function mountain(w,h){
+return rr(0,0,w,h,'#80b4cf')+circ(w*.72,h*.32,h*.24,'#f8d371')+
+path('M0 260L127 125L183 174L253 83L368 215L468 125L700 289V410H0Z','#355490')+
+path('M93 161L127 125L183 174L161 167L144 180L126 148L113 165ZM193 161L253 83L327 168L284 148L269 161L248 126L225 161L223 144Z',white)+
+path('M0 222Q110 151 234 239Q397 158 600 226V400H0Z','#dee8df')+
+loops(11,i=>gr(i*60-5,241+Math.sin(i)*28,.52+(i*33%6)/8,path('M0-72L-22-28H-13L-33 2H-6V14H6V2H33L13-28H22Z','#254e52')))+
+path('M0 265Q124 208 248 268T612 252V400H0Z',white)+
+path('M0 310Q171 322 300 295T611 277V400H0Z','#accfda')+snow(60,560,300)}
+const artBack=['', '#edbd86','#96c7cb','#ece2c6','#86b7d7','#f6c559','#b8b1d0'];
+function art(i){
+let a=rr(0,0,560,332,artBack[i]);
+if(i===4) a=mountain(560,332)+gr(434,128,1.02,skier(false),-9)+gr(239,219,1.54,skier(true),-12)+path('M11 310Q104 296 161 251Q133 291 24 319M346 199L492 165L407 194Z',white)+st(113,163,16)+st(475,47,14);
+if(i===1) a+=circ(324,159,139,redC)+loops(6,k=>circ(324,159,68+k*11,'none','#2c2524',7))+circ(324,159,63,ink)+circ(324,159,42,gold)+circ(324,159,8,white)+gr(195,154,1.17,rr(-12,54,24,88,ink,11)+rr(-6,45,12,80,blueC,8)+rr(-52,-90,104,162,white,50,ink,6)+rr(-44,-80,88,112,sky,41)+loops(5,j=>rr(-29,-63+j*17,58,8,ink,5))+path('M-65-6V21A65 65 0 0 0 65 21V-6','none',ink,11)+rr(-27,127,54,16,gold,7,ink,5),-20)+st(104,55,25)+st(410,286,23)+path('M447 72V28L495 17V62','none',ink,7)+circ(436,73,13,ink)+circ(484,64,13,ink);
+if(i===2)a+=loops(3,k=>gr(161+k*113,157+(k===1?-21:20),.98,rr(-72,-94,144,188,[gold,white,redC][k],13,ink,5)+circ(-25,-28,7,ink)+circ(25,-28,7,ink)+`<ellipse cx="0" cy="23" rx="${k===2?32:21}" ry="${k===0?18:38}" fill="${ink}"/>`+path('M-11 31Q0 20 11 31Q6 38 -11 33',k===2?gold:redC),k*13-12))+st(389,43,23)+path('M40 173L15 157M46 155L33 128M504 96L518 77M512 117L541 111','none',ink,7);
+if(i===3)a+=loops(13,k=>path('M'+(k*45)+' 0v332','none','#d8ceb2',1.5))+loops(8,k=>path('M0 '+(k*45)+'H560','none','#d8ceb2',1.5))+path('M38 263C185 116 117 315 51 165C27 108 181 63 166 178Q164 236 237 212C351 158 382 285 229 278','none',blueC,8)+gr(321,163,1,rr(-34,-151,68,248,gold,4,ink,5)+rr(-34,-151,68,42,redC,4,ink,5)+rr(-34,-113,68,19,white,1,ink,5)+path('M-34 95L0 160L34 95L17 87L0 98L-18 87Z',white,ink,5)+path('M-11 137L0 158L11 137Z',ink)+path('M-17-88V83M17-88V83','none',ink,3),43)+st(466,190,34,redC)+st(233,70,28,blueC);
+if(i===5)a+=gr(237,130,1,rr(-176,-90,352,156,blueC,40,ink,5)+path('M-113 58L-148 103L-76 65',blueC,ink,5)+loops(3,k=>circ(-75+k*61,-13,15,white)),-7)+gr(343,213,.94,rr(-155,-80,310,140,white,40,ink,5)+path('M74 57L138 98L123 50',white,ink,5)+path('M0 34 C-110-26 -20-78 0-39 C20-78 110-26 0 34',redC),6)+st(474,65,29)+st(125,285,26);
+if(i===6)a+=gr(280,166,1,rr(-171,-99,342,202,redC,20,ink,6)+rr(-153,-78,306,136,white,9,ink,6)+rr(-120,-51,240,83,ink,40)+loops(2,k=>circ(-80+k*160,-10,29,gold)+circ(-80+k*160,-10,12,ink))+path('M-106 100L-86 67H86L106 100Z',sky,ink,5),8)+gr(251,79,1,path('M0 0L-58-44V44ZM58 0L0-44V44Z',blueC,ink,5),-8)+st(461,263,24)+st(68,137,24);
+return svg(560,332,a)}
+const gift=svg(84,84,gr(43,47,1.15,present(0,0,1,blueC,gold,-9))+st(71,12,8,'#e34233'));
+const symbol=(i=0)=>'<i class="shape '+(i?'bl':'')+'">'+(i?'▲':'●')+'</i>';
+const logo=()=>'<div class="logo">'+gift+'<div>今晚开局<small>GAME NIGHT</small></div></div>';
+const qr=()=>svg(25,25,rr(0,0,25,25,white)+loops(21,a=>loops(21,b=>{if((a<8&&(b<8||b>12))||(a>12&&b<8))return '';return (a*a*3+b*43+a*b*7+Math.floor(b/2)+a)%13<6?rr(a+2,b+2,1,1,ink):''}))+[[2,2],[16,2],[2,16]].map(([a,b])=>rr(a,b,7,7,ink)+rr(a+1,b+1,5,5,white)+rr(a+2,b+2,3,3,ink)).join(''));
+
+const $=x=>document.getElementById(x);
+const txt=(x,d)=>$(x).textContent=d;
+const say=t=>txt('status',t);
+const songs=collection.songs;
+const norm=v=>String(v).normalize('NFKC').replace(/[\s\u200b-\u200f\ufeff]/g,'').toLowerCase();
+const clock=s=>Number.isFinite(s)?String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0'):'--:--';
+const esc=s=>String(s).replace(/[&<>"']/g,z=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[z]));
+const byId=new Map(songs.map(a=>[a.id,a]));
+const byTitle=new Map(songs.map(a=>[norm(a.title),a]));
+const usable=t=>valid(t,t.clip)&&t.lines?.some(l=>l.content&&l.time>=t.clip.start&&l.time<t.clip.end);
+const ready=t=>!!(usable(t)&&t.clip.confirmed);
+const dupe=t=>t.chartYears.length+Number(!!t.extraIndex)>1;
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function valid(t,c){return !!(t.file&&Number.isFinite(t.duration)&&c&&Number.isFinite(c.start)&&Number.isFinite(c.end)&&c.start>=0&&c.end<=t.duration+.001&&c.end-c.start>=29.9999&&c.end-c.start<=60.0001)}
+function parseLrc(source){
+ let lines=[];let off=Number(source.match(/\[offset:([+-]?\d+)\]/i)?.[1]||0)/1000;
+ for(let row of source.split(/\r?\n/)){
+  let marks=Array.from(row.matchAll(/\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\]/g));
+  if(!marks.length)continue;
+  let content=row.replace(/\[[^\]]*\]|<\d+:\d+(?:\.\d+)?>/g,'').trim();
+  for(let m of marks){let time=Math.max(0,+m[1]*60+(+m[2])+Number('0.'+(m[3]||0))-off);if(+m[2]<60)lines.push({time,content})}
+ }
+ lines.sort((a,b)=>a.time-b.time);let clean=[];
+ for(let l of lines){
+ let prev=clean.at(-1);if(prev&&prev.time===l.time){if(l.content&&!prev.content)prev.content=l.content;continue}
+ clean.push(l)}
+ return clean;
+}
+function findChorus(all,duration){
+ const a=all.filter(l=>l.content&&l.time<duration).slice(0,1500);
+ const keys=a.map(l=>norm(l.content).replace(/[\p{P}\p{S}]/gu,''));
+ let best=null;
+ for(let i=0;i<a.length;i++){
+  const start=Math.floor(a[i].time*10)/10;
+  if(duration-start<30||!keys[i])continue;
+  for(let j=i+3;j<a.length;j++){
+   if(keys[i]!==keys[j]||a[j].time-start<22)continue;
+   let repeat=0;
+   while(repeat<18&&i+repeat<j&&j+repeat<a.length&&a[i+repeat].time-start<59&&keys[i+repeat]&&keys[i+repeat]===keys[j+repeat])repeat++;
+   if(repeat<3||new Set(keys.slice(i,i+repeat)).size<3)continue;
+   const timings=a.slice(i+1).map(l=>l.time).concat(duration).filter(x=>x>=start+30&&x<=start+60);
+   const end=timings.sort((a,b)=>Math.abs(a-start-45)-Math.abs(b-start-45))[0];
+   if(end===undefined)continue;
+   const score=repeat*12+Math.min(a[i+repeat-1].time-start,42)*.5-Math.abs(start/duration-.33);
+   if(!best||score>best.score)best={start,end:Math.floor(end*10)/10,score,repeat,confirmed:false,method:'repeated-lines'}
+  }
+ }
+ return best;
+}
+const baseName=filename=>norm(filename.replace(/\.[^.]+$/,'').trim());
+const artistKey=x=>norm(x).replace(/[.·、&/，,＋+和]/g,'');
+function matchFile(filename){
+ let stem=filename.replace(/\.[^.]+$/,'').trim();
+ if(!stem)return null;
+ const plain=stem.replace(/^\d{1,3}(?:[.、_-]|\s+)+\s*/,'');
+ const exact=byTitle.get(norm(stem))||byId.get(stem.toUpperCase())||byTitle.get(norm(plain))||byId.get(plain.toUpperCase());
+ if(exact)return exact;
+ const parts=plain.split(/\s*[-–—_]\s*|[《》]/).map(s=>s.trim()).filter(Boolean);
+ if(parts.length!==2)return null;
+ const hits=parts.map(x=>byTitle.get(norm(x))).filter(Boolean);
+ if(hits.length!==1)return null;
+ const t=hits[0],artist=parts.find(x=>norm(x)!==norm(t.title));
+ if(!artist||/(?:remix|live|伴奏|翻唱|现场|版|纯音乐|串烧|剪辑)/i.test(artist))return null;
+ if(t.artist&&artistKey(t.artist)!==artistKey(artist))return null;
+ return t
+}
+function localBlob(f){
+ // Set a MIME hint only for a verified WAVE header. Never rename the user's file.
+ return waveAudio.has(f)?f.slice(0,f.size,'audio/wav'):f;
+}
+const waveAudio=new WeakSet();
+async function noteWave(f){
+ if(!/\.(wav|wave|wavn)$/i.test(f.name))return;
+ const bytes=new Uint8Array(await f.slice(0,12).arrayBuffer());
+ if(/^(RIFF|RF64|RIFX)[\s\S]{4}WAVE$/.test(String.fromCharCode(...bytes)))waveAudio.add(f);
+}
+function getDuration(file){return new Promise(resolve=>{
+ let a=document.createElement('audio'),url=URL.createObjectURL(localBlob(file)),ok=false;
+ function finish(n){if(ok)return;ok=true;clearTimeout(timer);a.removeAttribute('src');URL.revokeObjectURL(url);resolve(n)}
+ const timer=setTimeout(()=>finish(null),9500);
+ a.preload='metadata';a.onloadedmetadata=()=>finish(Number.isFinite(a.duration)?a.duration:null);a.onerror=()=>finish(null);a.src=url
+})}
+const sig=f=>[f.name,f.size,f.lastModified].join('|');
+let chosen=byTitle.get('稻香'),mode='wait',auto=true,bulk=false,activeURL='',playingRange=null,raf=0,progress={},locked='',busy=false;
+const a=$('audio');
+$('brand').innerHTML=logo();$('cover').innerHTML=art(1);
+function state(t){return ready(t)?'可接唱':t.clip?.confirmed?'待配歌词':t.clip?'待确认':t.file?'待选段':t.lines?.length?'待音频':'待匹配'}
+function visible(){
+ let keyword=norm($('search').value),filter=$('filter').value;
+ return songs.filter(t=>(!keyword||norm([t.title,t.artist||'',...t.chartYears,t.id].join(' ')).includes(keyword))&&({all:true,year:t.chartYears.length>0,extra:!t.chartYears.length,dup:dupe(t),linked:!!t.file,noAudio:!t.file,noLrc:!!t.file&&!t.lines?.length,pending:t.clip&&!t.clip.confirmed,ready:ready(t)})[filter])
+}
+function table(scroll=false){
+ let items=visible(),n=songs.filter(ready).length;
+ txt('result',items.length+' 首　·　已关联音频 '+songs.filter(t=>t.file).length);txt('count','可接唱 '+n+' / 141');
+ const seconds=songs.filter(ready).reduce((s,t)=>s+t.clip.end-t.clip.start,0);
+ txt('sizeHint',seconds?'已确认片段约 '+(seconds*.016).toFixed(1)+' MB。点「导出曲库」，再打开「导入曲库.command」压缩并加入房间。':'导入后按 AAC 128 kbps 保存，每首 45 秒约 0.72 MB。仅转换已确认的片段，原文件保留。');
+ $('list').innerHTML=items.map(t=>'<button class="row '+(t===chosen?'active':'')+'" data-id="'+t.id+'"><i>'+t.id.slice(2)+'</i><span class="track"><b>'+esc(t.title)+'</b><small>'+esc([t.artist||'歌手待定',...t.chartYears].join(' · '))+'</small></span><span class="badge '+(ready(t)?'matched':t.file?'linked':'')+'">'+state(t)+'</span></button>').join('')||'<p class="hint">未找到匹配的歌曲。可以试试一个更短的词，或切换筛选条件。</p>';
+ if(scroll){let row=$('list').querySelector('.active');if(row)$('list').scrollTop+=row.getBoundingClientRect().top-$('list').getBoundingClientRect().top}
+}
+function pause(){demoActive=false;cancelAnimationFrame(raf);a.pause();txt('play','播放')}
+function detach(){pause();a.removeAttribute('src');a.load();if(activeURL)URL.revokeObjectURL(activeURL);activeURL='';playingRange=null}
+function setTrack(t,m='wait',scroll=false){
+ detach();demoMode=false;chosen=t;mode=m;excerpt=m==='sing';if(m==='wait')standby=null;
+ if(t.file&&m!=='receive'){activeURL=URL.createObjectURL(localBlob(t.file));a.src=activeURL}
+ table(scroll);draw()
+}
+// The preview advances the UI clock only. It does not create an audio source.
+const sample=['戴好耳机，来试一下','这里会显示你的同步歌词','黄色标记当前这一行','下一行会从下方出现','点任意一行就能跳转','也可以直接拖动进度条','接棒时播放会暂停','先听队友传来的旋律','轮到你唱时再看新词','本轮预览结束'].map((content,i)=>({time:3*i,content}));
+let demoMode=false,demoPos=0,demoEpoch=0,demoActive=false,excerpt=false,lastIndex=-1,shown=[],lastTime=0;
+const fileRange=()=>demoMode?{start:0,end:30}:mode==='receive'||!chosen.file||mode==='sing'&&!ready(chosen)?null:(excerpt&&valid(chosen,chosen.clip)?chosen.clip:{start:0,end:chosen.duration});
+function focusPlayer(on,share=false){
+ document.body.classList.toggle('shared',on&&share);
+ if(!on&&demoMode)setTrack(chosen,'wait',true);
+ document.body.classList.toggle('focused',on);
+ $('focus').setAttribute('aria-pressed',String(on));txt('focus',on?'退出全屏':'全屏歌词');
+ for(const el of document.querySelectorAll('body>header,main>*:not(.layout),.layout>.panel,.right>.edit'))el.inert=on;
+ if(on)$('focus').focus({preventScroll:true});
+ else $('focus').focus();
+ syncRibbon(true);syncProjection(true)
+}
+$('focus').onclick=()=>focusPlayer(!document.body.classList.contains('focused'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('focused'))focusPlayer(false)});
+function syncRibbon(immediate=false){
+ const node=$('ribbon').children[lastIndex];if(!node)return;
+ const ribbon=$('ribbon');
+ if(immediate)ribbon.style.transition='none';
+ const y=($('rollBox').clientHeight-node.offsetHeight)/2-node.offsetTop;
+ ribbon.style.transform='translateY('+y+'px)';
+ if(immediate){void ribbon.offsetHeight;ribbon.style.transition=''}
+}
+new ResizeObserver(()=>syncRibbon(true)).observe($('rollBox'));
+function renderLyrics(range){
+ const lines=demoMode?sample:chosen.lines||[];
+ shown=range?lines.filter(l=>l.time>=range.start&&l.time<range.end&&l.content):[];
+ if(shown.length&&shown[0].time>range.start+.08)shown.unshift({time:range.start,content:'等待第一行…'});
+ $('rollBox').hidden=!shown.length;$('fallback').hidden=!!shown.length;
+ lastIndex=-1;
+ const rows=document.createDocumentFragment();
+ for(const [i,l] of shown.entries()){
+  const btn=document.createElement('button');
+  btn.textContent=l.content;btn.dataset.n=i;btn.title='跳转到 '+clock(l.time);
+  btn.tabIndex=-1;btn.onclick=()=>seekTo(l.time);rows.append(btn)
+ }
+ $('ribbon').replaceChildren(rows);
+}
+function frame(time,immediate=false){
+ const range=playingRange||fileRange();if(!range)return;
+ lastTime=Math.max(range.start,Math.min(range.end,time));
+ let lo=0,hi=shown.length;
+ while(lo<hi){const mid=(lo+hi)>>>1;if(shown[mid].time<=lastTime+.001)lo=mid+1;else hi=mid}
+ const idx=Math.max(0,lo-1),items=$('ribbon').children;
+ if(items.length&&idx!==lastIndex){
+  const snap=immediate||lastIndex<0||Math.abs(idx-lastIndex)>1;
+  items[lastIndex]?.classList.remove('current');items[idx].classList.add('current');lastIndex=idx;syncRibbon(snap);
+ }
+ const pos=lastTime-range.start;
+ $('seek').value=pos;txt('timer',clock(pos)+' / '+clock(range.end-range.start));syncProjection()
+}
+function seekTo(z){
+ const r=fileRange();if(!r)return;
+ z=Math.min(r.end,Math.max(z,r.start));
+ if(demoMode){demoPos=z;demoEpoch=performance.now()-z*1000}
+ else a.currentTime=z;
+ frame(z,true)
+}
+function demoPulse(){
+ if(!demoActive||!demoMode)return;
+ demoPos=Math.min(30,(performance.now()-demoEpoch)/1000);frame(demoPos);
+ if(demoPos>=30){demoPos=0;demoEpoch=performance.now();frame(0,true)}
+ raf=requestAnimationFrame(demoPulse)
+}
+function toggleSample(){
+ if(demoActive){pause();return}
+ if(demoPos>=30)demoPos=0;
+ demoActive=true;demoEpoch=performance.now()-demoPos*1000;txt('play','暂停');demoPulse()
+}
+$('demo').onclick=()=>{
+ if(busy)return;
+ detach();demoMode=true;standby=null;mode='sing';demoPos=6;excerpt=false;
+ draw();focusPlayer(true,true);toggleSample();
+}
+$('toggleRange').onclick=()=>{
+ if(demoMode){focusPlayer(false);return}
+ pause();playingRange=null;excerpt=!excerpt;draw();
+ if(chosen.file)a.currentTime=fileRange().start
+}
+$('mark').onclick=()=>{
+ if(mode!=='wait'||!chosen.file||demoMode)return;
+ const start=Math.floor(lastTime*10)/10,dur=Math.floor((chosen.duration-start)*10)/10;
+ if(dur<30){say('距离结尾不足 30 秒，请往前拖动。');return}
+ $('start').value=start;$('len').value=Math.min(45,dur);setManual()
+}
+function updateControls(){
+ const r=fileRange(),canPlay=!!r;
+ $('play').disabled=$('seek').disabled=!canPlay;
+ $('seek').max=canPlay?r.end-r.start:1;$('seek').value=0;txt('timer','--:-- / --:--');
+ $('mark').disabled=!chosen.file||mode!=='wait'||demoMode;
+ $('toggleRange').hidden=!demoMode&&!(mode==='wait'&&valid(chosen,chosen.clip));
+ txt('toggleRange',demoMode?'退出演示':excerpt?'听整首':'听选段');
+ txt('timeInfo',demoMode?'无声演示　/　30 秒':!r?mode==='receive'?'已静音，先听队友':'等待素材':excerpt?'选段　'+clock(r.start)+' – '+clock(r.end):'整首　/　'+(chosen.lines?.length?'同步歌词':'仅音频'));
+ if(demoMode){
+  txt('title','滚动歌词预览');txt('author','使用操作说明演示，无声音');txt('kicker','A 歌 B 调　 /　 私人耳机');
+  txt('desc','点一句文字或拖进度条，看看播放位置和高亮如何同步。');txt('assign','回到曲库');
+  for(const el of ['start','len','accept','suggest','listen','prev','next','inOrder'])$(el).disabled=true
+ }
+ renderLyrics(r);
+ if(r)frame(r.start,true);syncProjection(true);
+}
+
+function draw(){
+ let t=chosen,c=t.clip,r=mode==='receive',ok=valid(t,c),edit=mode==='wait'&&!!t.file,read=!!(ok&&!r&&(mode==='wait'||ready(t)));
+ $('wait').classList.toggle('active',mode==='wait');$('sing').classList.toggle('active',mode==='sing');$('receive').classList.toggle('active',r);
+ txt('title',r?'先听上一棒':t.title);txt('author',r?'等候曲已暂停 · 只听现场':(t.artist||'歌手待匹配')+(t.chartYears.length?'　/　'+t.chartYears.join('、'):'　/　补充歌单'));
+ txt('kicker',r?'接收旋律':mode==='sing'?'分配给你的干扰曲':t.id+'　/　自由点歌');
+ txt('prevLine',r?'现在先不要唱':mode==='sing'?'演唱中 · 双屏同步':'随选随听 · 本机预览');
+ txt('line',r?'记住传来的旋律':!t.file?'待关联音频':!t.lines?.length?'待关联同步歌词':!c?'待确认片段起点':mode==='sing'&&!ready(t)?'未确认，暂不播放':'准备就绪');
+ txt('nextLine',r?'听完再点“轮到我唱”':!t.file?'尚未播放音乐':!t.lines?.length?'支持 UTF-8 编码的 LRC 文件':'歌词跟随音频时间');
+ for(let el of ['prev','next','inOrder','shuffle'])$(el).disabled=mode!=='wait';
+ txt('assign',mode==='wait'?'模拟接棒 →':r?'轮到我唱 →':'回到等候');
+ txt('desc',r?'听前一位本人唱，暂时关闭耳机里的干扰曲。':mode==='wait'?'点「随机听」开始，播完一轮再重排。等候时只有你能看到歌词。':'用刚才的旋律唱干扰曲的词。片段循环播放，等候者和猜手请背屏。');
+ txt('screenMode',mode==='wait'?'等候中':r?'听上一棒':'正在演唱');
+ txt('screenAction',mode==='wait'?'阿梨正在唱给豆包听':r?'豆包唱给阿洛听':'阿洛唱给团子听');
+ txt('screenStatus',mode==='wait'?'第 1 → 2 棒':r?'第 2 → 3 棒':'第 3 → 4 棒');
+ txt('screenHint','演唱时只显示干扰曲歌词。');
+ $('seek').disabled=!read;$('play').disabled=!read;$('seek').max=ok?c.end-c.start:1;$('seek').value=0;txt('timer','--:-- / --:--');
+ $('start').disabled=$('len').disabled=!edit;$('start').value=c?+c.start.toFixed(2):'';$('len').value=c?+(c.end-c.start).toFixed(2):t.file?45:'';$('end').value=c?clock(c.end):'';
+ $('suggest').disabled=!edit||!t.lines?.length;$('accept').disabled=$('listen').disabled=!(edit&&ok);
+ txt('review',!t.file?'匹配实际演唱版本后再定时间。仅有歌名时不猜测副歌起点。':c?.confirmed?'已确认片段。'+(usable(t)?'可参与干扰曲分配。':'此段缺少有效时间轴，暂不进入分配池。'):c?.repeat?'找到 '+c.repeat+' 句连续重复，仅作副歌候选。请试听后确认。':c?'手动片段，试听后确认。':'没有可靠的重复段，请填写起点和时长试听。');
+ txt('attached',[t.file?.name,t.duration?clock(t.duration):'',t.lrc?.name,t.lines?.length?t.lines.length+' 行时间轴':''].filter(Boolean).join('　·　'));
+ updateControls()
+}
+function validInput(t){
+ const start=$('start').value===''?NaN:Number($('start').value),len=$('len').value===''?NaN:Number($('len').value);
+ const c={start,end:Math.round((start+len)*1000)/1000,method:'manual',confirmed:false};
+ if(!valid(t,c))return null;
+ return c
+}
+function setManual(){
+ pause();playingRange=null;const c=validInput(chosen);
+ if(!c){say('请输入有效起点与 30–60 秒的时长。片段不能超过歌曲末尾。');$('accept').disabled=$('listen').disabled=true;return}
+ excerpt=true;chosen.clip=c;say('');draw();table()
+}
+function tick(){
+ if(!playingRange)return;
+ if(a.currentTime>=playingRange.end-.01||a.ended){
+  if(mode==='sing'){rewindSegment();return}
+  pause();frame(playingRange.end);
+  if(mode==='wait'&&auto)randomWait();
+  return
+ }
+ frame(a.currentTime);if(!a.paused)raf=requestAnimationFrame(tick)
+}
+async function startSound(fromStart=false){
+ if(demoMode){toggleSample();return}
+ if(fromStart&&valid(chosen,chosen.clip)){excerpt=true;playingRange=null;draw()}
+ const c=fileRange();
+ if(mode==='receive'||!c||(mode==='sing'&&!ready(chosen)))return;
+ if(!fromStart&&!a.paused){pause();return}
+ cancelAnimationFrame(raf);
+ const id=chosen.id,ref=activeURL;
+ if(a.readyState===0)await new Promise(resolve=>{a.addEventListener('loadedmetadata',resolve,{once:true});setTimeout(resolve,1500)});
+ if(id!==chosen.id||ref!==activeURL||mode==='receive')return;
+ playingRange={...c};
+ try{if(fromStart||lastTime<c.start||lastTime>=c.end-.05)a.currentTime=c.start;else if(Math.abs(a.currentTime-lastTime)>.15)a.currentTime=lastTime;
+ await a.play();if(activeURL!==ref)return;txt('play','暂停');tick()}catch{if(activeURL===ref)say('请确认本机音频可播，重新点播放。')}
+}
+a.addEventListener('ended',()=>{if(playingRange&&a.ended)tick()});
+a.addEventListener('pause',()=>{if(a.paused)txt('play','播放')});
+a.addEventListener('timeupdate',()=>{if(playingRange&&a.currentTime>=playingRange.end&&!a.paused&&!a.ended)tick()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+$('seek').oninput=()=>{if(fileRange())seekTo(fileRange().start+Number($('seek').value))};
+$('play').onclick=()=>startSound();$('listen').onclick=()=>startSound(true);
+$('start').onchange=$('len').onchange=setManual;
+$('suggest').onclick=()=>{const c=findChorus(chosen.lines,chosen.duration);if(!c){say('没有找到可靠重复段，保留原设置。');return}pause();playingRange=null;excerpt=true;chosen.clip=c;draw();table();say('已定位重复段，尚未确认。')};
+$('accept').onclick=()=>{if(!valid(chosen,chosen.clip))return;chosen.clip.confirmed=true;pause();playingRange=null;excerpt=true;draw();a.currentTime=chosen.clip.start;table();say('《'+chosen.title+'》已确认选段。请在关闭前导出曲库进度。')};
+$('list').onclick=e=>{let n=e.target.closest('[data-id]');if(n&&!busy){setTrack(byId.get(n.dataset.id));say('')}};
+$('filter').onchange=$('search').oninput=()=>{table();$('list').scrollTop=0};
+function shift(n){const pool=visible();if(!pool.length)return;let j=pool.indexOf(chosen);setTrack(pool[j===-1?0:(j+n+pool.length)%pool.length],'wait',true)}
+$('next').onclick=()=>shift(1);$('prev').onclick=()=>shift(-1);$('inOrder').onclick=()=>{auto=!auto;txt('inOrder','连播'+(auto?'开':'关'));$('inOrder').setAttribute('aria-pressed',String(auto))};
+let standby=null;
+function wait(){const resume=mode!=='wait'&&!demoMode;setTrack(standby||chosen,'wait',true);standby=null;say('');if(resume&&auto&&songs.some(t=>t.file))randomWait()}
+function receive(){if(mode==='wait')standby=chosen;setTrack(standby||chosen,'receive')}
+function sing(){
+ if(mode==='sing')return;
+ if(mode==='wait')standby=chosen;
+ const pool=songs.filter(t=>ready(t)&&t!==standby);
+ if(!pool.length&&standby&&ready(standby))pool.push(standby);
+ let t=rnd(pool)||songs.find(t=>t.title===(standby?.title==='童话'?'青花瓷':'童话'));
+ if(!pool.length&&ready(t))t=songs.find(x=>!ready(x));
+ setTrack(t,'sing',true);if(pool.length){say('已从确认过的曲目中分配，当前为本机模拟。');startSound(true)}
+ else say('分配演示。需要至少另一首已确认片段与同步歌词，才会自动播放。')
+}
+$('wait').onclick=wait;$('receive').onclick=receive;$('sing').onclick=sing;$('assign').onclick=()=>demoMode?(setTrack(chosen,'wait',true),focusPlayer(false)):mode==='wait'?receive():mode==='receive'?sing():wait();
+function importFiles(m){if(busy)return;bulk=m;$('files').value='';$('files').click()}
+$('many').onclick=()=>importFiles(true);$('single').onclick=()=>importFiles(false);
+$('directory').hidden=!('webkitdirectory' in $('folder'));
+$('directory').onclick=()=>{if(!busy){bulk=true;$('folder').value='';$('folder').click()}};
+$('folder').onchange=$('files').onchange=async e=>{
+ const fs=Array.from(e.target.files);if(!fs.length)return;
+ const dict=new Map(),skipped=[];const first=chosen;
+ for(const f of fs){
+  let t=bulk?matchFile(f.name):chosen;
+  const type=/\.lrc$/i.test(f.name)?'lrc':/\.(mp3|m4a|mp4|aac|flac|wav|wave|wavn|opus|ogg|weba|webm)$/i.test(f.name)||f.type.startsWith('audio/')?'audio':'';
+  if(!type)continue;if(!t){skipped.push(f.name+' ｜ 未匹配或版本不明');continue}
+  if(!dict.has(t))dict.set(t,{audio:[],lrc:[]});
+  dict.get(t)[type].push(f)
+ }
+ let n=0,v=0,h=0;busy=true;detach();standby=null;let firstMatched=null;
+ try{
+ for(let [t,d] of dict){
+  say('正在核对 '+(++v)+' / '+dict.size+' 首…');
+  if(d.audio.length>1||d.lrc.length>1){skipped.push(t.title+' 多个版本');continue}
+  let f=d.audio[0],l=d.lrc[0];
+  if(bulk&&((f&&t.file&&sig(f)!==sig(t.file))||(l&&t.lrc&&sig(l)!==sig(t.lrc)))){skipped.push(t.title+' ｜ 已有关联文件，请手动更换');continue}
+  if(bulk&&(f||t.file)&&(l||t.lrc)&&baseName((f||t.file).name)!==baseName((l||t.lrc).name)){skipped.push(t.title+' ｜ 音频和歌词文件名不同');continue}
+  if(!bulk&&f&&t.file&&sig(f)!==sig(t.file)&&!confirm('替换《'+t.title+'》的音频并清除旧选段和旧歌词？'))continue;
+  if(f)await noteWave(f);
+  let dur=f?await getDuration(f):t.duration;
+  if(f&&!dur){skipped.push(f.name+' 音频不可用，请确认下载已完成且浏览器能解码');continue}
+  let lines=null;
+  if(l)try{
+   if(l.size>2000000)throw Error();
+   let text=await l.text();
+   if(text.includes('�'))text=new TextDecoder('gb18030',{fatal:true}).decode(await l.arrayBuffer());
+   lines=parseLrc(text);
+   if(lines.length>5000)throw Error();
+  }catch{skipped.push(l.name+' ｜ 歌词文件不可读');l=null;lines=null}
+  if(l&&!lines.some(x=>x.content)){skipped.push(l.name+' 时间轴不可用');l=null;lines=null}
+  if(!l&&!f)continue;
+  if(f&&t.file&&sig(f)!==sig(t.file)){t.clip=null;t.lines=null;t.lrc=null}
+  if(f){t.file=f;t.duration=dur}
+  if(l){if(t.lrc&&sig(t.lrc)!==sig(l))t.clip=null;t.lrc=l;t.lines=lines}
+  const old=progress[t.id];
+  if(t.file&&old&&old.audioKey===sig(t.file)&&old.lyricKey===(t.lrc?sig(t.lrc):null)&&valid(t,old.clip))t.clip={...old.clip};
+  if(!t.clip&&t.file&&t.lines?.length)t.clip=findChorus(t.lines,t.duration);
+  if(t.clip&&!t.clip.confirmed)h++;
+  firstMatched??=t;n++
+ }
+ }finally{
+  busy=false;setTrack(firstMatched||first,'wait',true);
+  say('已关联 '+n+' 首，'+h+' 个候选段待确认。'+(skipped.length?'另有 '+skipped.length+' 项待核对。':''));
+  $('issues').hidden=!skipped.length;txt('trouble','查看 '+skipped.length+' 项待核对文件');
+  $('filesToCheck').replaceChildren(...skipped.map(name=>{const li=document.createElement('li');li.textContent=name;return li}))
+ }
+};
+$('save').onclick=()=>{
+ const out={...collection,songs:songs.map(t=>{let {id,title,artist,chartYears,extraIndex}=t;let item={id,title,artist,chartYears,extraIndex};let old=progress[id];return {...item,...(old&&!t.file?{audioKey:old.audioKey,lyricKey:old.lyricKey,clip:old.clip}:{audioKey:t.file?sig(t.file):null,lyricKey:t.lrc?sig(t.lrc):null,clip:t.clip||null})}})};
+ let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));link.download='GameNight-141-progress.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+};
+$('load').onclick=()=>{$('readJson').value='';$('readJson').click()};
+$('readJson').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return;
+ try{let c=JSON.parse(await f.text());if(!Array.isArray(c.songs)||c.songs.length!==141||!c.songs.every((t,i)=>t.id===songs[i].id&&t.title===songs[i].title))throw Error();
+ progress=Object.fromEntries(c.songs.map(t=>[t.id,t]));say('已载入记录。请选择对应版本的文件，匹配后自动恢复选段。')
+ }catch{say('文件与这 141 首歌不匹配，已保留原状态。')}
+};
+// Both views consume one playback clock. The projection receives no audio, artist,
+// song title, answer metadata or file handles.
+let projector=null,screenCache='';
+function syncProjection(force=false){
+ const visible=mode==='sing'&&shown.length>0;
+ const range=fileRange();
+ const pos=visible?lastTime-range.start:0;
+ const key=[visible,mode,lastIndex,Math.floor(pos*5),demoMode].join('/');
+ if(!force&&screenCache===key)return;
+ screenCache=key;
+ const outputs=[document];
+ if(projector&&!projector.closed)try{if(projector.document.getElementById('theater'))outputs.push(projector.document)}catch{projector=null}
+ for(const doc of outputs){
+  const el=id=>doc.getElementById(id);
+  const write=(id,s)=>{if(el(id).textContent!==s)el(id).textContent=s};
+  write('screenMode',mode==='wait'?'等候中':mode==='receive'?'听上一棒':'正在演唱');
+  write('screenAction',mode==='wait'?'等候曲仅自己可见':mode==='receive'?'请先听上一棒':'请先关联本轮素材');
+  write('screenStatus',mode==='wait'?'第 1 → 2 棒':mode==='receive'?'第 2 → 3 棒':'第 3 → 4 棒');
+  write('screenHint',visible?'等候者和猜手请背屏':'开唱后才显示干扰曲歌词');
+  write('tvFlag',demoMode?'无声演示　·　操作说明':'大屏　/　红队');
+  el('broadcast').hidden=!visible;el('screenAction').hidden=visible;
+  for(const [j,id] of [[-1,'tvPrev'],[0,'tvLine'],[1,'tvNext']]){
+   const line=visible?shown[lastIndex+j]?.content||'':'';
+   if(line!==el(id).textContent){
+    write(id,line);
+    if(visible&&!matchMedia('(prefers-reduced-motion: reduce)').matches)el(id).animate?.([{transform:'translateY(.5em)',opacity:.45},{transform:'translateY(0)',opacity:1}],{duration:285,easing:'ease-out'})
+   }
+  }
+  el('tvProgress').hidden=!visible;
+  if(visible){
+   el('tvProgress').style.setProperty('--played',Math.min(100,100*pos/(range.end-range.start))+'%');
+   write('tvClock',clock(pos)+' / '+clock(range.end-range.start))
+  }else write('tvClock','')
+ }
+}
+function popScreen(){
+ if(projector&&!projector.closed)try{if(projector.document.getElementById('theater')){projector.focus();return}}catch{}
+ projector=window.open('','_blank','popup,width=1100,height=700');
+ if(!projector){txt('mirrorStatus','请允许弹出窗口，或使用双屏预览。');return}
+ const d=projector.document;
+ d.documentElement.lang='zh-CN';d.title='今晚开局 · 现场大屏';
+ d.head.append(document.querySelector('style').cloneNode(true));
+ d.body.className='projecting';d.body.append($('theater').cloneNode(true));
+ syncProjection(true);txt('mirrorStatus','已打开大屏，可将该窗口拖到电视。')
+}
+$('projection').onclick=popScreen;
+$('shared').onclick=()=>focusPlayer(true,true);
+$('close').onclick=()=>focusPlayer(false);
+window.addEventListener('pagehide',()=>{if(projector&&!projector.closed)projector.close()});
+const heard=new Set();
+function drawWaiting(pool=songs.filter(t=>t.file)){
+ if(!pool.length)return null;
+ if(pool.includes(chosen))heard.add(chosen.id);
+ let options=pool.filter(t=>!heard.has(t.id));
+ if(!options.length){heard.clear();options=pool.filter(t=>t!==chosen)}
+ const next=rnd(options)||pool[0];heard.add(next.id);return next
+}
+function randomWait(){
+ if(mode!=='wait'||busy)return;
+ const next=drawWaiting();if(!next){say('先关联本地音频，就能随机畅听。');return}
+ setTrack(next,'wait',true);startSound(!!next.clip?.confirmed)
+}
+function rewindSegment(){
+ const start=playingRange.start;
+ cancelAnimationFrame(raf);a.currentTime=start;frame(start,true);
+ if(a.paused)a.play().then(()=>{txt('play','暂停');tick()}).catch(()=>{pause();say('请点播放继续。')});
+ else raf=requestAnimationFrame(tick)
+}
+
+$('shuffle').onclick=randomWait;
+setTrack(chosen,'wait',true);
+
+</script></body></html>

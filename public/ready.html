@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>派对曲库 · 今晚开局</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="app.css">
+<style>
+:root{--ink:#1c1917;--blue:#2353a3;--red:#bd3523;--gold:#f4c444;--paper:#fffaf0}
+#hostbar a{color:var(--paper);font-size:15px}
+#hostbar strong{margin-right:auto;letter-spacing:1px}
+#hostbar strong:before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px #d53629;margin:0 12px 0 5px}
+main{padding-bottom:25px}
+.lead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lead p{font-size:14px}
+#refresh{white-space:nowrap;background:var(--paper)}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:start}
+.collection{display:flex;flex-direction:column;height:clamp(470px,calc(100dvh - 200px),820px)}
+#search{font:inherit;width:100%;padding:12px 16px;border:2px solid;border-radius:8px;background:#fffdf8}
+#filters{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+#filters button{border-radius:20px;padding:7px 11px;font-size:14px}
+#filters button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#list{overflow:auto;border-block:2px solid;scrollbar-width:thin;flex:1}
+.track{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 10px;border:0;border-bottom:1px solid #d6cfc1;border-radius:0;font-variant-numeric:tabular-nums}
+.track:hover{background:#e9e3d5;box-shadow:none}
+.track[aria-current=true]{background:#fce7a3}
+.track:focus-visible{outline-offset:-3px}
+.track b,.track small{display:block;overflow-wrap:anywhere}
+.track b{font-size:17px}
+.track small{font-size:14px;color:#665e56;margin-top:3px;font-weight:500}
+.track span{margin-right:auto}
+.track i{font-style:normal;font-size:12px;flex:none;color:var(--blue);padding:4px 7px;background:#dfebfc;border-radius:5px}
+.track .warn{background:#ffe0d3;color:#922d1a}
+.track .auto{background:#f6d77a;color:#443313}
+.track svg{flex:none}
+.track time{font-size:13px;color:#655c50}
+#list p{padding:28px 10px;text-align:center}
+.deck{border:3px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 4px var(--ink);background:#eae3d5}
+.jacket{background:#1c3e78;color:var(--paper);display:flex;align-items:center;gap:20px;padding:22px 24px;min-height:153px;position:relative}
+.jacket:after{content:"";position:absolute;inset:auto 0 0;height:7px;background:linear-gradient(90deg,var(--gold) 0 33%,#d53629 33% 66%,#4274be 66%)}
+.jacket small{color:#ffde7d;font-weight:800;font-size:14px}
+.jacket h2{font-size:clamp(23px,2.1vw,32px);line-height:1.25;margin:6px 0;overflow-wrap:anywhere}
+.jacket p{color:var(--paper);overflow-wrap:anywhere}
+.disc{flex:none;width:clamp(84px,9vw,124px);aspect-ratio:1;border:3px solid #161310;border-radius:50%;background:radial-gradient(circle,var(--paper) 0 4%,var(--ink) 4.5% 6%,#d53629 6.5% 22%,var(--gold) 23% 32%,transparent 33%),conic-gradient(from -25deg,transparent,#fff4 9%,transparent 18% 50%,#fff4 59%,transparent 68%),repeating-radial-gradient(circle,#171514 0 3px,#34302d 4px 5px);box-shadow:4px 4px #10294e}
+#lines{background:var(--ink);text-align:center;padding:12px 16px;height:clamp(215px,calc(100dvh - 537px),465px);overflow:auto;scrollbar-width:thin;font-size:18px}
+#lines p{color:#c7bdb0;padding:6px 0;line-height:1.5;overflow-wrap:anywhere}
+#lines p.on{color:#ffcf47;font-weight:800;font-size:1.24em}
+#lines .hint{font-size:16px;padding:26px 4px}
+.controls{display:flex;align-items:center;gap:10px;padding:16px 18px;font-variant-numeric:tabular-nums;font-weight:700;font-size:14px}
+#seek{accent-color:var(--red);flex:1;min-width:50px;cursor:pointer}
+#toggle{color:white;background:var(--red);border:2px solid var(--ink);padding:10px 16px;border-radius:26px;flex:none}
+#toggle:disabled{opacity:.55;cursor:default}
+#notice{font-size:14px;padding:0 18px 15px}
+#alert{background:#ffe4c6;color:#832d1f;padding:8px 14px;margin:10px 0}
+#alert:empty{display:none}
+@media(max-width:820px){
+.layout{display:flex;flex-direction:column-reverse;gap:22px;align-items:stretch}
+.collection{height:65dvh;min-height:350px}
+.jacket{padding:13px 16px 18px;min-height:100px;gap:14px}
+.disc{width:76px}
+#lines{height:154px;font-size:15px;padding:7px 12px}
+#notice{padding:0 12px 10px;font-size:13px}
+.controls{padding:10px;gap:6px}
+#toggle{padding:8px 12px}
+#hostbar a{font-size:13px}
+#hostbar>div{padding:10px 0;min-height:54px}
+#filters button{padding:6px 8px;font-size:13px}
+.track{gap:8px;padding:10px 6px}
+.track b{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header id="hostbar" class="mast"><div>
+<strong>今晚开局</strong>
+<a href="Songbook-Player.html" target="_blank" rel="noopener">手动选段</a>
+<button id="back">‹ 回大厅</button>
+</div></header>
+<main>
+<div class="lead"><div><h1>派对曲库</h1>
+<p>双击「批量整理曲库.command」，完成后刷新曲库。仅房主可见。</p></div>
+<button id="refresh">刷新曲库</button></div>
+<p id="alert" role="alert"></p>
+<div class="layout">
+<section class="collection" aria-label="曲目">
+<input id="search" type="search" placeholder="搜索歌名或歌手" aria-label="搜索歌名或歌手" autocomplete="off">
+<div id="filters" role="group" aria-label="筛选曲目"></div>
+<div id="list"><p>正在读取曲库…</p></div>
+</section>
+<section class="deck" aria-label="选段试听">
+<div class="jacket"><div class="disc" aria-hidden="true"></div>
+<div><small id="source">选段试听</small><h2 id="title">派对曲库</h2><p id="artist"></p></div></div>
+<div id="lines" aria-label="同步歌词"></div>
+<div class="controls">
+<button id="toggle" disabled>播放</button><time id="elapsed">0:00</time>
+<input id="seek" type="range" min="0" max="0" step="0.01" value="0" aria-label="播放进度" disabled>
+<time id="total">0:00</time>
+</div>
+<p id="notice">选择曲目试听选段，拖动进度条可跳转。</p>
+<audio id="audio" preload="none"></audio>
+</section>
+</div>
+</main>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const audio = get('audio'), seek = get('seek'), toggle = get('toggle');
+let records = [], current = null, filter = 'all', lineIndex = -1, lyrics = [];
+const labels = {speech:'自动转写', 'embedded-aligned':'内嵌歌词校时', sidecar:'同步歌词', embedded:'内嵌歌词'};
+const issues = {missing:'待补歌',failed:'处理失败',ambiguous:'匹配冲突',cached:'已缓存'};
+const isAuto = item => item.method === 'speech' || item.source === 'speech';
+const flagged = item => !!item.flags?.length;
+const filters = [
+  ['all','全部',()=>true],
+  ['ready','已就绪',item=>item.playable],
+  ['missing','待补歌',item=>item.status==='missing' && !item.playable],
+  ['auto','自动转写',isAuto],
+  ['review','需检查',item=>flagged(item) || ['failed','ambiguous'].includes(item.status) || (!item.playable && item.status!=='missing')]
+];
+function stamp(seconds) {
+  const t = Math.max(0,Math.floor(Number(seconds)||0));
+  return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+}
+function node(tag,value,cls='') {
+  const element = document.createElement(tag);
+  element.textContent = value || '';
+  element.className = cls;
+  return element;
+}
+function message(content) {
+  get('lines').replaceChildren(node('p',content,'hint'));
+}
+function sourceName(item) {
+  if (item.source==='starter') return '内置曲目 · 公版乐谱与原创唱词';
+  if (!item.playable) return issues[item.status] || '选段不可用';
+  return isAuto(item) ? labels.speech : labels[item.method] || labels[item.source] || '本地选段';
+}
+function explain(item) {
+  if (!item.playable) return ({
+    missing:'未找到对应的本地音源。补齐后重新整理曲库。',
+    ambiguous:'找到多个可能的版本，请核对歌名、歌手和版本后重新整理。',
+    failed:'选段处理未完成。请检查本地音源，或使用手动选段工具。'
+  })[item.status] || '没有可用的选段。请重新整理曲库后刷新。';
+  if (flagged(item)) return '部分歌词或时间点需要核对，请试听确认。';
+  if (isAuto(item)) return '歌词由语音自动转写，可能有错字，请试听确认。';
+  return '拖动进度条可跳转，歌词随播放进度高亮。';
+}
+function renderFilters() {
+  get('filters').replaceChildren(...filters.map(([key,label,test])=>{
+    const button = node('button',label+' '+records.filter(test).length);
+    button.dataset.key = key;
+    button.setAttribute('aria-pressed',String(filter===key));
+    button.onclick = ()=>{
+      filter = key;
+      for (const other of get('filters').children) other.setAttribute('aria-pressed',String(other===button));
+      renderList();
+    };
+    return button;
+  }));
+}
+function renderList() {
+  const query = get('search').value.trim().toLowerCase();
+  const match = filters.find(([key])=>key===filter)[2];
+  const visible = records.filter(item=>match(item) && (item.title+' '+item.artist).toLowerCase().includes(query));
+  const list = get('list');
+  list.replaceChildren(...visible.map(item=>{
+    const button = node('button','','track');
+    button.dataset.id = item.id;
+    button.setAttribute('aria-current',String(current===item));
+    const name = node('span');
+    name.append(node('b',item.title),node('small',item.artist));
+    button.innerHTML = item.playable
+      ? '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2353a3"/><path d="M9 6.8 17 12 9 17.2Z" fill="#fffaf0"/></svg>'
+      : '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="#ae442c" stroke-width="2"/><path d="M12 6V14M12 16V18" stroke="#ae442c" stroke-width="2"/></svg>';
+    button.append(name);
+    if (item.playable) button.append(node('time',stamp(item.duration)));
+    button.append(node('i',item.playable ? (isAuto(item)?'自动转写':flagged(item)?'需检查':'已就绪') : sourceName(item), !item.playable || flagged(item)?'warn':isAuto(item)?'auto':''));
+    button.onclick = ()=>{
+      select(item,true);
+      if (matchMedia('(max-width:820px)').matches) document.querySelector('.deck').scrollIntoView({block:'center'});
+    };
+    return button;
+  }));
+  if (!visible.length) list.append(node('p',records.length ? '没有匹配的曲目，请换个关键词或筛选条件。' : '曲库暂时为空。请先批量整理曲库。'));
+  list.scrollTop = 0;
+}
+function sync() {
+  if (!current?.playable) return;
+  const now = audio.currentTime || 0;
+  const duration = Number.isFinite(audio.duration) && audio.duration>0 ? audio.duration : current.duration;
+  seek.max = duration;
+  seek.value = now;
+  get('elapsed').textContent = stamp(now);
+  get('total').textContent = stamp(duration);
+  let index = -1;
+  while (index+1<lyrics.length && lyrics[index+1].time<=now) index++;
+  if (index===lineIndex) return;
+  const panel = get('lines');
+  panel.children[lineIndex]?.classList.remove('on');
+  const line = panel.children[index];
+  lineIndex = index;
+  if (!line) { panel.scrollTop=0; return; }
+  line.classList.add('on');
+  panel.scrollTop += line.getBoundingClientRect().top-panel.getBoundingClientRect().top-(panel.clientHeight-line.offsetHeight)/2;
+}
+function select(item,play=false) {
+  audio.pause();
+  audio.removeAttribute('src');
+  audio.load();
+  current = item;
+  lyrics = [];
+  lineIndex = -1;
+  get('lines').replaceChildren();
+  get('lines').scrollTop = 0;
+  toggle.disabled = seek.disabled = !item?.playable;
+  toggle.textContent = '播放';
+  seek.max = seek.value = 0;
+  get('elapsed').textContent = get('total').textContent = '0:00';
+  get('title').textContent = item?.title || '暂无选段';
+  get('artist').textContent = item?.artist || '';
+  get('source').textContent = item ? sourceName(item) : '选段试听';
+  get('notice').textContent = item?.playable ? explain(item) : '整理完成后，点击上方「刷新曲库」。';
+  for (const row of get('list').querySelectorAll('.track')) row.setAttribute('aria-current',String(row.dataset.id===item?.id));
+  if (!item) return message('双击「批量整理曲库.command」准备本地选段。');
+  if (!item.playable) return message(explain(item));
+  lyrics = (item.lines||[]).filter(line=>Number.isFinite(line.time) && line.content).sort((a,b)=>a.time-b.time);
+  if (lyrics.length) get('lines').replaceChildren(...lyrics.map(line=>node('p',line.content)));
+  else message('此选段暂无同步歌词。');
+  audio.src = item.url;
+  sync();
+  if (play) start();
+}
+async function start() {
+  const item = current;
+  try {
+    if (audio.ended) audio.currentTime = 0;
+    await audio.play();
+  } catch(error) {
+    if (item===current && error.name!=='AbortError') get('notice').textContent='无法播放选段，请刷新曲库后重试。';
+  }
+}
+toggle.onclick = ()=>audio.paused ? start() : audio.pause();
+seek.oninput = ()=>{ audio.currentTime = Number(seek.value); sync(); };
+for (const event of ['timeupdate','seeked','loadedmetadata','durationchange']) audio.addEventListener(event,sync);
+for (const event of ['play','pause','ended']) audio.addEventListener(event,()=>{
+  toggle.textContent = audio.paused || audio.ended ? '播放' : '暂停';
+  sync();
+});
+audio.onerror = ()=>{ if (current?.playable && audio.error) get('notice').textContent='无法播放选段，请刷新曲库后重试。'; };
+async function read(url) {
+  const response = await fetch(url,{cache:'no-store'});
+  if (!response.ok) throw new Error('Unavailable');
+  return response.json();
+}
+async function refresh() {
+  get('refresh').disabled = true;
+  get('alert').textContent = '';
+  try {
+    const [library,inventory] = await Promise.all([read('/library?ip=127.0.0.1'),read('/inventory').catch(()=>null)]);
+    const items = new Map();
+    for (const entry of inventory?.entries||[]) items.set(String(entry.id),{...entry,id:String(entry.id),playable:false});
+    for (const track of library) {
+      const id = String(track.id);
+      items.set(id,{...items.get(id),...track,id,playable:!!track.url});
+    }
+    records = [...items.values()];
+    if (!inventory) get('alert').textContent = '未读到整理清单，仅显示本地已有选段。';
+    select(records.find(item=>item.id===current?.id) || records.find(item=>item.playable) || records[0]);
+    renderFilters();
+    renderList();
+  } catch {
+    get('alert').textContent = '无法读取曲库，请确认房主服务已启动后重试。';
+    if (!records.length) { select(null); get('list').replaceChildren(node('p','曲库暂时不可用。')); }
+  } finally { get('refresh').disabled = false; }
+}
+get('search').oninput = renderList;
+get('refresh').onclick = refresh;
+get('back').onclick = ()=>{
+  audio.pause();
+  if (window.opener && !window.opener.closed) window.opener.focus();
+  window.close();
+  get('alert').textContent = '请切回原来的游戏大厅标签页。';
+};
+if (location.protocol==='https:') {
+  document.querySelector('#hostbar a')?.remove();
+  document.querySelector('.lead p').textContent='仅房主可见。开局前请暂停试听，避免其他玩家听到。';
+  refresh();
+} else if (['127.0.0.1','localhost'].includes(location.hostname)) refresh();
+else document.body.replaceChildren(node('p','请在房主电脑上从游戏大厅打开曲库。'));
+</script>
+</body>
+</html>

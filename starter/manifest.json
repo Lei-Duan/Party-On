@@ -1,0 +1,2167 @@
+[
+  {
+    "id": "GN800",
+    "title": "小星星",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 35.833991,
+    "lines": [
+      {
+        "time": 0,
+        "content": "星星趴在玻璃上"
+      },
+      {
+        "time": 6.066,
+        "content": "偷看我们捉迷藏"
+      },
+      {
+        "time": 12.012,
+        "content": "一颗躲进云朵里"
+      },
+      {
+        "time": 17.417,
+        "content": "一颗落在我手心"
+      },
+      {
+        "time": 23.363,
+        "content": "数来数去少一颗"
+      },
+      {
+        "time": 28.769,
+        "content": "原来挂在你头顶"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "962743cea1d34a97f468937bfc0cca77"
+  },
+  {
+    "id": "GN801",
+    "title": "铃儿响叮当",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 45.06,
+    "lines": [
+      {
+        "time": 0,
+        "content": "赶着风 追着雪"
+      },
+      {
+        "time": 2.817,
+        "content": "跑到你家门前"
+      },
+      {
+        "time": 5.513,
+        "content": "围巾飞到屋顶上"
+      },
+      {
+        "time": 8.21,
+        "content": "帽子滚到路边"
+      },
+      {
+        "time": 10.907,
+        "content": "推开门 暖烘烘"
+      },
+      {
+        "time": 13.603,
+        "content": "一屋子的笑脸"
+      },
+      {
+        "time": 16.3,
+        "content": "我把满身的雪花"
+      },
+      {
+        "time": 18.996,
+        "content": "抖在你们身边"
+      },
+      {
+        "time": 22.03,
+        "content": "赶着风 追着雪"
+      },
+      {
+        "time": 24.727,
+        "content": "跑到你家门前"
+      },
+      {
+        "time": 27.423,
+        "content": "围巾飞到屋顶上"
+      },
+      {
+        "time": 30.12,
+        "content": "帽子滚到路边"
+      },
+      {
+        "time": 32.817,
+        "content": "推开门 暖烘烘"
+      },
+      {
+        "time": 35.513,
+        "content": "一屋子的笑脸"
+      },
+      {
+        "time": 38.21,
+        "content": "我把满身的雪花"
+      },
+      {
+        "time": 40.907,
+        "content": "抖在你们身边"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "2b389d5920663074908e1746cf9c571e"
+  },
+  {
+    "id": "GN802",
+    "title": "平安夜",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 32.097007,
+    "lines": [
+      {
+        "time": 0,
+        "content": "灯一盏 雪一片"
+      },
+      {
+        "time": 5.263,
+        "content": "夜已深 风也轻"
+      },
+      {
+        "time": 8.691,
+        "content": "窗台放着两杯热茶"
+      },
+      {
+        "time": 15.549,
+        "content": "门前留着一行脚印"
+      },
+      {
+        "time": 20.691,
+        "content": "等你推开小门"
+      },
+      {
+        "time": 25.834,
+        "content": "把冬天关在外面"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "0c884bd6331a02fb64e45305141ac271"
+  },
+  {
+    "id": "GN803",
+    "title": "绕着桑树丛",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 48.74,
+    "lines": [
+      {
+        "time": 0,
+        "content": "围着小树转个圈"
+      },
+      {
+        "time": 3.12,
+        "content": "你先转我后转"
+      },
+      {
+        "time": 6.12,
+        "content": "左脚碰到右脚尖"
+      },
+      {
+        "time": 9.37,
+        "content": "又撞成一团"
+      },
+      {
+        "time": 12.12,
+        "content": "说好这次不许笑"
+      },
+      {
+        "time": 15.12,
+        "content": "偏偏有人打个嗝"
+      },
+      {
+        "time": 18.12,
+        "content": "我还在找谁捣乱"
+      },
+      {
+        "time": 21.62,
+        "content": "自己先破功"
+      },
+      {
+        "time": 23.87,
+        "content": "围着小树转个圈"
+      },
+      {
+        "time": 26.87,
+        "content": "你先转我后转"
+      },
+      {
+        "time": 29.87,
+        "content": "左脚碰到右脚尖"
+      },
+      {
+        "time": 33.12,
+        "content": "又撞成一团"
+      },
+      {
+        "time": 35.87,
+        "content": "说好这次不许笑"
+      },
+      {
+        "time": 38.87,
+        "content": "偏偏有人打个嗝"
+      },
+      {
+        "time": 41.87,
+        "content": "我还在找谁捣乱"
+      },
+      {
+        "time": 45.37,
+        "content": "自己先破功"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "8eb1cb52294a9ba40188a4e01d732ebb"
+  },
+  {
+    "id": "GN804",
+    "title": "三只小老鼠",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 43.24,
+    "lines": [
+      {
+        "time": 0,
+        "content": "冰箱里 灯亮了"
+      },
+      {
+        "time": 2.52,
+        "content": "小老鼠 排排坐"
+      },
+      {
+        "time": 4.92,
+        "content": "第一只咬了一口苹果"
+      },
+      {
+        "time": 8.12,
+        "content": "第二只抱走半个蛋糕"
+      },
+      {
+        "time": 11.32,
+        "content": "第三只只想吹蜡烛"
+      },
+      {
+        "time": 14.12,
+        "content": "冰箱里 灯亮了"
+      },
+      {
+        "time": 16.52,
+        "content": "小老鼠 排排坐"
+      },
+      {
+        "time": 18.92,
+        "content": "第一只咬了一口苹果"
+      },
+      {
+        "time": 22.12,
+        "content": "第二只抱走半个蛋糕"
+      },
+      {
+        "time": 25.32,
+        "content": "第三只只想吹蜡烛"
+      },
+      {
+        "time": 28.12,
+        "content": "冰箱里 灯亮了"
+      },
+      {
+        "time": 30.52,
+        "content": "小老鼠 排排坐"
+      },
+      {
+        "time": 32.92,
+        "content": "第一只咬了一口苹果"
+      },
+      {
+        "time": 36.12,
+        "content": "第二只抱走半个蛋糕"
+      },
+      {
+        "time": 39.32,
+        "content": "第三只只想吹蜡烛"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "c24e360ad9b151700df09baf3499dd93"
+  },
+  {
+    "id": "GN805",
+    "title": "杰克和吉尔",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 41.525011,
+    "lines": [
+      {
+        "time": 0,
+        "content": "提着水桶去爬山"
+      },
+      {
+        "time": 3.12,
+        "content": "路边雪花飘"
+      },
+      {
+        "time": 5.263,
+        "content": "下山水桶装得满"
+      },
+      {
+        "time": 8.263,
+        "content": "全是雪球呀"
+      },
+      {
+        "time": 10.191,
+        "content": "提着水桶去爬山"
+      },
+      {
+        "time": 13.191,
+        "content": "路边雪花飘"
+      },
+      {
+        "time": 15.334,
+        "content": "下山水桶装得满"
+      },
+      {
+        "time": 18.334,
+        "content": "全是雪球呀"
+      },
+      {
+        "time": 20.263,
+        "content": "提着水桶去爬山"
+      },
+      {
+        "time": 23.263,
+        "content": "路边雪花飘"
+      },
+      {
+        "time": 25.406,
+        "content": "下山水桶装得满"
+      },
+      {
+        "time": 28.406,
+        "content": "全是雪球呀"
+      },
+      {
+        "time": 30.334,
+        "content": "提着水桶去爬山"
+      },
+      {
+        "time": 33.334,
+        "content": "路边雪花飘"
+      },
+      {
+        "time": 35.477,
+        "content": "下山水桶装得满"
+      },
+      {
+        "time": 38.477,
+        "content": "全是雪球呀"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "44810028f42457e276018f434a5b0d4c"
+  },
+  {
+    "id": "GN806",
+    "title": "滴答小闹钟",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 36.49,
+    "lines": [
+      {
+        "time": 0,
+        "content": "滴滴答答闹钟响"
+      },
+      {
+        "time": 3.62,
+        "content": "伸手按两下"
+      },
+      {
+        "time": 6.12,
+        "content": "说好就睡五分钟"
+      },
+      {
+        "time": 9.12,
+        "content": "天怎么黑啦"
+      },
+      {
+        "time": 11.87,
+        "content": "滴滴答答闹钟响"
+      },
+      {
+        "time": 15.37,
+        "content": "伸手按两下"
+      },
+      {
+        "time": 17.87,
+        "content": "说好就睡五分钟"
+      },
+      {
+        "time": 20.87,
+        "content": "天怎么黑啦"
+      },
+      {
+        "time": 23.62,
+        "content": "滴滴答答闹钟响"
+      },
+      {
+        "time": 27.12,
+        "content": "伸手按两下"
+      },
+      {
+        "time": 29.62,
+        "content": "说好就睡五分钟"
+      },
+      {
+        "time": 32.62,
+        "content": "天怎么黑啦"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "fecc57ec700a7dbb1965676eb5b53f91"
+  },
+  {
+    "id": "GN807",
+    "title": "小牧羊人",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 36.49,
+    "lines": [
+      {
+        "time": 0,
+        "content": "一二三四五六七"
+      },
+      {
+        "time": 2.87,
+        "content": "小羊少了一只"
+      },
+      {
+        "time": 5.37,
+        "content": "跑遍山坡找不到"
+      },
+      {
+        "time": 8.12,
+        "content": "低头才发现"
+      },
+      {
+        "time": 10.12,
+        "content": "它在我怀里"
+      },
+      {
+        "time": 11.87,
+        "content": "一二三四五六七"
+      },
+      {
+        "time": 14.62,
+        "content": "小羊少了一只"
+      },
+      {
+        "time": 17.12,
+        "content": "跑遍山坡找不到"
+      },
+      {
+        "time": 19.87,
+        "content": "低头才发现"
+      },
+      {
+        "time": 21.87,
+        "content": "它在我怀里"
+      },
+      {
+        "time": 23.62,
+        "content": "一二三四五六七"
+      },
+      {
+        "time": 26.37,
+        "content": "小羊少了一只"
+      },
+      {
+        "time": 28.87,
+        "content": "跑遍山坡找不到"
+      },
+      {
+        "time": 31.62,
+        "content": "低头才发现"
+      },
+      {
+        "time": 33.62,
+        "content": "它在我怀里"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "78fbb029d70af69be300bfbdf301ed5f"
+  },
+  {
+    "id": "GN808",
+    "title": "蓝色薰衣草",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 39.64,
+    "lines": [
+      {
+        "time": 0,
+        "content": "紫色小花眨眨眼"
+      },
+      {
+        "time": 3.32,
+        "content": "藏进我的口袋"
+      },
+      {
+        "time": 6.12,
+        "content": "一路香到你家门前"
+      },
+      {
+        "time": 9.72,
+        "content": "紫色小花眨眨眼"
+      },
+      {
+        "time": 12.92,
+        "content": "藏进我的口袋"
+      },
+      {
+        "time": 15.72,
+        "content": "一路香到你家门前"
+      },
+      {
+        "time": 19.32,
+        "content": "紫色小花眨眨眼"
+      },
+      {
+        "time": 22.52,
+        "content": "藏进我的口袋"
+      },
+      {
+        "time": 25.32,
+        "content": "一路香到你家门前"
+      },
+      {
+        "time": 28.92,
+        "content": "紫色小花眨眨眼"
+      },
+      {
+        "time": 32.12,
+        "content": "藏进我的口袋"
+      },
+      {
+        "time": 34.92,
+        "content": "一路香到你家门前"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "1f642159c6d67fa4d24450ffcfc35df6"
+  },
+  {
+    "id": "GN809",
+    "title": "橘子和柠檬",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 54.77,
+    "lines": [
+      {
+        "time": 0,
+        "content": "橘子柠檬挤一挤"
+      },
+      {
+        "time": 3.466,
+        "content": "果汁倒进玻璃杯"
+      },
+      {
+        "time": 6.811,
+        "content": "谁把吸管藏起来"
+      },
+      {
+        "time": 10.157,
+        "content": "让我一口喝个够"
+      },
+      {
+        "time": 13.502,
+        "content": "我说一点都不酸"
+      },
+      {
+        "time": 16.848,
+        "content": "你说再来一整杯"
+      },
+      {
+        "time": 20.194,
+        "content": "我才刚刚点了头"
+      },
+      {
+        "time": 23.539,
+        "content": "眼睛眯成一条缝"
+      },
+      {
+        "time": 26.885,
+        "content": "橘子柠檬挤一挤"
+      },
+      {
+        "time": 30.231,
+        "content": "果汁倒进玻璃杯"
+      },
+      {
+        "time": 33.576,
+        "content": "谁把吸管藏起来"
+      },
+      {
+        "time": 36.922,
+        "content": "让我一口喝个够"
+      },
+      {
+        "time": 40.267,
+        "content": "我说一点都不酸"
+      },
+      {
+        "time": 43.613,
+        "content": "你说再来一整杯"
+      },
+      {
+        "time": 46.959,
+        "content": "我才刚刚点了头"
+      },
+      {
+        "time": 50.304,
+        "content": "眼睛眯成一条缝"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "7867512c3e20508ab27f60d45bc97163"
+  },
+  {
+    "id": "GN810",
+    "title": "老国王的派对",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 30.778005,
+    "lines": [
+      {
+        "time": 0,
+        "content": "有个国王来敲门"
+      },
+      {
+        "time": 2.889,
+        "content": "说他也想来组队"
+      },
+      {
+        "time": 5.658,
+        "content": "摘下帽子弯个腰"
+      },
+      {
+        "time": 8.889,
+        "content": "把王冠放在桌子上"
+      },
+      {
+        "time": 12.12,
+        "content": "他出一题要我猜"
+      },
+      {
+        "time": 14.889,
+        "content": "我画一笔给他看"
+      },
+      {
+        "time": 18.12,
+        "content": "王冠忽然长出脚"
+      },
+      {
+        "time": 20.428,
+        "content": "摇摇晃晃跳起舞"
+      },
+      {
+        "time": 23.658,
+        "content": "国王笑得直拍手"
+      },
+      {
+        "time": 26.428,
+        "content": "原来是只小花猫"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "14f648cc11b5161e405ffa589e3fdbe8"
+  },
+  {
+    "id": "GN811",
+    "title": "摇篮曲",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 41.24,
+    "lines": [
+      {
+        "time": 0,
+        "content": "月光轻轻盖被子"
+      },
+      {
+        "time": 5.12,
+        "content": "星星歪着头"
+      },
+      {
+        "time": 7.62,
+        "content": "屋里只听见呼噜声"
+      },
+      {
+        "time": 12.62,
+        "content": "谁还醒着呢"
+      },
+      {
+        "time": 15.953,
+        "content": "是守夜的小狗"
+      },
+      {
+        "time": 20.12,
+        "content": "月光轻轻盖被子"
+      },
+      {
+        "time": 25.12,
+        "content": "星星歪着头"
+      },
+      {
+        "time": 27.62,
+        "content": "屋里只听见呼噜声"
+      },
+      {
+        "time": 32.62,
+        "content": "谁还醒着呢"
+      },
+      {
+        "time": 35.953,
+        "content": "是守夜的小狗"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "2fd3577d1ba60f02367f4492e3221831"
+  },
+  {
+    "id": "GN812",
+    "title": "六便士之歌",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 35.525011,
+    "lines": [
+      {
+        "time": 0,
+        "content": "叮当一声掉了钱"
+      },
+      {
+        "time": 3.334,
+        "content": "滚进沙发下"
+      },
+      {
+        "time": 6.013,
+        "content": "大家趴着找半天"
+      },
+      {
+        "time": 9.227,
+        "content": "找到三张卡"
+      },
+      {
+        "time": 11.37,
+        "content": "还有上周不见的"
+      },
+      {
+        "time": 15.12,
+        "content": "半包爆米花"
+      },
+      {
+        "time": 17.263,
+        "content": "叮当一声掉了钱"
+      },
+      {
+        "time": 20.477,
+        "content": "滚进沙发下"
+      },
+      {
+        "time": 23.156,
+        "content": "大家趴着找半天"
+      },
+      {
+        "time": 26.37,
+        "content": "找到三张卡"
+      },
+      {
+        "time": 28.513,
+        "content": "还有上周不见的"
+      },
+      {
+        "time": 32.263,
+        "content": "半包爆米花"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "746b89b40d37277e31cc2f7d53ca5875"
+  },
+  {
+    "id": "GN813",
+    "title": "三艘小船",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 37.24,
+    "lines": [
+      {
+        "time": 0,
+        "content": "一艘小船装烤鸭"
+      },
+      {
+        "time": 3.62,
+        "content": "两艘跟着它"
+      },
+      {
+        "time": 6.12,
+        "content": "三艘排成一条线"
+      },
+      {
+        "time": 9.62,
+        "content": "开去谁的家"
+      },
+      {
+        "time": 12.12,
+        "content": "一艘小船装烤鸭"
+      },
+      {
+        "time": 15.62,
+        "content": "两艘跟着它"
+      },
+      {
+        "time": 18.12,
+        "content": "三艘排成一条线"
+      },
+      {
+        "time": 21.62,
+        "content": "开去谁的家"
+      },
+      {
+        "time": 24.12,
+        "content": "一艘小船装烤鸭"
+      },
+      {
+        "time": 27.62,
+        "content": "两艘跟着它"
+      },
+      {
+        "time": 30.12,
+        "content": "三艘排成一条线"
+      },
+      {
+        "time": 33.62,
+        "content": "开去谁的家"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "3cd1d4021c7915e636c715a4ede13199"
+  },
+  {
+    "id": "GN814",
+    "title": "大家来玩吧",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 37.24,
+    "lines": [
+      {
+        "time": 0,
+        "content": "别把手机藏起来"
+      },
+      {
+        "time": 3.12,
+        "content": "今晚一起玩"
+      },
+      {
+        "time": 5.12,
+        "content": "左边红队拍两下"
+      },
+      {
+        "time": 8.12,
+        "content": "右边蓝队喊"
+      },
+      {
+        "time": 10.12,
+        "content": "再来一盘"
+      },
+      {
+        "time": 12.12,
+        "content": "别把手机藏起来"
+      },
+      {
+        "time": 15.12,
+        "content": "今晚一起玩"
+      },
+      {
+        "time": 17.12,
+        "content": "左边红队拍两下"
+      },
+      {
+        "time": 20.12,
+        "content": "右边蓝队喊"
+      },
+      {
+        "time": 22.12,
+        "content": "再来一盘"
+      },
+      {
+        "time": 24.12,
+        "content": "别把手机藏起来"
+      },
+      {
+        "time": 27.12,
+        "content": "今晚一起玩"
+      },
+      {
+        "time": 29.12,
+        "content": "左边红队拍两下"
+      },
+      {
+        "time": 32.12,
+        "content": "右边蓝队喊"
+      },
+      {
+        "time": 34.12,
+        "content": "再来一盘"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "e5afc4f49457b8ff3c005b08906a7229"
+  },
+  {
+    "id": "GN815",
+    "title": "美丽的姑娘",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 34.572993,
+    "lines": [
+      {
+        "time": 0,
+        "content": "姑娘你在等谁呀"
+      },
+      {
+        "time": 3.453,
+        "content": "我在等外卖"
+      },
+      {
+        "time": 5.676,
+        "content": "门铃响了三四回"
+      },
+      {
+        "time": 9.009,
+        "content": "楼道空荡荡"
+      },
+      {
+        "time": 10.676,
+        "content": "打开手机看一眼"
+      },
+      {
+        "time": 14.564,
+        "content": "原来在楼上"
+      },
+      {
+        "time": 16.787,
+        "content": "姑娘你在等谁呀"
+      },
+      {
+        "time": 20.12,
+        "content": "我在等外卖"
+      },
+      {
+        "time": 22.342,
+        "content": "门铃响了三四回"
+      },
+      {
+        "time": 25.676,
+        "content": "楼道空荡荡"
+      },
+      {
+        "time": 27.342,
+        "content": "打开手机看一眼"
+      },
+      {
+        "time": 31.231,
+        "content": "原来在楼上"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "55bcaf1469eb79389dd37aab1fd2305d"
+  },
+  {
+    "id": "GN816",
+    "title": "叮咚钟声",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 45.24,
+    "lines": [
+      {
+        "time": 0,
+        "content": "叮咚叮咚谁在门外"
+      },
+      {
+        "time": 4.12,
+        "content": "敲了两下又走开"
+      },
+      {
+        "time": 7.12,
+        "content": "我从猫眼望出去"
+      },
+      {
+        "time": 10.12,
+        "content": "雪人站了一整排"
+      },
+      {
+        "time": 13.12,
+        "content": "他把围巾递给我"
+      },
+      {
+        "time": 16.12,
+        "content": "只说一句新年好"
+      },
+      {
+        "time": 19.12,
+        "content": "鼻子掉了快帮忙"
+      },
+      {
+        "time": 22.12,
+        "content": "叮咚叮咚谁在门外"
+      },
+      {
+        "time": 26.12,
+        "content": "敲了两下又走开"
+      },
+      {
+        "time": 29.12,
+        "content": "我从猫眼望出去"
+      },
+      {
+        "time": 32.12,
+        "content": "雪人站了一整排"
+      },
+      {
+        "time": 35.12,
+        "content": "他把围巾递给我"
+      },
+      {
+        "time": 38.12,
+        "content": "只说一句新年好"
+      },
+      {
+        "time": 41.12,
+        "content": "鼻子掉了快帮忙"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "2a46b563036f293b0efa7869329fc618"
+  },
+  {
+    "id": "GN817",
+    "title": "小坚果树",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 33.24,
+    "lines": [
+      {
+        "time": 0,
+        "content": "小松鼠在树梢上"
+      },
+      {
+        "time": 3.12,
+        "content": "把果子往下丢"
+      },
+      {
+        "time": 5.87,
+        "content": "我在树下举着伞"
+      },
+      {
+        "time": 8.62,
+        "content": "左躲又右躲"
+      },
+      {
+        "time": 10.62,
+        "content": "一颗不偏也不倚"
+      },
+      {
+        "time": 13.12,
+        "content": "落进我帽子里"
+      },
+      {
+        "time": 16.12,
+        "content": "小松鼠在树梢上"
+      },
+      {
+        "time": 19.12,
+        "content": "把果子往下丢"
+      },
+      {
+        "time": 21.87,
+        "content": "我在树下举着伞"
+      },
+      {
+        "time": 24.62,
+        "content": "左躲又右躲"
+      },
+      {
+        "time": 26.62,
+        "content": "一颗不偏也不倚"
+      },
+      {
+        "time": 29.12,
+        "content": "落进我帽子里"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "aba2540a9b8fd83eca883e5f13db2db4"
+  },
+  {
+    "id": "GN818",
+    "title": "小小吹笛手",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 36.795011,
+    "lines": [
+      {
+        "time": 0,
+        "content": "笛子吹得太响亮"
+      },
+      {
+        "time": 2.342,
+        "content": "小狗跟着唱"
+      },
+      {
+        "time": 4.564,
+        "content": "邻居跑来敲敲门"
+      },
+      {
+        "time": 6.787,
+        "content": "问他能不能也来"
+      },
+      {
+        "time": 9.009,
+        "content": "笛子吹得太响亮"
+      },
+      {
+        "time": 11.231,
+        "content": "小狗跟着唱"
+      },
+      {
+        "time": 13.453,
+        "content": "邻居跑来敲敲门"
+      },
+      {
+        "time": 15.676,
+        "content": "问他能不能也来"
+      },
+      {
+        "time": 17.898,
+        "content": "笛子吹得太响亮"
+      },
+      {
+        "time": 20.12,
+        "content": "小狗跟着唱"
+      },
+      {
+        "time": 22.342,
+        "content": "邻居跑来敲敲门"
+      },
+      {
+        "time": 24.564,
+        "content": "问他能不能也来"
+      },
+      {
+        "time": 26.787,
+        "content": "笛子吹得太响亮"
+      },
+      {
+        "time": 29.009,
+        "content": "小狗跟着唱"
+      },
+      {
+        "time": 31.231,
+        "content": "邻居跑来敲敲门"
+      },
+      {
+        "time": 33.453,
+        "content": "问他能不能也来"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "97af41dbf1e928b33276f88315af8ef9"
+  },
+  {
+    "id": "GN819",
+    "title": "青蛙去求婚",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 42.778005,
+    "lines": [
+      {
+        "time": 0,
+        "content": "小青蛙穿上西装"
+      },
+      {
+        "time": 3.12,
+        "content": "去找心上人"
+      },
+      {
+        "time": 4.735,
+        "content": "荷叶上面滑了一跤"
+      },
+      {
+        "time": 9.12,
+        "content": "鲜花掉进水里"
+      },
+      {
+        "time": 11.197,
+        "content": "变成一束水草"
+      },
+      {
+        "time": 13.966,
+        "content": "小青蛙穿上西装"
+      },
+      {
+        "time": 16.966,
+        "content": "去找心上人"
+      },
+      {
+        "time": 18.582,
+        "content": "荷叶上面滑了一跤"
+      },
+      {
+        "time": 22.966,
+        "content": "鲜花掉进水里"
+      },
+      {
+        "time": 25.043,
+        "content": "变成一束水草"
+      },
+      {
+        "time": 27.812,
+        "content": "小青蛙穿上西装"
+      },
+      {
+        "time": 30.812,
+        "content": "去找心上人"
+      },
+      {
+        "time": 32.428,
+        "content": "荷叶上面滑了一跤"
+      },
+      {
+        "time": 36.812,
+        "content": "鲜花掉进水里"
+      },
+      {
+        "time": 38.889,
+        "content": "变成一束水草"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "cc0217162eb6c9abbb23a8cd42b6c16b"
+  },
+  {
+    "id": "GN820",
+    "title": "快乐的磨坊主",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 49.24,
+    "lines": [
+      {
+        "time": 0,
+        "content": "呼啦啦风车转"
+      },
+      {
+        "time": 3.12,
+        "content": "面粉飞上天"
+      },
+      {
+        "time": 6.12,
+        "content": "一阵大风吹过来"
+      },
+      {
+        "time": 9.12,
+        "content": "大家白了脸"
+      },
+      {
+        "time": 12.12,
+        "content": "你说像个老爷爷"
+      },
+      {
+        "time": 15.12,
+        "content": "我说像只猫"
+      },
+      {
+        "time": 18.12,
+        "content": "等到面包出炉时"
+      },
+      {
+        "time": 21.12,
+        "content": "谁都不见了"
+      },
+      {
+        "time": 24.12,
+        "content": "呼啦啦风车转"
+      },
+      {
+        "time": 27.12,
+        "content": "面粉飞上天"
+      },
+      {
+        "time": 30.12,
+        "content": "一阵大风吹过来"
+      },
+      {
+        "time": 33.12,
+        "content": "大家白了脸"
+      },
+      {
+        "time": 36.12,
+        "content": "你说像个老爷爷"
+      },
+      {
+        "time": 39.12,
+        "content": "我说像只猫"
+      },
+      {
+        "time": 42.12,
+        "content": "等到面包出炉时"
+      },
+      {
+        "time": 45.12,
+        "content": "谁都不见了"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "03130e30d79846166dabc30069846e64"
+  },
+  {
+    "id": "GN821",
+    "title": "小杰克的馅饼",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 36.49,
+    "lines": [
+      {
+        "time": 0,
+        "content": "烤箱飘来一阵香"
+      },
+      {
+        "time": 3.12,
+        "content": "我说只尝一口"
+      },
+      {
+        "time": 6.12,
+        "content": "左边一口右一口"
+      },
+      {
+        "time": 9.12,
+        "content": "盘子空空荡荡"
+      },
+      {
+        "time": 11.87,
+        "content": "烤箱飘来一阵香"
+      },
+      {
+        "time": 14.87,
+        "content": "我说只尝一口"
+      },
+      {
+        "time": 17.87,
+        "content": "左边一口右一口"
+      },
+      {
+        "time": 20.87,
+        "content": "盘子空空荡荡"
+      },
+      {
+        "time": 23.62,
+        "content": "烤箱飘来一阵香"
+      },
+      {
+        "time": 26.62,
+        "content": "我说只尝一口"
+      },
+      {
+        "time": 29.62,
+        "content": "左边一口右一口"
+      },
+      {
+        "time": 32.62,
+        "content": "盘子空空荡荡"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "3ac598efe0d946eb01831c6b0326c869"
+  },
+  {
+    "id": "GN822",
+    "title": "犁田歌",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 39.64,
+    "lines": [
+      {
+        "time": 0,
+        "content": "卷起裤脚下田去"
+      },
+      {
+        "time": 2.52,
+        "content": "一脚踏进泥巴里"
+      },
+      {
+        "time": 4.92,
+        "content": "鞋子留在田中央"
+      },
+      {
+        "time": 7.92,
+        "content": "光脚跑回家"
+      },
+      {
+        "time": 9.72,
+        "content": "卷起裤脚下田去"
+      },
+      {
+        "time": 12.12,
+        "content": "一脚踏进泥巴里"
+      },
+      {
+        "time": 14.52,
+        "content": "鞋子留在田中央"
+      },
+      {
+        "time": 17.52,
+        "content": "光脚跑回家"
+      },
+      {
+        "time": 19.32,
+        "content": "卷起裤脚下田去"
+      },
+      {
+        "time": 21.72,
+        "content": "一脚踏进泥巴里"
+      },
+      {
+        "time": 24.12,
+        "content": "鞋子留在田中央"
+      },
+      {
+        "time": 27.12,
+        "content": "光脚跑回家"
+      },
+      {
+        "time": 28.92,
+        "content": "卷起裤脚下田去"
+      },
+      {
+        "time": 31.32,
+        "content": "一脚踏进泥巴里"
+      },
+      {
+        "time": 33.72,
+        "content": "鞋子留在田中央"
+      },
+      {
+        "time": 36.72,
+        "content": "光脚跑回家"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "059c75ee04048f6f8f211901776c0c36"
+  },
+  {
+    "id": "GN823",
+    "title": "知更鸟",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 35.525011,
+    "lines": [
+      {
+        "time": 0,
+        "content": "小鸟站在窗台上"
+      },
+      {
+        "time": 3.334,
+        "content": "跟我学说话"
+      },
+      {
+        "time": 5.745,
+        "content": "我说今晚谁洗碗"
+      },
+      {
+        "time": 9.227,
+        "content": "小鸟学得快"
+      },
+      {
+        "time": 11.37,
+        "content": "客厅所有的人啊"
+      },
+      {
+        "time": 15.12,
+        "content": "突然都很忙"
+      },
+      {
+        "time": 17.263,
+        "content": "小鸟站在窗台上"
+      },
+      {
+        "time": 20.477,
+        "content": "跟我学说话"
+      },
+      {
+        "time": 22.888,
+        "content": "我说今晚谁洗碗"
+      },
+      {
+        "time": 26.37,
+        "content": "小鸟学得快"
+      },
+      {
+        "time": 28.513,
+        "content": "客厅所有的人啊"
+      },
+      {
+        "time": 32.263,
+        "content": "突然都很忙"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "221dd647c63c9e94a569bbdf936e45ad"
+  },
+  {
+    "id": "GN824",
+    "title": "宝宝跳舞",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 36.49,
+    "lines": [
+      {
+        "time": 0,
+        "content": "左脚点点右脚抬"
+      },
+      {
+        "time": 3.62,
+        "content": "跟着我摇摆"
+      },
+      {
+        "time": 6.12,
+        "content": "跳到灯光亮起来"
+      },
+      {
+        "time": 9.62,
+        "content": "还不肯下来"
+      },
+      {
+        "time": 11.87,
+        "content": "左脚点点右脚抬"
+      },
+      {
+        "time": 15.37,
+        "content": "跟着我摇摆"
+      },
+      {
+        "time": 17.87,
+        "content": "跳到灯光亮起来"
+      },
+      {
+        "time": 21.37,
+        "content": "还不肯下来"
+      },
+      {
+        "time": 23.62,
+        "content": "左脚点点右脚抬"
+      },
+      {
+        "time": 27.12,
+        "content": "跟着我摇摆"
+      },
+      {
+        "time": 29.62,
+        "content": "跳到灯光亮起来"
+      },
+      {
+        "time": 33.12,
+        "content": "还不肯下来"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "83699e47609e3cab8f77556ac9ecbc13"
+  },
+  {
+    "id": "GN825",
+    "title": "翻过远山",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 42.382993,
+    "lines": [
+      {
+        "time": 0,
+        "content": "翻过一座白雪山"
+      },
+      {
+        "time": 3.334,
+        "content": "又见一条河"
+      },
+      {
+        "time": 5.263,
+        "content": "我问地图还有多远"
+      },
+      {
+        "time": 9.12,
+        "content": "它说快到了"
+      },
+      {
+        "time": 11.263,
+        "content": "绕着山脚兜一圈"
+      },
+      {
+        "time": 14.263,
+        "content": "回到原来的地方"
+      },
+      {
+        "time": 17.691,
+        "content": "只好坐下来吃饭"
+      },
+      {
+        "time": 20.691,
+        "content": "翻过一座白雪山"
+      },
+      {
+        "time": 23.906,
+        "content": "又见一条河"
+      },
+      {
+        "time": 25.834,
+        "content": "我问地图还有多远"
+      },
+      {
+        "time": 29.691,
+        "content": "它说快到了"
+      },
+      {
+        "time": 31.834,
+        "content": "绕着山脚兜一圈"
+      },
+      {
+        "time": 34.834,
+        "content": "回到原来的地方"
+      },
+      {
+        "time": 38.263,
+        "content": "只好坐下来吃饭"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "3fdff7b3afd528b546408cbfd73a76c3"
+  },
+  {
+    "id": "GN826",
+    "title": "好国王",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 45.588005,
+    "lines": [
+      {
+        "time": 0,
+        "content": "穿过雪地送礼物"
+      },
+      {
+        "time": 3.381,
+        "content": "靴子拔不出"
+      },
+      {
+        "time": 5.99,
+        "content": "拉住我的红斗篷"
+      },
+      {
+        "time": 9.25,
+        "content": "别让我摔倒"
+      },
+      {
+        "time": 11.533,
+        "content": "一声口令一起拉"
+      },
+      {
+        "time": 15.12,
+        "content": "全部倒在雪堆里"
+      },
+      {
+        "time": 18.381,
+        "content": "快看谁的胡子最长"
+      },
+      {
+        "time": 22.294,
+        "content": "穿过雪地送礼物"
+      },
+      {
+        "time": 25.555,
+        "content": "靴子拔不出"
+      },
+      {
+        "time": 28.163,
+        "content": "拉住我的红斗篷"
+      },
+      {
+        "time": 31.424,
+        "content": "别让我摔倒"
+      },
+      {
+        "time": 33.707,
+        "content": "一声口令一起拉"
+      },
+      {
+        "time": 37.294,
+        "content": "全部倒在雪堆里"
+      },
+      {
+        "time": 40.555,
+        "content": "快看谁的胡子最长"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "fdc72b7034a60feb39e2bf23945022b7"
+  },
+  {
+    "id": "GN827",
+    "title": "祝你喜乐",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 50.805011,
+    "lines": [
+      {
+        "time": 0,
+        "content": "把烦恼关在门外"
+      },
+      {
+        "time": 3.381,
+        "content": "换上新拖鞋"
+      },
+      {
+        "time": 5.99,
+        "content": "让雪花停在窗台"
+      },
+      {
+        "time": 9.25,
+        "content": "把灯都打开"
+      },
+      {
+        "time": 11.859,
+        "content": "一杯热茶举起来"
+      },
+      {
+        "time": 15.446,
+        "content": "你站左我站右"
+      },
+      {
+        "time": 18.055,
+        "content": "谁先开口唱跑调"
+      },
+      {
+        "time": 21.642,
+        "content": "今晚就由谁洗碗"
+      },
+      {
+        "time": 24.903,
+        "content": "把烦恼关在门外"
+      },
+      {
+        "time": 28.163,
+        "content": "换上新拖鞋"
+      },
+      {
+        "time": 30.772,
+        "content": "让雪花停在窗台"
+      },
+      {
+        "time": 34.033,
+        "content": "把灯都打开"
+      },
+      {
+        "time": 36.642,
+        "content": "一杯热茶举起来"
+      },
+      {
+        "time": 40.229,
+        "content": "你站左我站右"
+      },
+      {
+        "time": 42.837,
+        "content": "谁先开口唱跑调"
+      },
+      {
+        "time": 46.424,
+        "content": "今晚就由谁洗碗"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "0e5faf495c58eac7d8920b85f571b185"
+  },
+  {
+    "id": "GN828",
+    "title": "圣诞佳音",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 44.44,
+    "lines": [
+      {
+        "time": 0,
+        "content": "北风吹开我家窗"
+      },
+      {
+        "time": 4.92,
+        "content": "带来一声铃响"
+      },
+      {
+        "time": 8.52,
+        "content": "是谁踩着白雪"
+      },
+      {
+        "time": 12.12,
+        "content": "走过安静的长街"
+      },
+      {
+        "time": 16.92,
+        "content": "一盏灯 两盏灯"
+      },
+      {
+        "time": 20.52,
+        "content": "慢慢点亮这条路"
+      },
+      {
+        "time": 25.32,
+        "content": "朋友都在门口等"
+      },
+      {
+        "time": 28.92,
+        "content": "我把最后一块蛋糕"
+      },
+      {
+        "time": 34.92,
+        "content": "悄悄留给最晚的你"
+      },
+      {
+        "time": 39.72,
+        "content": "记得来敲门"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "a369636d3497683fb3cef9e071a2dc18"
+  },
+  {
+    "id": "GN829",
+    "title": "冬青和常春藤",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 48.196009,
+    "lines": [
+      {
+        "time": 0,
+        "content": "绿叶绕着大门口"
+      },
+      {
+        "time": 3.163,
+        "content": "红果挂两边"
+      },
+      {
+        "time": 5.337,
+        "content": "我想伸手摘一颗"
+      },
+      {
+        "time": 8.816,
+        "content": "小鸟快我一步"
+      },
+      {
+        "time": 11.859,
+        "content": "风一吹呀雪一落"
+      },
+      {
+        "time": 14.468,
+        "content": "围巾飘上了树"
+      },
+      {
+        "time": 17.729,
+        "content": "站在树下的朋友"
+      },
+      {
+        "time": 20.99,
+        "content": "帮我搭个人梯"
+      },
+      {
+        "time": 23.598,
+        "content": "绿叶绕着大门口"
+      },
+      {
+        "time": 26.642,
+        "content": "红果挂两边"
+      },
+      {
+        "time": 28.816,
+        "content": "我想伸手摘一颗"
+      },
+      {
+        "time": 32.294,
+        "content": "小鸟快我一步"
+      },
+      {
+        "time": 35.337,
+        "content": "风一吹呀雪一落"
+      },
+      {
+        "time": 37.946,
+        "content": "围巾飘上了树"
+      },
+      {
+        "time": 41.207,
+        "content": "站在树下的朋友"
+      },
+      {
+        "time": 44.468,
+        "content": "帮我搭个人梯"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "cbede8d8ecb1a5d9669eff12bdb497b8"
+  },
+  {
+    "id": "GN830",
+    "title": "樱桃树",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 37.24,
+    "lines": [
+      {
+        "time": 0,
+        "content": "樱桃树下排排坐"
+      },
+      {
+        "time": 5.37,
+        "content": "你一颗我一颗"
+      },
+      {
+        "time": 9.12,
+        "content": "最后一颗分给谁"
+      },
+      {
+        "time": 14.37,
+        "content": "小鸟叼走了"
+      },
+      {
+        "time": 18.12,
+        "content": "樱桃树下排排坐"
+      },
+      {
+        "time": 23.37,
+        "content": "你一颗我一颗"
+      },
+      {
+        "time": 27.12,
+        "content": "最后一颗分给谁"
+      },
+      {
+        "time": 32.37,
+        "content": "小鸟叼走了"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "2881289ce3c2de2bbea8f4b261ff6616"
+  },
+  {
+    "id": "GN831",
+    "title": "欢乐颂歌",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 41.24,
+    "lines": [
+      {
+        "time": 0,
+        "content": "大家拍手唱起来"
+      },
+      {
+        "time": 3.12,
+        "content": "唱错也无妨"
+      },
+      {
+        "time": 5.12,
+        "content": "上一棒还在找调"
+      },
+      {
+        "time": 8.12,
+        "content": "下一棒已开腔"
+      },
+      {
+        "time": 10.52,
+        "content": "声音传到最后面"
+      },
+      {
+        "time": 13.32,
+        "content": "所有人都笑弯了腰"
+      },
+      {
+        "time": 16.92,
+        "content": "这首到底叫什么"
+      },
+      {
+        "time": 20.12,
+        "content": "大家拍手唱起来"
+      },
+      {
+        "time": 23.12,
+        "content": "唱错也无妨"
+      },
+      {
+        "time": 25.12,
+        "content": "上一棒还在找调"
+      },
+      {
+        "time": 28.12,
+        "content": "下一棒已开腔"
+      },
+      {
+        "time": 30.52,
+        "content": "声音传到最后面"
+      },
+      {
+        "time": 33.32,
+        "content": "所有人都笑弯了腰"
+      },
+      {
+        "time": 36.92,
+        "content": "这首到底叫什么"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "a635a2b96a597de05199ed6d831424e5"
+  },
+  {
+    "id": "GN832",
+    "title": "祝酒歌",
+    "artist": "Party-On · 钢琴伴奏",
+    "duration": 49.906009,
+    "lines": [
+      {
+        "time": 0,
+        "content": "苹果汁倒满一杯"
+      },
+      {
+        "time": 3.12,
+        "content": "热茶也来一杯"
+      },
+      {
+        "time": 6.12,
+        "content": "为了迟到的朋友"
+      },
+      {
+        "time": 9.453,
+        "content": "空个位置给他"
+      },
+      {
+        "time": 12.12,
+        "content": "再为先来的碰一碰"
+      },
+      {
+        "time": 15.787,
+        "content": "说好唱完就回家"
+      },
+      {
+        "time": 18.787,
+        "content": "刚刚走到门口"
+      },
+      {
+        "time": 21.453,
+        "content": "又说再玩一把"
+      },
+      {
+        "time": 24.453,
+        "content": "苹果汁倒满一杯"
+      },
+      {
+        "time": 27.453,
+        "content": "热茶也来一杯"
+      },
+      {
+        "time": 30.453,
+        "content": "为了迟到的朋友"
+      },
+      {
+        "time": 33.787,
+        "content": "空个位置给他"
+      },
+      {
+        "time": 36.453,
+        "content": "再为先来的碰一碰"
+      },
+      {
+        "time": 40.12,
+        "content": "说好唱完就回家"
+      },
+      {
+        "time": 43.12,
+        "content": "刚刚走到门口"
+      },
+      {
+        "time": 45.787,
+        "content": "又说再玩一把"
+      }
+    ],
+    "source": "starter",
+    "method": "score",
+    "confidence": 1,
+    "flags": [],
+    "blob": "cfb56bef8dc9279aa16f976bccb6dd9f"
+  }
+]

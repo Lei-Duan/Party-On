@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今晚开局 · 房主入口</title><link rel="icon" href="data:,"><link rel="stylesheet" href="base.css">
+<body><main style="margin:12vh auto;max-width:580px;padding:24px">
+<b>今晚开局　/　大屏</b><h1 style="font-size:36px;margin:20px 0">房主入口</h1>
+<p role="status">正在验证房主身份…</p></main>
+<script>
+(async()=>{
+ const key=location.hash.slice(1);
+ history.replaceState(null,'','/host');
+ const message=document.querySelector('p');
+ if(!/^[a-f0-9]{64}$/.test(key)){message.textContent='请用房主专用入口打开大屏。参加游戏请打开邀请链接或扫码。';return}
+ try{
+  const response=await fetch('/claim',{method:'POST',headers:{Authorization:'Bearer '+key}});
+  if(response.ok){location.replace('/host');return}
+  message.textContent='房主凭证无效，请重新打开专用入口。';
+ }catch{message.textContent='连接失败，请稍后重新打开房主入口。'}
+})();
+</script></body></html>

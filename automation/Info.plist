@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.gamenight.transcriber</string>
+<key>CFBundleName</key><string>今晚开局曲库助手</string>
+<key>NSSpeechRecognitionUsageDescription</key><string>仅在选定的歌曲没有可用时间轴时，尝试在本机为选段生成逐句字幕。不会使用麦克风或云端识别。</string>
+</dict></plist>

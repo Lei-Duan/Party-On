@@ -1,0 +1,61 @@
+'use strict'
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const path = require('node:path')
+const {chromium} = require('playwright')
+
+test('staggered axis presses draw a curve through hold renewals and stop immediately', async t => {
+  const browser = await chromium.launch({executablePath:process.env.BROWSER_PATH})
+  t.after(()=>browser.close())
+  const page = await browser.newPage()
+  await page.clock.install()
+  await page.setContent('<main id="stage"></main>')
+  await page.addScriptTag({content:`
+    const players=['vertical','horizontal'].map(id=>({id,name:id,team:0,online:true}))
+    const cards={}, Party={trial:()=>true,players:()=>players,send:(id,card)=>cards[id]=card,esc:String}
+    const move=(id,dir,press)=>penGame.input(id,{dir,press,turn:cards[id].turn})
+  `})
+  await page.addScriptTag({path:path.join(__dirname,'../public/pen.js')})
+  await page.clock.pauseAt(new Date(await page.evaluate(()=>Date.now()+200)))
+  const points=()=>page.evaluate(()=>Array.from(document.querySelector('polyline').points,p=>[p.x,p.y]))
+  await page.evaluate(()=>{
+    stage.innerHTML=penGame.html()
+    penGame.start()
+    document.querySelector('[data-pen=start]').click()
+    move('horizontal',3,true)
+  })
+  // Each phone renews an existing press every 140 ms. Renewals must not restart acceleration.
+  await page.clock.runFor(140)
+  await page.evaluate(()=>move('horizontal',3,true))
+  await page.clock.runFor(20)
+  const straight=await points()
+  assert(straight.at(-1)[0]>straight[0][0])
+  assert(straight.every(([,y])=>y===straight[0][1]))
+  await page.evaluate(()=>move('vertical',1,true))
+  await page.clock.runFor(120)
+  await page.evaluate(()=>move('horizontal',3,true))
+  await page.clock.runFor(20)
+  await page.evaluate(()=>move('vertical',1,true))
+  await page.clock.runFor(120)
+  await page.evaluate(()=>move('horizontal',3,false))
+  const stroke=await points()
+  const slopes=[]
+  for(let i=straight.length;i<stroke.length;i++){
+    const [x,y]=stroke[i], [px,py]=stroke[i-1]
+    if(x-px>0.1)slopes.push((y-py)/(x-px))
+  }
+  const middle=slopes.filter(s=>s>0.01&&s<0.98)
+  assert(middle.length>=2&&middle.at(-1)>middle[0]+0.1,'the second axis must bend the actual stroke toward the diagonal')
+  assert(slopes.at(-1)>0.8,'continued holds should approach a steady diagonal')
+  await page.clock.runFor(20)
+  await page.evaluate(()=>move('vertical',1,true))
+  await page.clock.runFor(240)
+  await page.evaluate(()=>move('vertical',1,false))
+  const turn=await points()
+  const exit=turn.slice(stroke.length-1).map(([x],i)=>x-turn[stroke.length-2+i][0])
+  assert(exit.some(dx=>dx>0.1&&dx<1.8),'the rendered line should also bend on the way out of a diagonal')
+  assert.equal(turn.at(-1)[0],stroke.at(-1)[0],'the released axis of the tip must stop immediately')
+  await page.clock.runFor(700)
+  assert.deepEqual(await points(),turn,'releasing both axes must leave no trailing stroke')
+  await page.evaluate(()=>penGame.leave())
+})
