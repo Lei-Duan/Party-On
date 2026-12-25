@@ -2,6 +2,7 @@
 const http=require('node:http'),os=require('node:os'),fs=require('node:fs'),path=require('node:path');
 const {randomBytes}=require('node:crypto'),{WebSocketServer}=require('ws'),qr=require('qrcode');
 const token=()=>randomBytes(18).toString('hex');
+const maxTeam=7,maxSeats=2*maxTeam;
 const games=new Set(['lobby','pen','cake','reverse','voices','song','scenes','convoy']);
 const folder=path.join(__dirname,'public');
 const mime={'.js':'application/javascript','.html':'text/html','.css':'text/css','.svg':'image/svg+xml','.png':'image/png'};
@@ -86,7 +87,7 @@ function createParty({port=4286,bind='0.0.0.0',media=true,mediaDir=path.join(__d
  }
  function move(next,selection,size){
   testers=next!=='lobby'&&Array.isArray(selection)?selection.filter(id=>players.has(id)).slice(0,2):null;
-  const count=!testers&&next!=='lobby'&&Number.isInteger(size)&&size>=4&&size<=10?size:0;
+  const count=!testers&&next!=='lobby'&&Number.isInteger(size)&&size>=4&&size<=maxSeats?size:0;
   if(game!==next||limit!==count)activeSeats.clear();
   limit=count;fillSeats();
   game=next;epoch++;
@@ -119,7 +120,7 @@ function createParty({port=4286,bind='0.0.0.0',media=true,mediaDir=path.join(__d
      if(!name||[...name].length>10)return reject('请填 1 到 10 个字的昵称。');
      const all=[...players.values()];
      if(all.some(p=>p.name===name))return reject('有人使用这个昵称，请换一个。');
-     if(all.length>=10)return reject('房间已满，请房主移除离场玩家。');
+     if(all.length>=maxSeats)return reject('房间已满，请房主移除离场玩家。');
      seat={id:token().slice(0,12),key:token(),name,team:Number(all.filter(p=>!p.team).length>all.length/2)};
      players.set(seat.id,seat);
     }
@@ -132,7 +133,17 @@ function createParty({port=4286,bind='0.0.0.0',media=true,mediaDir=path.join(__d
     if(m.type==='switch'&&games.has(m.game))move(m.game,m.testers,m.size);
     if(m.type==='private'&&canPlay(m.to)&&m.epoch===epoch&&payload)send(players.get(m.to)?.ws,{type:'card',epoch,data:m.data});
     const p=players.get(m.id);
-    if(p&&m.type==='team'&&[0,1].includes(m.team)){p.team=m.team;send(p.ws,{type:'me',...info(p)});roster()}
+    if(p&&m.type==='team'&&[0,1].includes(m.team)&&p.team!==m.team){
+     const other=players.get(m.swap);
+     // A full team can only accept a swap. Publish one complete roster to
+     // prevent a transient eighth player from disrupting game assignments.
+     if(m.swap!==undefined){
+      if(!other||other.team!==m.team)return;
+      other.team=p.team;
+      send(other.ws,{type:'me',...info(other)});
+     }else if([...players.values()].filter(x=>x.team===m.team).length>=maxTeam)return;
+     p.team=m.team;send(p.ws,{type:'me',...info(p)});roster()
+    }
     if(p&&m.type==='remove'){
      players.delete(p.id);p.ws?.close(4002);
      if(activeSeats.delete(p.id))fillSeats(true);

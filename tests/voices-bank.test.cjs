@@ -13,7 +13,7 @@ test('Every room size draws the same fifty four-character idioms before refillin
   await page.addScriptTag({content:source('helpers.js').split('const num=')[0]});
   await page.addScriptTag({content:source('voices.js')});
   let expected;
-  for(const players of [6,7,8,9,10,4,5]) {
+  for(const players of [6,7,8,9,10,11,12,13,14,4,5]) {
     const count=50;
     const hands=await page.evaluate(({players,count})=>{
       window.Party={players:()=>[],headcount:()=>players,trial:()=>false};

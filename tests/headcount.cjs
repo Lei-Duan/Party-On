@@ -25,15 +25,15 @@ const path=require('node:path');
   };
   const back=async()=>{await h.click('#back');await h.waitForSelector('#launch:enabled')};
   const shot=async name=>{if(process.env.PARTY_SHOTS)await h.screenshot({path:path.join(process.env.PARTY_SHOTS,name+'.png')})};
-  assert.equal(await h.locator('[data-size]').count(),10);
-  await choose(8);await h.reload();await h.waitForSelector('#launch:enabled');
-  assert.equal(await h.evaluate(()=>Party.headcount()),8);
+  assert.equal(await h.locator('[data-size]').count(),14);
+  await choose(14);await h.reload();await h.waitForSelector('#launch:enabled');
+  assert.equal(await h.evaluate(()=>Party.headcount()),14);
   await h.click('[data-pick=voices]');await shot('人数设置');
   for(const width of [320,390,768,1280,1360]){
     await h.setViewportSize({width,height:850});
     assert(await h.evaluate(()=>document.body.scrollWidth<=innerWidth),'lobby '+width);
   }
-  for(const n of [4,5,6,7,8,9,10]){
+  for(const n of [4,5,6,7,8,9,10,11,12,13,14]){
     await choose(n);await play('voices');
     const rounds=Math.max(3,Math.ceil(n/2));
     assert.equal(await h.locator('.vc-card').count(),Math.min(4,n-2));
@@ -59,21 +59,34 @@ const path=require('node:path');
   }
   const {join}=await(await fetch(origin+'/setup')).json();
   const phones=[];
-  for(let i=0;i<10;i++){
+  for(let i=0;i<14;i++){
     const p=await page(375,790);phones.push(p);await p.goto(origin+'/join#'+join);
     await p.fill('#nickname','来客'+(i+1));await p.click('#enter');await p.waitForSelector('#identity:not(:empty)');
   }
-  await h.waitForFunction(()=>Party.players().length===10);
-  for(const n of [2,3,4,5,6,7,8,9,10]){
+  await h.waitForFunction(()=>Party.players().length===14);
+  await h.click('#guests');
+  const teams=h.locator('[data-team]');
+  assert.equal(await teams.count(),14);
+  assert.match(await h.innerText('.guests h3'),/14 . 14/);
+  await teams.first().click();
+  assert.equal(await teams.first().getAttribute('aria-pressed'),'true');
+  await teams.first().click();
+  assert.equal(await teams.first().getAttribute('aria-pressed'),'false');
+  await teams.first().click();await teams.nth(1).click();
+  await h.waitForFunction(()=>Party.players()[0].team===1&&Party.players()[1].team===0);
+  await teams.first().click();await teams.nth(1).click();
+  await h.waitForFunction(()=>Party.players()[0].team===0&&Party.players()[1].team===1);
+  await h.keyboard.press('Escape');
+  for(const n of [2,3,4,5,6,7,8,9,10,11,12,13,14]){
    await choose(n);
    for(const key of ['song','pen','scenes','cake','convoy']){
     await play(key);
     const trial=n<4,expected=trial?2:n;
     assert.equal(await h.evaluate(()=>Party.trial()),trial);
     assert.equal(await h.evaluate(()=>Party.players().length),expected);
-    if(n<10)await phones[9].waitForFunction(()=>document.querySelector('#identity').textContent.includes('旁观'));
+    if(n<14)await phones[13].waitForFunction(()=>document.querySelector('#identity').textContent.includes('旁观'));
     if(key==='convoy'){
-      const fleet=trial?2:Math.min(4,Math.floor(n/2));
+      const fleet=trial?2:Math.min(7,Math.floor(n/2));
       assert.equal(await h.locator('#cvGame .cvCar').count(),fleet*(trial?1:2));
       assert(await h.isEnabled('[data-convoy=go]'));
     }
@@ -90,10 +103,10 @@ const path=require('node:path');
     if(key==='pen')assert(await h.isEnabled('[data-pen=practice]'));
     if(key==='scenes')assert(await h.isEnabled('[data-scenes]'));
     await back();
-    await h.waitForFunction(()=>Party.players().length===10);
+    await h.waitForFunction(()=>Party.players().length===14);
    }
   }
   assert.deepEqual(errors,[]);
-  console.log('Headcount persisted. Tested 4–10 offline, two/three-person trials, ten connected phones, live roles, observer isolation and return across all seven games.');
+  console.log('Headcount persisted. Tested 4–14 offline, two/three-person trials, fourteen connected phones, live roles, observer isolation and return across all seven games.');
  }finally{await browser.close();app.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

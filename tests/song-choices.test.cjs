@@ -5,8 +5,8 @@ const assert=require('node:assert/strict');
 const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
 const source=fs.readFileSync(path.join(__dirname,'../public/song.js'),'utf8');
 test('twenty titles always include the answer once, even after everyone exhausts the waiting playlist',()=>{
- for(const size of [7,24,94]){
-  const players=Array.from({length:8},(_,i)=>({id:String(i),team:i%2,online:true,name:'P'+i}));
+ for(const [size,guestCount] of [[7,8],[24,14],[26,14],[33,13],[94,14]]){
+  const players=Array.from({length:guestCount},(_,i)=>({id:String(i),team:i%2,online:true,name:'P'+i}));
   const cards={},heard=new Set(),root={contains:()=>true,querySelector:()=>null,querySelectorAll:()=>[]};
   const library=Array.from({length:size},(_,i)=>({id:i,title:'Song '+i,duration:30,lines:[{time:0,content:'sample'}]}));
   const ctx={window:new EventTarget(),document:{getElementById:()=>root},TextEncoder,clearTimeout,clearInterval,setTimeout:()=>0,setInterval:()=>0,
@@ -24,15 +24,19 @@ test('twenty titles always include the answer once, even after everyone exhausts
    const order=players.filter(p=>p.team===turn%2).map(p=>p.id);
    if(turn>=2)order.push(order.shift());
    for(const {id} of players)op(id,order.includes(id)?'ready':'free');
-   for(let k=0;k<100;k++)op(k%8,'next');
+   for(let k=0;k<100;k++)op(k%guestCount,'next');
    press('start');
    const answer=cards[order[0]].track.title;
    op(order[0],'time',{time:2,playing:true});op(order[0],'memorized');
-   for(let i=0;i<3;i++){
+   const interference=new Set();
+   for(let i=0;i<order.length-1;i++){
     const from=order[i],to=order[i+1];
+    assert.equal(cards[from].mode,'sing');
+    interference.add(cards[from].track.title);
     op(from,'time',{time:2,playing:true});op(from,'invite');op(to,'listen');op(to,'heard');
    }
-   const last=order[3],{options,token}=cards[last];
+   if(size>=26)assert.equal(interference.size,order.length-1);
+   const last=order.at(-1),{options,token}=cards[last];
    assert.equal(options?.length,20);
    assert.equal(new Set(options).size,20);
    assert.equal(options.filter(title=>title===answer).length,1);

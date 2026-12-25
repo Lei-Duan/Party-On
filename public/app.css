@@ -46,6 +46,10 @@ body.home{background:#1c1917;color:#fff9ee}
 .guests button{font-size:14px;padding:6px 10px}
 .guests [data-team]{color:white}
 .guests p{font-size:14px;margin-top:14px}
+.guests .swapHint{margin:7px 0;background:#ffebad;color:#292522;padding:8px;border-radius:6px}
+.guests [data-team][aria-pressed=true]{outline:3px solid #ebac15;outline-offset:2px}
+.guests:has([data-team]) button{flex-shrink:0}
+@media(min-width:671px){.guests:has(>div:nth-of-type(11)){max-height:65vh;overflow-y:auto;padding-right:5px}.guests .swapHint{position:sticky;top:0;z-index:1}}
 .scoreline{margin-bottom:10px}
 .directions{font-size:19px;margin:20px 0}
 .phonebar{background:#1c1917;color:#fcf8ef;min-height:60px;padding:10px 5%;font-size:18px}
@@ -84,8 +88,8 @@ body.home{background:#1c1917;color:#fff9ee}
 .partySize button[aria-pressed=true]{color:#231b10;background:#f7c745;border-color:#f7c745}
 .partySize button:hover{border-color:#f7c745}
 .partySize>span{margin-left:auto;font-size:15px;color:#ffdf98}
-@media(max-width:940px){.partySize{gap:10px}.partySize>div{order:3;width:100%;display:grid;grid-template-columns:1.45fr repeat(9,1fr)}.partySize button{min-width:0;padding:9px 0;font-size:15px}}
-@media(max-width:480px){.partySize{padding:9px;gap:7px}.partySize>div{gap:4px;grid-template-columns:repeat(5,1fr)}.partySize>b{font-size:14px}.partySize>span{font-size:12px}}
+@media(max-width:940px){.partySize{gap:10px}.partySize>div{order:3;width:100%;display:grid;grid-template-columns:1.45fr repeat(13,1fr)}.partySize button{min-width:0;padding:9px 0;font-size:15px}}
+@media(max-width:670px){.partySize{padding:9px;gap:7px}.partySize>div{gap:4px;grid-template-columns:repeat(7,minmax(0,1fr))}.partySize>b{font-size:14px}.partySize>span{font-size:12px}}
 
 /* Keep settlement available while a game is open, including before the last round. */
 #hostbar #record{font-weight:850;min-width:72px}

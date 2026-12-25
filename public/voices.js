@@ -28,7 +28,7 @@ const voicesGame = (() => {
   const seatNumber=i=>trial||count<=4?i+1:(history.length*4+i)%count+1;
   const seatList=()=>Array.from({length:seats()},(_,i)=>seatNumber(i)).join('、');
   const roomSize=()=>typeof Party==='undefined'?null:Party.headcount?.();
-  const fixedSize=()=>roomSize()>=4&&roomSize()<=10;
+  const fixedSize=()=>roomSize()>=4&&roomSize()<=14;
   let rounds=3, count = 6, phase = 'ready', beat = 1, word = '', cards = [], muted = [], history = [];
   let clock = 0, end = 0, timer = 0;
   const root = () => document.getElementById('voices-stage');
@@ -142,7 +142,7 @@ const voicesGame = (() => {
     }
     const progress = ['write','locked','judge','done'].includes(phase)? (done?'本项结算':phase==='judge'?'核对答案':trial?'背屏作答':'同时作答'):'第 '+beat+' / 3 拍';
     const roles=(count+2)+' 人 · 2 人猜 · '+seats()+' 人喊 · 四字成语'+(count>4?' · '+(count-4)+' 人轮休':'');
-    const setup = !trial&&!fixedSize()&&phase==='ready'&&!history.length?'<div class="vc-controls vc-setup"><b>参与人数</b>'+[2,3,4,5,6,7,8].map(n=>button('size'+n,(n+2)+' 人',count===n?'selected':'')).join('')+'<span>'+roles+'</span></div>':'';
+    const setup = !trial&&!fixedSize()&&phase==='ready'&&!history.length?'<div class="vc-controls vc-setup"><b>参与人数</b>'+[2,3,4,5,6,7,8,9,10,11,12].map(n=>button('size'+n,(n+2)+' 人',count===n?'selected':'')).join('')+'<span>'+roles+'</span></div>':'';
     // Undoing an accidental buzz must not give away the answer. Verification
     // intentionally opens the sealed result and can only lead back to judging.
     const undo = previous && (done||phase==='ready') ? '<div class="vc-undo"><span>上一题　'+
@@ -200,7 +200,7 @@ const voicesGame = (() => {
     else if(phase==='count'||phase==='pick')phase='covered';
   }
   function act(action) {
-    if(!trial&&!fixedSize()&&/^size[2-8]$/.test(action)&&phase==='ready'&&!history.length){manualSize=true;count=Number(action.slice(-1))}
+    if(!trial&&!fixedSize()&&/^size(?:[2-9]|1[0-2])$/.test(action)&&phase==='ready'&&!history.length){manualSize=true;count=Number(action.slice(4));rounds=count>8?Math.ceil((count+2)/2):3}
     else if(action==='show'&&phase==='ready')draw();
     else if(action==='show'&&phase==='covered')phase='pick';
     else if(/^mute[0-7]$/.test(action)&&phase==='pick'&&beat>1){
@@ -241,8 +241,9 @@ const voicesGame = (() => {
   function roster(){
     if(trial||manualSize||phase!=='ready'||history.length)return;
     const total=fixedSize()?roomSize():typeof Party==='undefined'?0:Party.players().filter(p=>p.online).length;
-    const callers=total>=4&&total<=10?total-2:6;
-    if(count!==callers){count=callers;paint()}
+    const callers=total>=4&&total<=14?total-2:6;
+    const next=fixedSize()||total>10?Math.max(3,Math.ceil(total/2)):3;
+    if(count!==callers||rounds!==next){count=callers;rounds=next;paint()}
   }
   function html(){
     mounted=true;

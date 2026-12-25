@@ -75,7 +75,7 @@ const page='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="
    window.Party={players:()=>[],headcount:()=>total,trial:()=>trial,bankSet:()=>saved.push(voicesGame.standing())};
    voicesGame.leave();document.querySelector('main').innerHTML=voicesGame.html();
  },{total,trial});
- for(const total of [8,4,5,6,7,9,10]){
+ for(const total of [8,4,5,6,7,9,10,11,12,13,14]){
    await mount(total);
    const rounds=Math.max(3,Math.ceil(total/2));
    assert.equal(await p.locator('.vc-setup').count(),0);
@@ -107,7 +107,7 @@ const page='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="
    assert.match(await btn('quick1').innerText(),new RegExp('\\+'+(5-n)));
  };
  assert.equal(await p.innerText('.vc-setup button.selected'),'8 人');
- for(let n=2;n<=8;n++){
+ for(let n=2;n<=12;n++){
    await click('size'+n);
    assert((await p.innerText('.vc-setup span')).startsWith((n+2)+' 人 · 2 人猜 · '+Math.min(4,n)+' 人喊 · 四字成语'));
    assert.equal(await p.locator('.vc-hidden').count(),Math.min(4,n));
@@ -233,6 +233,6 @@ const page='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="
  assert.equal((await p.innerText('.vc-setup button.selected')).trim(),'7 人');
  await p.evaluate(()=>{document.querySelector('main').style.marginTop='66px'});
  assert.ok((await btn('show').boundingBox()).y+(await btn('show').boundingBox()).height<720);
- console.log('PASS voices: 4–10 participants, four characters shared by two to four callers, 3–5 rounds, caller changes, one- or two-seat mute and reset, 3s/8s timers, hidden cards, duplicate scoring, [2,2] → undo → [2,1], replay and leave, 320–1360px.');
+ console.log('PASS voices: 4–14 participants, four characters shared by two to four callers, 3–7 rounds, caller changes, one- or two-seat mute and reset, 3s/8s timers, hidden cards, duplicate scoring, [2,2] → undo → [2,1], replay and leave, 320–1360px.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
