@@ -34,3 +34,4 @@
 #cvGame p{font-size:15px;margin:7px 0;color:#62564b;overflow-wrap:anywhere}
 @media(max-width:1040px){.cvDrivers{display:grid;grid-template-columns:1fr 1fr;gap:5px}.cvLane header{padding:7px 9px;font-size:16px}.cvScore{font-size:14px}.cvTop,.cvTop>div{gap:8px}}
 @media(max-width:720px){.cvLanes{grid-template-columns:minmax(0,1fr)}.cvPicker select{max-width:calc(94vw - 100px)}.cvTop>div,.cvPicker{max-width:100%}.cvHint{font-size:15px}.cvBanner{padding:5px 8px}.cvTime{font-size:20px}}
+.cvDrivers:has(.cvDriver:nth-child(5)){display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(max(112px,23%),1fr))}

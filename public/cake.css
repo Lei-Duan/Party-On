@@ -103,3 +103,5 @@
 .ckOffline strong{color:#803215}
 .cakeRemote.ckWaiting>:not(header,h2){display:none}
 @media(max-width:360px){.ckPower{font-size:13px;gap:5px}.cakeRemote header{font-size:14px;padding:10px}}
+/* Keep names readable alongside handle numbers, directions and live pushes. */
+.ckSeats:has(.ckSeat:nth-child(5)){display:grid;grid-template-columns:repeat(auto-fit,minmax(max(124px,23%),1fr))}

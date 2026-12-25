@@ -12,6 +12,7 @@ test('convoy reserves drivers on disconnect, rejects outsiders and rotates a spa
   page.on('pageerror',e=>errors.push(e.message));
   page.setDefaultTimeout(2500);
   await page.setContent('<main id="stage"></main>');
+  for(const file of ['base.css','convoy.css'])await page.addStyleTag({path:join(__dirname,'../public',file)});
   for(const file of ['art.js','helpers.js','convoy-art.js','convoy-engine.js','convoy.js']) {
     await page.addScriptTag({path:join(__dirname,'../public',file)});
   }
@@ -117,6 +118,34 @@ test('convoy reserves drivers on disconnect, rejects outsiders and rotates a spa
   assert.deepEqual(await positions(0),start,'a previous race token must be ignored');
   await page.evaluate(()=>advance(36000));
   assert.deepEqual(await standing(),{rounds:2,raw:[1,0]},'no arrivals award zero to both teams');
+  await page.evaluate(()=>convoyGame.leave());
+  // A new full room must send seven independent cards per side, including the last driver.
+  await page.evaluate(()=>{
+    players.splice(0,players.length,...Array.from({length:14},(_,i)=>({
+      id:'p'+i,name:'长名字的车手'+i,online:true,team:i%2
+    })));
+    convoyGame.start();
+  });
+  assert.equal(await page.locator('.cvDriver').count(),14);
+  assert.equal(await page.locator('.cvCar').count(),14);
+  const drivers=page.locator('.cvDrivers').first();
+  assert.ok(await drivers.evaluate(el=>new Set([...el.children].map(c=>c.offsetTop)).size===2));
+  assert.ok(await drivers.evaluate(el=>[...el.children].every(c=>c.querySelector('span').clientWidth>=40)));
+  await click('go');
+  const all=Object.values(await roster());
+  for(const team of [0,1]){
+    const group=all.filter(c=>c.team===team);
+    assert.deepEqual(group.map(c=>c.seat).sort(),[1,2,3,4,5,6,7]);
+    assert.ok(group.every(c=>c.n===7 && c.active));
+  }
+  await page.evaluate(()=>{
+    for(let i=0;i<120;i++){
+      for(const {id} of players)convoyGame.input(id,{token:cards.get(id).token,x:1,y:0});
+      advance(80);
+    }
+  });
+  assert.deepEqual(await standing(),{rounds:1,raw:[3,3]});
+  assert.ok(Object.values(await roster()).every(c=>c.done===7 && c.finished));
   await page.evaluate(()=>convoyGame.leave());
   assert.deepEqual(errors,[]);
 });

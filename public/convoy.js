@@ -19,7 +19,7 @@ const convoyGame=(()=>{
  }
  function prepare(){
   const available=people(),pool=teams().map(i=>available.filter(p=>p.team===i));
-  const n=Math.min(4,...pool.map(row=>row.length));
+  const n=Math.min(trial?2:7,...pool.map(row=>row.length));
   sides=pool.map(row=>{
    const offset=row.length>n?history.length%row.length:0;
    return [...row.slice(offset),...row.slice(0,offset)].slice(0,n);
@@ -86,7 +86,7 @@ const convoyGame=(()=>{
   return body+circ(0,0,2,'#9daad2');
  }
  function road(t,team){
-  const rows=level().rows;
+  const rows=t.rows;
   const landscape=rows.map((row,y)=>[...row].map((k,x)=>gr((x+.5)*pitch,(y+.5)*pitch,1,scenery(rows,x,y,k))).join('')).join('');
   const cars=t.cars.map((_,i)=>'<g class="cvCar"><g>'+convoyCar(team,i+1)+'</g>'+label(0,7,i+1,21,white)+'</g>').join('');
   return svg(15*pitch,9*pitch,rr(0,0,15*pitch,9*pitch,'#daeae6')+landscape+cars);

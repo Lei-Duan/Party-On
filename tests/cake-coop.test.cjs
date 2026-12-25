@@ -51,4 +51,28 @@ test('team handles show distinct live pushes and return to rest when stale',asyn
  await page.setViewportSize({width:360,height:640})
  assert.match(await page.innerText('.cakeRemote'),/起始.*左侧/)
  assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth&&document.querySelector('.cakeRemote footer').getBoundingClientRect().bottom<=innerHeight))
+ await page.setViewportSize({width:1360,height:820})
+ await page.evaluate(()=>{
+   cakeGame.leave()
+   stage.hidden=false
+   players.splice(0,players.length,...Array.from({length:14},(_,i)=>({
+     id:'p'+i,name:'一起努力的队员'+i,online:true,team:i%2
+   })))
+   cakeGame.start()
+   document.querySelector('[data-cake=go]').click()
+   advance(40)
+   cakeGame.input('p0',{token:cards.p0.token,x:1,y:0,turn:0})
+   advance(40)
+ })
+ assert.equal(await page.locator('.ckHandle').count(),14)
+ assert.match(await page.innerText('.cakeRemote'),/上限 14%（1\/7）/)
+ assert.deepEqual((await meters.allTextContents()).slice(0,2),['出力 1/7','合力 14%'])
+ const seats=page.locator('.ckSeats').first()
+ assert.equal(await seats.evaluate(el=>new Set([...el.children].map(c=>c.offsetTop)).size),2)
+ assert.ok(await seats.evaluate(el=>[...el.children].every(c=>c.querySelector('span').clientWidth>=40)))
+ await page.evaluate(()=>{
+   for(let i=0;i<14;i+=2)cakeGame.input('p'+i,{token:cards.p0.token,x:1,y:0,turn:0})
+   advance(40)
+ })
+ assert.deepEqual((await meters.allTextContents()).slice(0,2),['出力 7/7','合力 100%'])
 })

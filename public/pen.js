@@ -61,6 +61,7 @@ const penGame = (() => {
       const l=lanes[p.team],axes=l?dirs(l,p.id):[]
       const role=axes.length?'artist':l?.guess===p.id?'guesser':'spectator'
       const data={phase,round,turn,role,team:p.team,dir:axes[0]??-1,dirs:axes}
+      if(axes.length && l.artists.some(id=>id!==p.id && dirs(l,id).includes(axes[0])))data.shared=true
       if(trial)data.coop=true
       if(axes.length&&phase==='draw')data.word=answers[round-1][l.team]
       Party.send(p.id,data)
@@ -73,8 +74,8 @@ const penGame = (() => {
   function slots(l){
     return '<div class="pen-slots">'+directions.map((label,i)=>{
       const ids=l.artists.filter(id=>dirs(l,id).includes(i))
-      const people=ids.map(name).join('、')||'等待加入'
-      return '<div class="pen-slot" data-pen-dir="'+i+'"><b>'+label+'</b><span>'+people+'</span></div>'
+      const people=ids.map(id=>'<span>'+name(id)+'</span>').join('')||'<span>等待加入</span>'
+      return '<div class="pen-slot" data-pen-dir="'+i+'"><b>'+label+'</b>'+people+'</div>'
     }).join('')+'</div>'
   }
   function board(l){
