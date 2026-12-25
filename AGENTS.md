@@ -16,6 +16,12 @@
 - Directions shared by two artists are independent holds. Every driver needs a valid spawn, and a cake controller contributes at most 1/N of total thrust. Preserve partial-turn scores and protect private clues from spectators.
 - In the two-scene game, submitting a line or vote changes just that player's card. Broadcast to everyone on phase, deadline and roster changes. Sending every private card for every new vote can exceed the per-second room limit at fourteen players.
 
+## First-run regression checks
+
+- Lobby connection and non-music games cannot depend on a successful catalog read. The relay retries on entry. A zero-byte file must never receive a playback ticket. Test the manual editor CSV over HTTP, including a guest denial.
+- On a dropped phone socket, keep an unfinished two-scene answer in memory only for the same authenticated seat, game epoch and prompt. Discard on submission, seat changes and new prompts. A full page reload intentionally clears unsent text. Cover the actual writer's connection in `tests/wire.cjs`.
+- Check the full bounds of cake and pen controls at 568 × 320 in landscape. A direction button or joystick can be partly unreachable even if the page has no horizontal overflow.
+
 ## Team scoring
 
 - Keep all seven games' in-game scores separate from the team stars. One completed session awards its winner one whole star. Ties award zero to both teams. Replaying uses a fresh session ID. In the relay, one question per team completes a round. The optional second round adds to the same session.
