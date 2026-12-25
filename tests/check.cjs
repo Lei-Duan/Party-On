@@ -12,6 +12,13 @@ fs.mkdirSync(loc,{recursive:true});
  await host.goto(base);
  await host.waitForSelector('[data-pick=cake]');
  assert.equal(await host.locator('[data-pick]').count(),7);
+ assert.equal(await host.innerText('#brand strong'),'party-on');
+ assert(await host.locator('#brand strong').evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=32));
+ assert(await host.locator('.games button').evaluateAll(cards=>cards.every(card=>{
+  const title=card.querySelector('b').getBoundingClientRect();
+  const art=card.querySelector('svg').getBoundingClientRect();
+  return title.top>=art.bottom-1 && title.bottom<=innerHeight && title.width>=card.clientWidth-1;
+ })),'all seven titles fit below the illustrations on the desktop lobby');
  assert.equal(await host.locator('[data-pick=song].chosen').count(),1,'show A song B tune on a fresh visit');
  await host.click('[data-pick=cake]');
  await host.click('#launch');

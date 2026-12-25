@@ -185,7 +185,7 @@ async function main() {
     }
     stage = 'checking for page errors';
     assert.equal(errors,0);
-    console.log('PASS Convoy: 8 touch phones, red 3/4, blue first, red last, round 2:3, leaderboard 4:6.');
+    console.log('PASS Convoy: 8 touch phones, red 3/4, blue first, red last, round 2:3, blue +1 star.');
   } finally {
     try { await browser?.close(); } finally { room?.close(); }
   }
