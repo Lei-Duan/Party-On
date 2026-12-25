@@ -17,3 +17,13 @@ test-results/
 *.aac
 *.rar
 *.zip
+/imports/*
+!/imports/README.md
+/.media-init-*/
+*.songbook.json
+*.mp4
+*.mov
+*.m4v
+*.mkv
+*.webm
+*.ogg

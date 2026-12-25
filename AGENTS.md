@@ -7,6 +7,7 @@
 - Keep the default game A 歌 B 调 2.0. Do not autoplay at page load. Players opt in to headphone audio using Ready. When the song library is missing, show recovery instructions. Only isolated test rooms may use simulated playback.
 - Keep the automatic import and Songbook defaults aligned at 30 seconds. Round decimal cue differences to milliseconds before validating the lower bound. Preserve existing clips and manual choices up to 60 seconds.
 - The tracked starter pack is rendered from source editions documented in starter/README.md. Imported media is private under media/. Preserve inventory metadata when adding fallback tracks. Never publish personal recordings, synced lyrics, credentials, private invitations or local QA captures.
+- Run compilation setup only on local host startup, never on install, in online rooms or on a player request. Validate the local audio and timing index together before publishing all clips. Partial libraries can silently mix in starter tracks. Preserve nonempty media directories and keep imports, songbooks and staging files out of Git. Run `node --test tests/compilation.test.cjs` for this path.
 
 ## Verify a change
 

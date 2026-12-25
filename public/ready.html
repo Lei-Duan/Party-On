@@ -108,7 +108,7 @@ main{padding-bottom:25px}
 const get = id => document.getElementById(id);
 const audio = get('audio'), seek = get('seek'), toggle = get('toggle');
 let records = [], current = null, filter = 'all', lineIndex = -1, lyrics = [];
-const labels = {speech:'自动转写', 'embedded-aligned':'内嵌歌词校时', sidecar:'同步歌词', embedded:'内嵌歌词'};
+const labels = {compilation:'本地合集 · 同步歌词',speech:'自动转写', 'embedded-aligned':'内嵌歌词校时', sidecar:'同步歌词', embedded:'内嵌歌词'};
 const issues = {missing:'待补歌',failed:'处理失败',ambiguous:'匹配冲突',cached:'已缓存'};
 const isAuto = item => item.method === 'speech' || item.source === 'speech';
 const flagged = item => !!item.flags?.length;

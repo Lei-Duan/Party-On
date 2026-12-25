@@ -172,6 +172,17 @@ function createParty({port=4286,bind='0.0.0.0',media=true,mediaDir=path.join(__d
 module.exports={createParty};
 if(require.main===module){
  const online=require('./online.cjs').optionsFromEnv(process.env);
+ // Only a local host launch may consume a host-supplied compilation.
+ // A missing or invalid input must not prevent the other games from starting.
+ if(!online) {
+  try {
+   const status=require('./automation/compilation.cjs').initialize({file:process.argv[2]});
+   if(status.state==='ready')console.log('本地曲库准备完成，共 '+status.count+' 首。');
+   if(status.state==='preserved'&&process.argv[2])console.log('已有个人曲库，未覆盖原文件。');
+  } catch(err) {
+   console.warn('合集未导入：'+err.message+' 本次继续使用现有曲库。');
+  }
+ }
  const app=createParty({online,port:Number(process.env.PORT||4286)});
  app.start().then(()=>console.log(online?'Online room listening':'party-on  http://127.0.0.1:'+app.server.address().port)).catch(e=>{console.error(e);process.exit(1)});
 }
