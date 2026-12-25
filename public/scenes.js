@@ -104,10 +104,10 @@ const scenesGame=(()=>{
  const inRoom=id=>Party.players().some(p=>p.id===id);
  const writers=()=>players.filter(p=>answers.has(p.id)||inRoom(p.id));
  const eligible=()=>players.filter(p=>(votes.has(p.id)||inRoom(p.id))&&optionsFor(p.id).length>0);
- function advance(){
+ function advance(ackId){
   if((phase==='write'||phase==='missing')&&answers.size===writers().length)return ballot();
   if(phase==='vote'&&votes.size===eligible().length)return reveal();
-  render();
+  render(ackId);
  }
  function seat(){
   players=Party.players().filter(p=>p.online).map(({id,name,team})=>({id,name,team}));
@@ -159,12 +159,12 @@ const scenesGame=(()=>{
    const line=data.text.trim();
    if(!line||Array.from(line).length>15||/[\r\n\u0000-\u001f\u2028\u2029]/u.test(line))return;
    answers.set(id,line);
-   advance();
+   advance(id);
   }else if(phase==='vote'&&data.action==='vote'&&!votes.has(id)){
    const author=Number.isInteger(data.index)&&optionsFor(id)[data.index];
    if(!author)return;
    votes.set(id,author);
-   advance();
+   advance(id);
   }
  }
  function send(p){
@@ -192,7 +192,7 @@ const scenesGame=(()=>{
   return writers().map(p=>'<div class="sc-box"><b class="'+(p.team?'blue':'red')+'">'+(trial?'试玩':colors[p.team])+'</b>'+
    '<strong>'+name(p)+'</strong>'+(phase==='ready'?'':answers.has(p.id)?'<span class="sc-done">✓ 已交卷</span>':'<span>待交卷</span>')+'</div>').join('');
  }
- function render(){
+ function render(ackId){
   const shown=Party.adjusted?.(score)??score;
   const ready=phase==='ready',final=phase==='reveal'&&round===2;
   const title={ready:'全员创作',write:'已交卷 '+answers.size+' / '+writers().length,missing:'交卷时间到',vote:'匿名投票 '+votes.size+' / '+eligible().length,reveal:final?'两题结算':'本题揭晓'}[phase];
@@ -221,7 +221,9 @@ const scenesGame=(()=>{
    (valid?'<div class="sc-grid">'+grid()+'</div>':'')+
    '</div><div class="sc-foot"><p>'+note+'</p>'+controls+'</div>';
   if(deadline)root.querySelector('.sc-time').textContent=Math.ceil(Math.max(0,deadline-now())/1000)+' 秒';
-  Party.players().filter(p=>p.online).forEach(send);
+  // Within one phase only the acting phone changed. A full broadcast per vote
+  // can drop the following ballot when fourteen fast players hit the room limit.
+  Party.players().filter(p=>p.online && (ackId==null||ackId===p.id)).forEach(send);
  }
  function click(e){
   const action=e.target.closest('[data-scenes]')?.dataset.scenes;

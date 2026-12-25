@@ -12,3 +12,4 @@
 - Use `npm ci`, then `npm test` and `npm run check` serially. The browser scripts require Chrome or a local Chromium build configured via BROWSER_PATH. Test servers listen on 127.0.0.1 only.
 - Run `npm run check:media` with a real AAC-capable browser to verify playback. Use PHONES=14 for full-room relay testing. Keep age-independent nickname limits separate from the participant cap.
 - Directions shared by two artists are independent holds. Every driver needs a valid spawn, and a cake controller contributes at most 1/N of total thrust. Preserve partial-turn scores and protect private clues from spectators.
+- In the two-scene game, submitting a line or vote changes just that player's card. Broadcast to everyone on phase, deadline and roster changes. Sending every private card for every new vote can exceed the per-second room limit at fourteen players.
