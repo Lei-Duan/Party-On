@@ -6,7 +6,11 @@
 <link rel="stylesheet" href="convoy.css"><link rel="stylesheet" href="rules-art.css"></head><body class="home">
 <header class="mast" id="hostbar"><div>
  <div id="brand"></div><button id="back" hidden>‹ 回大厅</button><b id="connect">正在开房…</b>
- <div class="hosttools"><span id="settleHint" hidden></span><button id="manual" hidden>手动记分</button><button id="record" hidden disabled>结算</button><button id="guests">＋ 手机加入</button><button id="ranks">总榜</button></div>
+ <div class="hosttools">
+  <button id="guests">＋ 手机加入</button><button id="ranks">总榜</button>
+  <span id="settleHint" role="status" hidden></span>
+  <button id="manual" hidden>改分</button><button id="record" hidden disabled>结束并入榜</button>
+ </div>
 </div></header>
 <main id="stage"></main><dialog id="sheet"></dialog>
 <script src="art.js"></script><script src="helpers.js"></script><script src="levels.js"></script>
