@@ -235,7 +235,7 @@ const cakeGame = (() => {
     return svg(944,560,gr(56,56,1,rim+'<g class="ckFloor">'+floor(t)+'</g>'+(t.dogBase?'<g class="ckDog">'+dog+'</g>':'')+
       '<g class="ckTray">'+tray(team,n)+'</g>'));
   }
-  let root,phase,selection,tracks,solo,trial,history,tokens,raf,last,previous;
+  let root,phase,levelIndex,tracks,solo,trial,history,tokens,raf,last,previous;
   let members=[[],[]],views=[];
   let epoch=0;
   const pad=n=>String(n).padStart(2,'0');
@@ -262,7 +262,7 @@ const cakeGame = (() => {
   }
   function clear() {pressed.clear();inputMap.clear();}
   const objective=t=>t.goal?'进绿旗区，松手停稳 1 秒':(t.done+1)+' · '+t.level.tasks[t.done]+'　松手停 0.3 秒';
-  const roundPoints=team=>trial?(tracks[team].status==='won'?points(selection[team]):0):racePoints(tracks,team);
+  const roundPoints=team=>trial?(tracks[team].status==='won'?points(levelIndex):0):racePoints(tracks,team);
   function outcome(team){
     const t=tracks[team],pts=roundPoints(team);
     if(solo)return t.status==='won'?'已送达':'时间到';
@@ -335,23 +335,27 @@ const cakeGame = (() => {
     inputMap.set(id,{...hand,at:performance.now()});
   }
   const act=(key,text,main=false)=>`<button type="button" class="${main?'selected':''}" data-cake="${key}">${text}</button>`;
-  function selector(team) {
-    const current=chapter(selection[team]);
+  function selector() {
+    const current=chapter(levelIndex);
     const shortcuts=chapters.map(({start,name})=>
-      '<button type="button" data-cake="chapter" data-start="'+start+'" data-ck-side="'+team+'" aria-pressed="'+(start===current.start)+'">'+
+      '<button type="button" data-cake="chapter" data-start="'+start+'" aria-pressed="'+(start===current.start)+'">'+
         '<small>'+pad(start+1)+'</small>'+name+'</button>').join('');
     const groups=chapters.map(({start,name,score},j)=>{
       const end=chapters[j+1]?.start??cakeLevels.length;
       return '<optgroup label="'+name+' · '+pad(start+1)+'–'+pad(end)+(trial?' · '+score+' 分':'')+'">'+
         cakeLevels.slice(start,end).map((level,k)=>{
           const i=start+k;
-          return '<option value="'+i+'" '+(i===selection[team]?'selected':'')+'>'+pad(i+1)+'　'+level.name+
+          return '<option value="'+i+'" '+(i===levelIndex?'selected':'')+'>'+pad(i+1)+'　'+level.name+
             (level.tasks.length?'　·　'+level.tasks.length+' 站':'')+(trial?'　·　'+score+' 分':'')+'</option>';
         }).join('')+'</optgroup>';
     }).join('');
-    return '<div class="ckChapters" role="group" aria-label="'+(team?'蓝':'红')+'队难度">'+shortcuts+'</div>'+
-      '<div class="ckPicker"><select data-cake-level="'+team+'" aria-label="'+(team?'蓝':'红')+'队选关">'+groups+
-      '</select><button type="button" aria-label="上一关" data-cake="prev" data-ck-side="'+team+'">‹</button><button type="button" aria-label="下一关" data-cake="more" data-ck-side="'+team+'">›</button></div>';
+    return `<div class="ckShared">
+      <label for="ckLevel">${trial?'试测选关':'两队同关'}</label>
+      <div class="ckChapters" role="group" aria-label="难度">${shortcuts}</div>
+      <div class="ckPicker"><select id="ckLevel" data-cake-level>${groups}</select>
+        <button type="button" aria-label="上一关" data-cake="prev">‹</button><button type="button" aria-label="下一关" data-cake="more">›</button>
+      </div>
+    </div>`;
   }
   function seats(team) {
     const row=hands(team);
@@ -363,10 +367,10 @@ const cakeGame = (() => {
   }
   function panel(t,team) {
     const picking=phase==='setup';
-    const stage=selection[team];
+    const stage=levelIndex;
     return `<section style="--ck:${colors[team]}">
       <header class="${team?'blue':'red'}"><b>${teams[team]}　${solo?'练习':total(team)+' 分'}</b><span>${picking?'第 '+pad(stage+1)+' 关':t.level.name}　·　${trial?'+'+points(stage):chapter(stage).name}</span><strong></strong></header>
-      ${picking?selector(team):'<div class="ckProgress"><div></div></div>'}
+      ${picking?'':'<div class="ckProgress"><div></div></div>'}
       <div class="ckMap">${board(t,team,count(team))}<div class="ckBanner" hidden></div></div>
       <div class="ckCall"></div>
       <div class="ckForce"><span></span><div><i></i></div><span></span></div>
@@ -449,7 +453,8 @@ const cakeGame = (() => {
     const headline=solo?'单人练习':phase==='final'?'三轮结束':phase==='summary'?'本轮结束':'第 '+(history.length+1)+' / 3 轮';
     const title=picking||trial?'蛋糕别翻车':phase==='final'?(total(0)===total(1)?'平局':total(0)>total(1)?'红队获胜':'蓝队获胜'):'蛋糕别翻车';
     root.innerHTML=`<div class="ckTop"><div><h1>${title}</h1><b>${headline}</b></div><div>${controls}</div></div>
-    ${picking?'<p class="ckGuide">'+(trial?'双人共用一辆托盘，蓝队空位。试测通关按难度得 3、6 或 10 分。':'两队竞速　·　先送达 3 分，后送达 2 分，同时送达各 3 分。超时完成至少一个任务得 1 分，否则 0 分。')+'</p>':''}
+    ${picking?'<p class="ckGuide">'+(trial?'双人共用一辆托盘，蓝队空位。试测通关按难度得 3、6 或 10 分。':'两队同图，同时出发。先送达 3 分，后送达 2 分，同时送达各 3 分。超时完成至少一个任务得 1 分，否则 0 分。')+'</p>':''}
+    ${picking?selector():''}
     <div class="battle cake ckBoards ${solo||trial?'ckSolo':''}">${tracks.map(panel).join('')}</div>
     <div class="ckHelp"><b>同向推前进，左右把手反向推旋转</b><p>数字站按序停 0.3 秒，绿旗停 1 秒。黄门按箭头转托盘，数字锁完成对应站点后开启。橙色糖浆减速，闸门绿灯通行，黑条走完换灯。</p></div>
      ${picking&&!trial?'<p class="ckKeys">无手机的队伍可用键盘　·　红队 WASD 移动、Q / E 旋转　　蓝队方向键移动、逗号 / 句号旋转</p>':''}
@@ -491,7 +496,8 @@ const cakeGame = (() => {
     clear();tokens=[String(++epoch),String(++epoch)];
     if(fresh) {
       members=lineup();
-      tracks=selection.slice(0,solo||trial?1:2).map(i=>new Track(cakeLevels[i]));
+      // Share the course, never the tray, clock or checkpoint progress.
+      tracks=Array.from({length:solo||trial?1:2},()=>new Track(cakeLevels[levelIndex]));
     }
     render();notify();
     if(phase==='running') {last=performance.now();raf=requestAnimationFrame(frame);}
@@ -504,12 +510,10 @@ const cakeGame = (() => {
       if(action==='go'||action==='practice') {
         solo=action==='practice';transition('running',true);
       } else if(action==='chapter') {
-        const team=Number(button.dataset.ckSide),start=Number(button.dataset.start);
-        selection[team]=start;
+        levelIndex=Number(button.dataset.start);
         transition('setup',true);
       } else if(action==='prev'||action==='more') {
-        const i=Number(button.dataset.ckSide);
-        selection[i]=(selection[i]+(action==='prev'?cakeLevels.length-1:1))%cakeLevels.length;
+        levelIndex=(levelIndex+(action==='prev'?cakeLevels.length-1:1))%cakeLevels.length;
         transition('setup',true);
       }
     } else if(phase==='running' && action==='pause') transition('paused');
@@ -517,14 +521,15 @@ const cakeGame = (() => {
     else if((phase==='paused'||phase==='summary'&&solo) && action==='retry' && !waitingForTeam()) transition('running',true);
     else if((phase==='paused'||phase==='summary'&&solo) && action==='return') {solo=false;transition('setup',true);}
     else if(phase==='summary' && !solo && action==='next') {
-      selection=selection.map(n=>(n+1)%cakeLevels.length);
+      levelIndex=(levelIndex+1)%cakeLevels.length;
       transition('setup',true);
     }
   }
   function select(e) {
-    const team=Number(e.target.dataset.cakeLevel),value=Number(e.target.value);
-    if(phase==='setup' && (team===0||team===1) && Number.isInteger(value) && cakeLevels[value]) {
-      selection[team]=value;
+    if(phase!=='setup'||!e.target.matches('[data-cake-level]'))return;
+    const value=Number(e.target.value);
+    if(Number.isInteger(value) && cakeLevels[value]) {
+      levelIndex=value;
       transition('setup',true);
     }
   }
@@ -552,7 +557,7 @@ const cakeGame = (() => {
     window.addEventListener('keyup',keyboard);
     window.addEventListener('blur',clear);
     trial=typeof Party!=='undefined'&&!!Party.trial?.();
-    solo=false;selection=[0,0];
+    solo=false;levelIndex=0;
     transition('setup',true);
   }
   return {html:()=>'<section id="ckGame"></section>',start,leave,roster,input,refreshScore:render,

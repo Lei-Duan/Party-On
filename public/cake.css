@@ -12,14 +12,24 @@
 .ckBoards header span {font-size:.92em}
 .ckBoards header strong {font-variant-numeric:tabular-nums}
 .ckHurry {color:#ffea7e}
-.ckChapters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:7px 10px 0;background:#fffaf1}
+.ckShared {display:grid;grid-template-columns:auto minmax(0,1.4fr) minmax(340px,1fr);align-items:center;gap:12px;margin-top:12px;padding:8px 12px;border:2px solid #1c1917;border-radius:8px;background:#fffaf1}
+.ckShared label {font-size:16px;font-weight:850;white-space:nowrap}
+.ckChapters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
 .ckChapters button{display:flex;align-items:center;justify-content:center;gap:5px;font-size:clamp(12px,1.05vw,15px);line-height:1.3;white-space:nowrap;padding:6px 0;background:#eee9de;color:#554e43;box-shadow:none;border:1px solid transparent;border-radius:5px}
 .ckChapters button small{font-variant-numeric:tabular-nums;font-size:11px;opacity:.78}
 .ckChapters button:hover{border-color:#786f60}
 .ckChapters button[aria-pressed=true]{color:#1c1917;background:#f4c444;border-color:#1c1917;font-weight:850}
-@media(max-width:1140px){.ckChapters button small{display:none}.ckChapters{padding:6px 5px 0;gap:2px}}
+@media(max-width:1140px){.ckChapters button small{display:none}}
+@media(max-width:940px){
+  .ckShared{grid-template-columns:auto minmax(0,1fr);gap:8px}
+  .ckChapters{grid-column:1/-1;grid-row:2}
+}
+@media(max-width:560px){
+  .ckShared{grid-template-columns:minmax(0,1fr)}
+  .ckChapters{grid-row:auto}
+}
 @media(max-width:400px){.ckChapters{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.ckPicker {gap:6px;padding:7px 11px;background:#fffaf1;border-bottom:1px solid #c6bca9}
+.ckPicker {gap:6px;min-width:0}
 .ckPicker button {font-size:22px;line-height:1.25;padding:4px 13px;background:#f6f4ee}
 .ckPicker select {flex:1;min-width:0;max-width:100%;font:inherit;font-size:clamp(15px,1.33vw,20px);font-weight:800;background:#fffaf1;color:#1c1917;border:0;cursor:pointer;padding:4px 3px}
 .ckMap {position:relative;overflow:hidden}
@@ -32,7 +42,7 @@
 @keyframes ckMark {to {stroke-dashoffset:-28}}
 @media(prefers-reduced-motion:reduce){.ckTarget {animation:none}}
 .ckCall {padding:10px 14px 7px;font-size:clamp(16px,1.34vw,21px);font-weight:800;text-align:center;border-top:2px solid #1c1917;line-height:1.35}
-.ckPicker~.ckCall {font-size:clamp(14px,1.15vw,17px)}
+.ckShared + .ckBoards .ckCall {font-size:clamp(14px,1.15vw,17px)}
 .ckSeats,.ckTasks {padding:5px 12px 10px;justify-content:center;gap:13px;color:#524b42;font-size:14px;font-weight:650}
 .ckSeats {margin-top:auto}
 .ckSeats span {max-width:100%;min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}

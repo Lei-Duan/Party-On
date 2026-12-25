@@ -20,6 +20,7 @@
 
 - Lobby connection and non-music games cannot depend on a successful catalog read. The relay retries on entry. A zero-byte file must never receive a playback ticket. Test the manual editor CSV over HTTP, including a guest denial.
 - On a dropped phone socket, keep an unfinished two-scene answer in memory only for the same authenticated seat, game epoch and prompt. Discard on submission, seat changes and new prompts. A full page reload intentionally clears unsent text. Cover the actual writer's connection in `tests/wire.cjs`.
+- Both cake teams race the same selected level. Rebuild separate tracks from that selection on retries, and advance the shared index just once per round.
 - Check the full bounds of cake and pen controls at 568 × 320 in landscape. A direction button or joystick can be partly unreachable even if the page has no horizontal overflow.
 
 ## Team scoring
