@@ -174,7 +174,7 @@ async function main() {
       await pen(round===2?'blue':'red');
       await phase('frozen',round);
       hiddenWords();
-      assert.deepEqual(await penScore(),{rounds:round,raw:scoresByRound[round-1]});
+      assert.deepEqual(await penScore(),{rounds:round,raw:scoresByRound[round-1],early:round<3});
       // Include transient cards received during reconnect, pause, or undo.
       for (const {cards,team} of seats) {
         for (const frame of cards.filter(c=>c.round===round)) {
