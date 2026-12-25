@@ -166,10 +166,10 @@ async function main() {
         await phase('frozen');
         hiddenWords();
         assert.match(await host.innerText('#pen-game .linehead'), /红(?:队)?\s*1\s*蓝(?:队)?\s*0/);
-        assert.deepEqual(await penScore(),{rounds:1,raw:[1,0]});
+        assert.deepEqual(await penScore(),{rounds:1,raw:[1,0],early:true});
         await pen('undo');
         await phase('draw');
-        assert.deepEqual(await penScore(),{rounds:0,raw:[0,0]});
+        assert.deepEqual(await penScore(),{rounds:0,raw:[0,0],early:true});
       }
       await pen(round===2?'blue':'red');
       await phase('frozen',round);
@@ -249,12 +249,24 @@ async function main() {
         assert(text.every((line,j) => line.includes(card.options[j]) && !line.includes(answers[i])));
       }
       assert.equal(new Set(labels.values()).size,8);
+      if (round===1) {
+        // Keep an unsaved adjustment open while the last phone finishes the vote.
+        await host.click('#manual');
+        await host.click('[data-field=redScore][data-step="1"]');
+        assert.equal(await host.inputValue('#redScore'),'1');
+      }
       // Pick red in round one, blue in round two. The favorite cannot vote for themself.
       for (const [i,{p}] of seats.entries()) {
         const choice = seats.findIndex((s,j) => j!==i && s.team===round-1);
         await p.locator('button[data-scenes]').filter({hasText:answers[choice]}).tap();
       }
       await phase('reveal',round);
+      if (round===1) {
+        await host.waitForFunction(()=>document.querySelector('#redScore')?.value==='9');
+        assert.equal(await host.inputValue('#blueScore'),'0');
+        await host.click('[data-host=close]');
+        assert.deepEqual(await host.evaluate(()=>scenesGame.standing().raw),[8,0],'cancel drops only the GM edit');
+      }
       assert(await host.isEnabled('#record'),'GM can settle as soon as the last vote arrives');
       for (const {card} of seats) {
         assert.deepEqual(card.score,[8,round===2?8:0]);
@@ -265,13 +277,16 @@ async function main() {
     }
     await host.click('#record');
     await host.waitForSelector('[data-pick=scenes]');
+    assert.equal(await host.locator('[data-winner]').count(),0,'a completed tie settles without GM arbitration');
     const scores = () => host.evaluate(() => JSON.parse(localStorage.getItem('gn-scores')).map(({title,raw,pts,rounds})=>({title,raw,pts,rounds})));
-    const expected = [{title:'一句话救两个场',raw:[8,8],pts:[5,5],rounds:2}];
+    const expected = [{title:'一句话救两个场',raw:[8,8],pts:[0,0],rounds:2}];
     assert.deepEqual(await scores(),expected);
     await host.reload();
     await host.waitForFunction(() => Party.players().filter(p => p.online).length === 8);
     await host.click('#ranks');
-    assert.match(await host.innerText('.scoreline'), /一句话救两个场\s*8\s*:\s*8\s*红 \+5\s*蓝 \+5/);
+    await host.click('#sheet details:has(.scoreline) > summary');
+    assert.match(await host.innerText('.scoreline'), /一句话救两个场/);
+    assert.match(await host.innerText('#ranks'), /★\s*0\s*:\s*0/);
     assert.deepEqual(await scores(),expected);
     assert.deepEqual(errors,[]);
     console.log('Scenes: eight writers, seven anonymous choices each, two voting rounds, leaderboard and reload passed');

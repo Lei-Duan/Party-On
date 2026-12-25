@@ -27,7 +27,7 @@ async function run(browser) {
   assert.ok(await page.evaluate(()=>typeof cakeGame.html==='function' && typeof cakePhone==='object'),'game and phone controllers must load');
   await page.evaluate(()=>mount());
   const standing=()=>page.evaluate(()=>cakeGame.standing());
-  assert.deepEqual(await standing(),{rounds:0,raw:[0,0]});
+  assert.deepEqual(await standing(),{rounds:0,raw:[0,0],early:true});
   const button=s=>page.locator('[data-cake="'+s+'"]').first().click({timeout:2000});
   assert.equal(await page.locator('#stage select').count(),2);
   assert.equal(await page.locator('#stage svg[onload]').count(),0);
@@ -89,20 +89,20 @@ async function run(browser) {
     push(0);advance(1600);
   });
   assert.ok((await page.locator('#stage').innerText()).includes('送达'));
-  assert.deepEqual(await standing(),{rounds:0,raw:[0,0]},'one side still running');
+  assert.deepEqual(await standing(),{rounds:0,raw:[0,0],early:true},'one side still running');
   await page.evaluate(()=>advance(70000));
-  assert.deepEqual(await standing(),{rounds:1,raw:[3,0]});
+  assert.deepEqual(await standing(),{rounds:1,raw:[3,0],early:true});
   assert.equal(await page.evaluate(()=>cakeGame.result()),null);
   await button('next');await button('go');await page.evaluate(()=>advance(92000));
   await button('next');await button('go');await page.evaluate(()=>advance(92000));
   assert.deepEqual(await page.evaluate(()=>cakeGame.result()),[3,0]);
-  assert.deepEqual(await standing(),{rounds:3,raw:[3,0]});
+  assert.deepEqual(await standing(),{rounds:3,raw:[3,0],early:false});
   await page.evaluate(()=>{cakeGame.leave();cakePhone.leave();mount()});
   assert.equal(await page.evaluate(()=>cakeGame.result()),null);
   await button('practice');
   await page.keyboard.down('d');await page.evaluate(()=>advance(4540));await page.keyboard.up('d');await page.evaluate(()=>advance(1600));
   assert.equal(await page.evaluate(()=>cakeGame.result()),null);
-  assert.deepEqual(await standing(),{rounds:0,raw:[0,0]},'keyboard practice does not count');
+  assert.deepEqual(await standing(),{rounds:0,raw:[0,0],early:true},'keyboard practice does not count');
   // A disconnect on one side must never cancel another team's continuous push.
   await page.evaluate(()=>{
     cakeGame.leave();cakePhone.leave();
@@ -149,7 +149,7 @@ async function run(browser) {
     advance(1600);
   });
   assert.equal(await page.locator('.ckBanner:visible').count(),2);
-  assert.deepEqual(await standing(),{rounds:1,raw:[3,3]},'3 vs 4 full crews deliver together');
+  assert.deepEqual(await standing(),{rounds:1,raw:[3,3],early:true},'3 vs 4 full crews deliver together');
   assert.equal(await page.evaluate(()=>cards.get('a').active),false);
   await button('next');
   assert.equal(await page.evaluate(()=>cards.get('late').n),5);

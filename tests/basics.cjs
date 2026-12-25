@@ -8,11 +8,20 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),{cre
   await p.waitForSelector('#launch:enabled');
   await p.click('[data-pick=voices]');
   assert.equal(await p.innerText('.headline h1'),'全员异口不同声');
-  const history=[{title:'全员一口不同声',raw:[3,2],pts:[6,4]}];
-  await p.evaluate(rows=>localStorage.setItem('gn-scores',JSON.stringify(rows)),history);
+  const legacy=[{title:'全员一口不同声',raw:[3,2],pts:[6,4]}];
+  await p.evaluate(rows=>{
+    localStorage.setItem('gn-scores',JSON.stringify(rows));
+    const ledger=Scorebook.open(localStorage);
+    ledger.stage('new-game',rows[0].title,{rounds:1,raw:[3,2]});
+    ledger.settle('new-game');
+  },legacy);
+  await p.reload();
+  await p.waitForSelector('#launch:enabled');
+  assert.match(await p.innerText('#ranks'),/★\s*1\s*:\s*0/,'legacy points do not inflate team stars');
   await p.click('#ranks');
+  await p.locator('#sheet details:has(.scoreline) > summary').first().click();
   assert.match(await p.innerText('.scoreline'),/全员异口不同声/);
-  assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem('gn-scores'))),history);
+  assert.deepEqual(await p.evaluate(()=>Scorebook.open(localStorage).legacy()),legacy);
   await p.click('[data-host=solo]');await p.fill('#soloName','圣诞队长');await p.click('[data-host=addName]');
   await p.click('[data-star="1"]');await p.reload();await p.click('#ranks');await p.click('[data-host=solo]');
   assert.match(await p.innerText('.individual'),/圣诞队长.*1/s);await p.click('[data-host=close]');

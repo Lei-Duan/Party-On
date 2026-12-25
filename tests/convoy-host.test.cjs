@@ -70,7 +70,7 @@ test('convoy reserves drivers on disconnect, rejects outsiders and rotates a spa
     return spare[0];
   }
 
-  assert.deepEqual(await standing(),{rounds:0,raw:[0,0]});
+  assert.deepEqual(await standing(),{rounds:0,raw:[0,0],early:true});
   await click('go');
   await page.evaluate(()=>advance(80));
   const first=await roster();
@@ -87,7 +87,7 @@ test('convoy reserves drivers on disconnect, rejects outsiders and rotates a spa
   assert.equal((await roster())[red].phase,'paused');
   assert.equal((await roster())[spare].seat,0);
   await page.evaluate(()=>advance(40000));
-  assert.deepEqual(await standing(),{rounds:0,raw:[0,0]},'both clocks must freeze');
+  assert.deepEqual(await standing(),{rounds:0,raw:[0,0],early:true},'both clocks must freeze');
   await page.evaluate(id=>connected(id,true),blue);
   await click('resume');
   const restored=await roster();
@@ -98,9 +98,9 @@ test('convoy reserves drivers on disconnect, rejects outsiders and rotates a spa
   assert.equal(progress[red].finished,true);
   assert.equal(progress[red].done,1);
   assert.equal(progress[red].active,false);
-  assert.deepEqual(await standing(),{rounds:0,raw:[0,0]},'one arrival cannot finish a team');
+  assert.deepEqual(await standing(),{rounds:0,raw:[0,0],early:true},'one arrival cannot finish a team');
   await page.evaluate(()=>advance(20000));
-  assert.deepEqual(await standing(),{rounds:1,raw:[1,0]});
+  assert.deepEqual(await standing(),{rounds:1,raw:[1,0],early:true});
 
   await click('next');
   const setup=await roster();
@@ -117,7 +117,7 @@ test('convoy reserves drivers on disconnect, rejects outsiders and rotates a spa
   await page.evaluate(([id,token])=>pushRight(id,token,800),[red,restored[red].token]);
   assert.deepEqual(await positions(0),start,'a previous race token must be ignored');
   await page.evaluate(()=>advance(36000));
-  assert.deepEqual(await standing(),{rounds:2,raw:[1,0]},'no arrivals award zero to both teams');
+  assert.deepEqual(await standing(),{rounds:2,raw:[1,0],early:true},'no arrivals award zero to both teams');
   await page.evaluate(()=>convoyGame.leave());
   // A new full room must send seven independent cards per side, including the last driver.
   await page.evaluate(()=>{
@@ -144,7 +144,7 @@ test('convoy reserves drivers on disconnect, rejects outsiders and rotates a spa
       advance(80);
     }
   });
-  assert.deepEqual(await standing(),{rounds:1,raw:[3,3]});
+  assert.deepEqual(await standing(),{rounds:1,raw:[3,3],early:true});
   assert.ok(Object.values(await roster()).every(c=>c.done===7 && c.finished));
   await page.evaluate(()=>convoyGame.leave());
   assert.deepEqual(errors,[]);

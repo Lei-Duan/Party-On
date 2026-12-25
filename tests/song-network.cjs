@@ -344,6 +344,10 @@ const {createParty}=require(path.join(base,'server.cjs'));
       await Promise.all(ids.slice(0,-1).map(id=>review(id,clips.get(id))));
       await gm.waitForSelector('[data-song=next]');
       assert.equal(await gm.innerText('#song-host h2'),answer);
+      if(turn===1){
+        await gm.waitForSelector('#record:enabled');
+        assert.equal(await gm.evaluate(()=>songGame.standing().early),false,'a full first pair can finish normally');
+      }
       await host('next');
       await Promise.all(clients.map(async(p,id)=>{
         await mode(id,turn===3?'done':ids.includes(id)?'standby':'check');
@@ -388,9 +392,9 @@ const {createParty}=require(path.join(base,'server.cjs'));
     });
     await gm.click('#record');
     await gm.waitForSelector('#launch:enabled',{timeout:6500});
-    assert.deepEqual(await gm.evaluate(()=>JSON.parse(localStorage.getItem('gn-scores')).map(({rounds,raw,pts})=>({rounds,raw,pts}))),[{rounds:2,raw:[1,2],pts:[3.3,6.7]}]);
+    assert.deepEqual(await gm.evaluate(()=>JSON.parse(localStorage.getItem('gn-scores')).map(({rounds,raw,pts})=>({rounds,raw,pts}))),[{rounds:2,raw:[1,2],pts:[0,1]}]);
     assert.deepEqual(errors,[]);
-    console.log(size+' connected phones, phone-only handoffs, mid-song reconnect, restart and proportional settlement passed.');
+    console.log(size+' connected phones, phone-only handoffs, mid-song reconnect, restart and single team star passed.');
   } finally {
     await browser.close();
     room.close();
