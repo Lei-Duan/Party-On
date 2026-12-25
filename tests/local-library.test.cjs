@@ -111,3 +111,14 @@ test('slow initial catalog reads cannot block setup or replace a later refresh',
   assert.deepEqual(await page.evaluate(()=>Party.catalog()),[]);
   assert.match(await page.innerText('.under a'),/派对曲库.*0 首/);
 });
+
+test('an empty file cannot count as playable until it contains data',async t=>{
+  const dir=temp(t),blob='b'.repeat(32),file=path.join(dir,blob+'.m4a');
+  fs.writeFileSync(path.join(dir,'manifest.json'),JSON.stringify([{id:'new',blob}]));
+  fs.writeFileSync(file,'');
+  const store=createStore(dir);
+  await store.start('127.0.0.1');t.after(()=>store.close());
+  assert.deepEqual(store.catalog('127.0.0.1').map(x=>x.id),[]);
+  fs.writeFileSync(file,'nonempty fixture');
+  assert.deepEqual(store.catalog('127.0.0.1').map(x=>x.id),['new']);
+});

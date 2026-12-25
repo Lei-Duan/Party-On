@@ -37,9 +37,12 @@ function createStore(dir=path.join(__dirname,'media')){
   for(const [token,item] of tickets)if(item.until<Date.now())tickets.delete(token);
   const index=path.join(dir,'manifest.json');
   if(!fs.existsSync(index))return [];
-  return JSON.parse(fs.readFileSync(index,'utf8')).filter(({blob})=>
-   /^[a-f0-9]{32}$/.test(blob)&&fs.lstatSync(path.join(dir,blob+'.m4a'),{throwIfNoEntry:false})?.isFile()
-  ).map(({id,title,artist,duration,lines,source,method,confidence,flags,blob})=>{
+  return JSON.parse(fs.readFileSync(index,'utf8')).filter(({blob})=>{
+   if(!/^[a-f0-9]{32}$/.test(blob))return false;
+   const st=fs.lstatSync(path.join(dir,blob+'.m4a'),{throwIfNoEntry:false});
+   // Match the playback endpoint while files are still being copied.
+   return st?.isFile()&&st.size>0;
+  }).map(({id,title,artist,duration,lines,source,method,confidence,flags,blob})=>{
    const file=path.join(dir,blob+'.m4a');
    const route='/clip/'+randomBytes(24).toString('hex');
    tickets.set(route,{file,until:Date.now()+90*60*1000});
