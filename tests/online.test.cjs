@@ -20,7 +20,7 @@ test('Online host exchange, invite, guest isolation, distinct sockets and protec
  await room.start();const base='http://127.0.0.1:'+room.server.address().port;
  const sockets=[];t.after(()=>{for(const s of sockets)s.terminate();room.close()});
  const request=(url,headers={},method='GET')=>fetch(base+url,{method,headers});
- for(const url of ['/setup','/library','/inventory','/index.html','/ready.html','/host.js','/scorebook.js','/voices.js','/levels.js','/convoy-engine.js','/convoy.js','/convoy-art.js','/manifest.json','/media/inventory.json','/Songbook-Player.html']){
+ for(const url of ['/setup','/library','/inventory','/index.html','/ready.html','/host.js','/scorebook.js','/voices.js','/levels.js','/convoy-engine.js','/convoy.js','/convoy-art.js','/manifest.json','/media/inventory.json','/Songbook-Player.html','/Songbook.csv']){
   assert([403,404].includes((await request(url)).status),url);
  }
  const show=await request('/host');assert.equal(show.status,200);

@@ -37,3 +37,17 @@ test('The editor can load older progress by ID and title without shifting later 
  await load([...older,older[0]]);
  assert.equal(context.progress,imported);
 });
+
+test('the host can download the CSV linked from the manual editor over HTTP',async t=>{
+ const {createParty}=require('../server.cjs');
+ const room=createParty({port:0,bind:'127.0.0.1',media:false});
+ await room.start();t.after(()=>room.close());
+ const base='http://127.0.0.1:'+room.server.address().port;
+ const page=await fetch(base+'/Songbook-Player.html');
+ const link=(await page.text()).match(/href="([^"]+\.csv)" download/);
+ assert.ok(link);
+ const csv=await fetch(new URL(link[1],page.url));
+ assert.equal(csv.status,200);
+ assert.match(csv.headers.get('content-type'),/^text\/csv\b/);
+ assert.equal((await csv.text()).trim(),read('Songbook.csv').trim());
+});

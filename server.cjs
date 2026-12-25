@@ -5,7 +5,7 @@ const token=()=>randomBytes(18).toString('hex');
 const maxTeam=7,maxSeats=2*maxTeam;
 const games=new Set(['lobby','pen','cake','reverse','voices','song','scenes','convoy']);
 const folder=path.join(__dirname,'public');
-const mime={'.js':'application/javascript','.html':'text/html','.css':'text/css','.svg':'image/svg+xml','.png':'image/png'};
+const mime={'.js':'application/javascript','.html':'text/html','.css':'text/css','.svg':'image/svg+xml','.csv':'text/csv','.png':'image/png'};
 function addresses(){
  const ips=Object.entries(os.networkInterfaces()).flatMap(([name,arr])=>arr.filter(x=>x.family==='IPv4'&&!x.internal&&/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(x.address)).map(x=>({name,addr:x.address})));
  return ips.sort((a,b)=>Number(!/^en|^wl/.test(a.name))-Number(!/^en|^wl/.test(b.name))).map(x=>x.addr);
