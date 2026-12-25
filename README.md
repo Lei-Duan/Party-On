@@ -2,7 +2,7 @@
 
 一台电脑当大屏，手机当手柄。4–14 人组队玩 7 款网页游戏，2–3 人也能试手。用自己的 Wi-Fi 开房，不用注册、云服务器或手机 App。
 
-<p><img src="docs/Party-On-01.jpg" width="45%" alt="默认打开 A 歌 B 调的游戏大厅"> <img src="docs/Party-On-02.jpg" width="45%" alt="蛋糕别翻车和四人一支笔的手机与大屏联动"></p>
+<p><img src="docs/Party-On-01.jpg" width="45%" alt="默认打开 A 歌 B 调的游戏大厅"> <img src="docs/Party-On-02.jpg" width="45%" alt="使用内置曲库接唱和猜歌，以及其他六款游戏的实机画面"></p>
 
 ## 让 Codex 或 Claude Code 安装
 
