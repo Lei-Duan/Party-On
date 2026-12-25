@@ -166,10 +166,10 @@ async function main() {
         await phase('frozen');
         hiddenWords();
         assert.match(await host.innerText('#pen-game .linehead'), /红(?:队)?\s*1\s*蓝(?:队)?\s*0/);
-        assert.deepEqual(await penScore(),{rounds:1,raw:[1,0]});
+        assert.deepEqual(await penScore(),{rounds:1,raw:[1,0],early:true});
         await pen('undo');
         await phase('draw');
-        assert.deepEqual(await penScore(),{rounds:0,raw:[0,0]});
+        assert.deepEqual(await penScore(),{rounds:0,raw:[0,0],early:true});
       }
       await pen(round===2?'blue':'red');
       await phase('frozen',round);
@@ -277,15 +277,16 @@ async function main() {
     }
     await host.click('#record');
     await host.waitForSelector('[data-pick=scenes]');
+    assert.equal(await host.locator('[data-winner]').count(),0,'a completed tie settles without GM arbitration');
     const scores = () => host.evaluate(() => JSON.parse(localStorage.getItem('gn-scores')).map(({title,raw,pts,rounds})=>({title,raw,pts,rounds})));
-    const expected = [{title:'一句话救两个场',raw:[8,8],pts:[0.5,0.5],rounds:2}];
+    const expected = [{title:'一句话救两个场',raw:[8,8],pts:[0,0],rounds:2}];
     assert.deepEqual(await scores(),expected);
     await host.reload();
     await host.waitForFunction(() => Party.players().filter(p => p.online).length === 8);
     await host.click('#ranks');
     await host.click('#sheet details:has(.scoreline) > summary');
     assert.match(await host.innerText('.scoreline'), /一句话救两个场/);
-    assert.match(await host.innerText('#ranks'), /★\s*0\.5\s*:\s*0\.5/);
+    assert.match(await host.innerText('#ranks'), /★\s*0\s*:\s*0/);
     assert.deepEqual(await scores(),expected);
     assert.deepEqual(errors,[]);
     console.log('Scenes: eight writers, seven anonymous choices each, two voting rounds, leaderboard and reload passed');

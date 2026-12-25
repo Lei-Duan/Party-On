@@ -34,7 +34,16 @@ test('GM manual totals persist, settle once across all seven games and stay out 
     await page.waitForSelector('#sheet[open]',{state:'hidden'});
   };
   let count=0;
-  const checkPayout=async()=>{
+  const choose=async winner=>{
+    const before=await scores();
+    const options=page.locator('#sheet[open] [data-winner]:visible');
+    assert.deepEqual((await options.evaluateAll(list=>list.map(el=>el.dataset.winner))).sort(),['blue','none','red']);
+    await page.click('[data-winner='+winner+']');
+    assert.equal((await scores()).length,before.length+1);
+  };
+  const checkPayout=async winner=>{
+    assert.equal((await scores()).length,count,'only an explicit choice ends a short session');
+    await choose(winner);
     await page.waitForSelector('#sheet[open] .scorecards');
     assert(await page.isHidden('#sheet .scoreline'),'the board opens with history collapsed');
     const rows=await scores();
@@ -42,13 +51,14 @@ test('GM manual totals persist, settle once across all seven games and stay out 
     assert.equal(new Set(rows.map(row=>row.id)).size,count,'each session is credited once');
     await page.locator('#sheet .boardNote').filter({hasText:rows.at(-1).title}).waitFor();
     assert.deepEqual(rows.at(-1).raw,[3,1]);
-    assert.deepEqual(rows.at(-1).pts,[1,0]);
+    assert.deepEqual(rows.at(-1).pts,{red:[1,0],blue:[0,1],none:[0,0]}[winner]);
     assert.equal(await page.locator('[data-settle]').count(),0);
     await page.click('[data-host=close]');
   };
 
   for(const game of ['song','voices','pen','cake','scenes','reverse','convoy']){
     await launch(game);
+    assert(await page.isDisabled('#record'),'an untouched game cannot be ended for a star');
     await save();
     assert(await page.isEnabled('#record'));
     assert((await page.innerText('#settleHint')).trim());
@@ -62,7 +72,8 @@ test('GM manual totals persist, settle once across all seven games and stay out 
     assert.equal(await page.inputValue('#redScore'),'3');
     assert.equal(await page.inputValue('#blueScore'),'1');
     await page.click('#settleManual');
-    await checkPayout();
+    // A GM may override the raw lead, or end without a star for either team.
+    await checkPayout(game==='pen'?'blue':game==='cake'?'none':'red');
   }
   await launch('reverse');
   await save();
@@ -70,7 +81,7 @@ test('GM manual totals persist, settle once across all seven games and stay out 
   await page.waitForSelector('#launch:enabled');
   await page.click('#ranks');
   await page.click('[data-settle]');
-  await checkPayout();
+  await checkPayout('red');
 
   // Undo reopens exactly one draft. Correct it, publish again and verify after reload.
   await page.click('#ranks');
@@ -87,6 +98,7 @@ test('GM manual totals persist, settle once across all seven games and stay out 
   await page.fill('#redScore','1');
   await page.fill('#blueScore','3');
   await page.click('#settleManual');
+  await choose('blue');
   await page.waitForSelector('#sheet[open] .scorecards');
   assert.equal(await page.locator('[data-settle]').count(),0);
   await page.reload();
@@ -97,7 +109,7 @@ test('GM manual totals persist, settle once across all seven games and stay out 
   assert.equal(corrected.at(-1).title,paid.at(-1).title);
   assert.deepEqual(corrected.at(-1).raw,[1,3]);
   assert.deepEqual(corrected.at(-1).pts,[0,1]);
-  assert.match(await page.innerText('#ranks'),/★\s*7\s*:\s*1/);
+  assert.match(await page.innerText('#ranks'),/★\s*5\s*:\s*2/);
 
   await launch('reverse',2);
   await page.waitForSelector('.rewindPage');

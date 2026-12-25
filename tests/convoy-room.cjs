@@ -136,7 +136,7 @@ async function main() {
     }
     const standing = () => host.evaluate(() => convoyGame.standing());
     const unfinished = async () => {
-      assert.deepEqual(await standing(),{rounds:0,raw:[0,0]});
+      assert.deepEqual(await standing(),{rounds:0,raw:[0,0],early:true});
       assert(await host.isDisabled('#record'));
     };
     const arrived = (group,n) => group.every(({card:c},i) =>
@@ -164,11 +164,12 @@ async function main() {
 
     stage = 'finishing red seat 4 and checking the round score';
     await holdRight([red[3]],() => host.waitForSelector('#cvGame [data-convoy=next]:enabled'));
-    assert.deepEqual(await standing(),{rounds:1,raw:[2,3]});
+    assert.deepEqual(await standing(),{rounds:1,raw:[2,3],early:true});
     await host.waitForSelector('#record:enabled');
     await shot(host,'convoy-result');
     stage = 'checking settlement on the leaderboard';
     await host.click('#record');
+    await host.click('[data-winner=blue]');
     await host.locator('#sheet[open] .boardNote').filter({hasText:'一个都不能少'}).waitFor();
     assert.match(await host.innerText('#ranks'),/★\s*0\s*:\s*1/);
     const scores = await host.evaluate(() => JSON.parse(localStorage.getItem('gn-scores'))

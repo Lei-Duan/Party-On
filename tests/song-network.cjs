@@ -344,6 +344,10 @@ const {createParty}=require(path.join(base,'server.cjs'));
       await Promise.all(ids.slice(0,-1).map(id=>review(id,clips.get(id))));
       await gm.waitForSelector('[data-song=next]');
       assert.equal(await gm.innerText('#song-host h2'),answer);
+      if(turn===1){
+        await gm.waitForSelector('#record:enabled');
+        assert.equal(await gm.evaluate(()=>songGame.standing().early),false,'a full first pair can finish normally');
+      }
       await host('next');
       await Promise.all(clients.map(async(p,id)=>{
         await mode(id,turn===3?'done':ids.includes(id)?'standby':'check');

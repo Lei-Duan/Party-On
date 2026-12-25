@@ -128,7 +128,7 @@ for(const n of [4,5,6,7,8,9,10,11,12,13,14]){
  await vote('u0',1,(first+1)%(n-1));
  assert.equal((await all()).u0.locked,first);
  assert.equal((await all()).u1.locked,undefined);
- assert.deepEqual(await standing(),{rounds:0,raw:[0,0]});
+ assert.deepEqual(await standing(),{rounds:0,raw:[0,0],early:true});
  for(const id of ids.slice(1))await vote(id,1,ballots[id].options.indexOf(lines[0]));
  const reveal=(await all()).u0;
  assert.equal(reveal.phase,'reveal');
@@ -140,7 +140,7 @@ for(const n of [4,5,6,7,8,9,10,11,12,13,14]){
   assert.equal(r.by,i?'玩家'+i:'<img src=x>');
  }
  assert.deepEqual(reveal.score,[n-1,1]);
- assert.deepEqual(await standing(),{rounds:1,raw:[n-1,1]});
+ assert.deepEqual(await standing(),{rounds:1,raw:[n-1,1],early:true});
  assert.equal(await score(),null);
  await show(reveal);assert.equal(await phone.locator('img').count(),0);
  await run('next');
@@ -177,7 +177,7 @@ for(const n of [4,5,6,7,8,9,10,11,12,13,14]){
  assert.equal((await all()).u1.phase,'vote');
  await host.clock.fastForward(14500);
  assert.deepEqual(await score(),[n-1,2]);
- assert.deepEqual(await standing(),{rounds:2,raw:[n-1,2]});
+ assert.deepEqual(await standing(),{rounds:2,raw:[n-1,2],early:false});
 }
 // Completion must not wait on a removed seat. A disconnected seat can still return.
 const remove=id=>host.evaluate(id=>{people=people.filter(p=>p.id!==id);scenesGame.roster()},id);
