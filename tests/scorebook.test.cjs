@@ -1,22 +1,22 @@
 const {test}=require('node:test')
 const assert=require('node:assert/strict')
-const {split,totals,open}=require('../public/scorebook.js')
+const {split,totals,open,canSettle}=require('../public/scorebook.js')
 const memory=()=>{
  const data=new Map()
  return {getItem:key=>data.get(key)??null,setItem:(key,value)=>data.set(key,value)}
 }
 
-test('a win awards one star, a completed tie splits it, and only star rows count',()=>{
- assert.deepEqual(split([0,0]),[.5,.5])
+test('a win awards one star, a completed tie awards no stars, and only star rows count',()=>{
+ assert.deepEqual(split([0,0]),[0,0])
  assert.deepEqual(split([3,2],'Game'),[1,0])
- assert.deepEqual(split([5,5]),[.5,.5])
+ assert.deepEqual(split([5,5]),[0,0])
  assert.deepEqual(split([0,3]),[0,1])
  for(let i=0;i<=50;i++)for(let j=0;j<=50;j++){
    const [red,blue]=split([i,j])
-   assert.equal(red+blue,1)
+   assert.equal(red+blue,i===j?0:1)
    assert.equal(Math.sign(red-blue),Math.sign(i-j))
  }
- assert.deepEqual(totals([{pts:[5.6,4.4]},{award:'star-v1',pts:[.5,.5]}]),[.5,.5])
+ assert.deepEqual(totals([{pts:[5.6,4.4]},{award:'star-v1',pts:[0,0]}]),[0,0])
 })
 
 test('restore only complete rounds, replay is additive, duplicate clicks do not bank again',()=>{
@@ -59,7 +59,7 @@ test('a relay saves the red verdict even before a pair, without allowing a parti
  for(const red of [0,1]){
    const relay={turn:1,scores:[red,0]}
    book.stage('same','Relay',{rounds:0,raw:[0,0]},relay)
-   assert.deepEqual(open(storage).relay(),{id:'same',title:'Relay',raw:[0,0],rounds:0,relay})
+   assert.deepEqual(open(storage).relay(),{id:'same',title:'Relay',raw:[0,0],rounds:0,early:false,relay})
    assert.equal(book.settle('same'),null)
  }
  book.stage('same','Relay',{rounds:1,raw:[1,0]},{turn:2,scores:[1,0]})
@@ -96,7 +96,7 @@ test('undo restores only the score, survives reload and can be corrected and pai
  book.settle('redo')
  book.stage('another','A',{raw:[0,2],rounds:1})
  const draft=book.undo()
- assert.deepEqual(draft,{id:'redo',title:'Relay',raw:[1,2],rounds:1})
+ assert.deepEqual(draft,{id:'redo',title:'Relay',raw:[1,2],rounds:1,early:false})
  const restored=open(storage)
  assert.deepEqual(restored.entries(),[first])
  assert.deepEqual(restored.drafts().map(row=>row.id),['another','redo'])
@@ -198,7 +198,7 @@ test('legacy scores stay read-only through replay, undo, re-entry, and clearing 
  assert.equal(book.settle('old'),null)
  assert.deepEqual(book.drafts(),[])
  book.stage('new','Relay',{raw:[5,5],rounds:2})
- assert.deepEqual(book.settle('new').pts,[.5,.5])
+ assert.deepEqual(book.settle('new').pts,[0,0])
  assert.equal(book.undo('new').id,'new')
  assert.deepEqual(book.entries(),[])
  assert.deepEqual(book.legacy(),[old])
@@ -210,4 +210,83 @@ test('legacy scores stay read-only through replay, undo, re-entry, and clearing 
  assert.deepEqual(open(storage).legacy(),[old])
  assert.deepEqual(book.entries(),[])
  assert.equal(book.undo(),null)
+})
+
+test('all seven games grant a single whole star on a win, never on a tie, including repeats',()=>{
+ const book=open(memory())
+ for(const title of ['song','pen','voices','cake','convoy','reverse','scenes']){
+   for(const [i,raw] of [[1,0],[0,0],[3,3],[4,1]].entries()){
+     const id=title+i
+     book.stage(id,title,{rounds:1,raw,early:false})
+     const settled=book.settle(id)
+     assert.deepEqual(settled.pts,raw[0]===raw[1]?[0,0]:[1,0])
+     assert.deepEqual(settled.autoPts,settled.pts)
+     assert.equal(settled.early,false)
+     assert.equal(settled.winner,undefined)
+   }
+ }
+ assert.deepEqual(totals(book.entries()),[14,0])
+})
+
+test('ending early requires a named choice, distinct from automatic result and raw score',()=>{
+ const storage=memory(),book=open(storage)
+ for(const [winner,pts] of [['red',[1,0]],['blue',[0,1]],['none',[0,0]]]){
+   book.stage(winner,'Game',{rounds:1,raw:[2,5],early:true})
+   const row=open(storage).drafts()[0]
+   assert.equal(row.early,true)
+   for(const invalid of [undefined,null,'','tie','GREEN',true,0]){
+     assert.equal(canSettle(row,invalid),false)
+     assert.equal(book.settle(winner,invalid),null)
+   }
+   assert.equal(canSettle(row,winner),true)
+   const paid=book.settle(winner,winner)
+   assert.equal(paid.winner,winner)
+   assert.deepEqual(paid.pts,pts)
+   assert.deepEqual(paid.raw,[2,5])
+   assert.deepEqual(paid.autoPts,[0,1])
+   assert.equal(paid.early,true)
+   assert.equal(book.settle(winner,winner),null)
+ }
+ assert.deepEqual(totals(book.entries()),[1,1])
+})
+
+test('early awards require progress, even with zero completed rounds or one side scoring zero',()=>{
+ const book=open(memory()),opening={raw:[0,0],rounds:0,early:true}
+ book.stage('empty','Game',opening)
+ book.stage('manual','Game',opening,null,{at:0,delta:[0,0]})
+ assert.deepEqual(book.drafts(),[])
+ assert.equal(book.settle('empty','red'),null)
+ book.stage('first','Game',{...opening,pending:true})
+ assert.equal(book.settle('first'),null)
+ assert.deepEqual(book.settle('first','blue').pts,[0,1])
+ const draft=book.undo('first')
+ assert.equal(draft.early,true)
+ assert.equal(draft.pending,true)
+ assert.equal(draft.winner,undefined)
+ assert.equal(book.settle('first'),null)
+ assert.deepEqual(book.settle('first','none').pts,[0,0])
+ book.stage('gm','Game',{...opening,raw:[0,2]},null,{at:0,delta:[0,2]})
+ assert.equal(book.settle('gm'),null)
+ assert.deepEqual(book.settle('gm','red').pts,[1,0])
+})
+
+test('early relay uses its live result and undo restores no private checkpoint or choice',()=>{
+ const storage=memory(),book=open(storage)
+ for(const red of [0,1]){
+   const id='relay-'+red
+   const relay={turn:1,scores:[red,0],draws:['private']}
+   book.stage(id,'Relay',{raw:[0,0],rounds:0,early:true},relay)
+   assert.equal(book.settle(id),null)
+   assert.deepEqual(open(storage).relay().relay,relay)
+   const entry=book.settle(id,'blue')
+   assert.deepEqual(entry.raw,[red,0])
+   assert.deepEqual(entry.autoPts,[red,0])
+   assert.deepEqual(entry.pts,[0,1])
+   assert.equal(storage.getItem('gn-scores').includes('private'),false)
+   const draft=book.undo(id)
+   assert.equal(draft.early,true)
+   assert.equal(book.relay(),undefined)
+   assert.equal(book.settle(id),null)
+   assert.deepEqual(book.settle(id,'red').pts,[1,0])
+ }
 })
