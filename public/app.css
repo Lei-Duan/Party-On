@@ -3,8 +3,14 @@ body{min-height:100dvh}
 #hostbar{position:sticky;top:0;z-index:20}
 #hostbar>div,#stage{max-width:1450px;width:min(94%,1400px)}
 #hostbar>div{min-height:66px;padding:9px 0;gap:14px;flex-wrap:nowrap}
-#hostbar #connect{margin-left:auto;font-size:14px;color:#e1d5c5}
-#hostbar button{color:#fcf8ef;border:1px solid #685f56;background:#342f2b;font-size:15px}
+#hostbar #connect{white-space:nowrap;font-size:14px;color:#e1d5c5}
+#hostbar button{color:#fcf8ef;border:1px solid #685f56;background:#342f2b;font-size:15px;min-height:42px;padding:8px 13px;white-space:nowrap}
+#hostbar button:focus-visible{outline-color:#ffdf78}
+#hostbar button:not(:disabled):hover{box-shadow:0 0 0 1px #fff4da}
+#hostbar #ranks{font-variant-numeric:tabular-nums;white-space:normal;text-wrap:balance}
+.playing #hostbar #ranks{flex:none}
+#hostbar .hosttools{margin-left:auto;justify-content:flex-end;min-width:0}
+.playing #hostbar #guests{background:transparent;border-color:#685f56}
 #hostbar #guests{background:#d53629;border-color:#d53629}
 #hostbar #record{background:#f4c444;border-color:#f4c444;color:#191611}
 .hosttools,.under,.lobbytitle,.modaltop,.scoreline,.guests>div,.phonebar{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -92,11 +98,63 @@ body.home{background:#1c1917;color:#fff9ee}
 @media(max-width:670px){.partySize{padding:9px;gap:7px}.partySize>div{gap:4px;grid-template-columns:repeat(7,minmax(0,1fr))}.partySize>b{font-size:14px}.partySize>span{font-size:12px}}
 
 /* Keep settlement available while a game is open, including before the last round. */
-#hostbar #record{font-weight:850;min-width:72px}
+#hostbar #record{font-weight:850;flex-shrink:0}
 #hostbar #record:disabled{opacity:.58;cursor:not-allowed}
-#settleHint{font-weight:600;font-size:14px;color:#ffe2a5}
+#settleHint{display:flex;align-items:baseline;gap:0 7px;flex-wrap:wrap;color:#ffdb80;font-size:14px;line-height:1.4;font-weight:700;font-variant-numeric:tabular-nums;padding-left:16px;border-left:1px solid #685f56;margin:0 6px}
+#settleHint b{color:#fffaf0;font-size:17px}
+#settleHint>*{white-space:nowrap}
+#hostbar #manual{color:#ffe2a5;border-color:#b99959;background:transparent}
+@media(max-width:1160px){
+ #hostbar>div,#hostbar .hosttools{gap:7px}
+ #hostbar button{font-size:14px;padding-inline:10px}
+ #settleHint{margin:0 2px;padding-left:10px}
+}
+@media(max-width:1100px){.playing #hostbar #connect{display:none}}
+@media(max-width:980px){.playing #brand{display:none}}
+@media(min-width:761px) and (max-width:860px){
+ .playing #hostbar button{padding-inline:8px}
+ #settleHint b{font-size:15px}
+}
+@media(max-width:760px){
+ /* Keep navigation together above the score and both GM actions. */
+ .playing #hostbar>div{flex-wrap:wrap;padding:7px 0;gap:6px}
+ .playing #hostbar .hosttools{display:contents}
+ .playing #hostbar #back{margin-right:auto}
+ .playing #hostbar button{padding:7px 10px;font-size:14px}
+ .playing #hostbar #ranks{max-width:calc(100% - 176px)}
+ .playing #hostbar:has(#record[hidden]) #ranks{max-width:calc(100% - 205px)}
+ #settleHint{flex:1 0 calc(100% - 170px);border:0;margin:0;padding:0;font-size:13px}
+ #settleHint b{font-size:15px}
+}
+@media(max-width:380px){
+ .playing #hostbar button{font-size:12px;padding-inline:7px}
+ .playing #hostbar #ranks{max-width:calc(100% - 139px);padding-inline:4px}
+ .playing #hostbar:has(#record[hidden]) #ranks{max-width:calc(100% - 166px)}
+ #settleHint{flex-basis:calc(100% - 145px);font-size:12px}
+ #settleHint b{font-size:14px}
+}
 #sheet.ranking{width:min(94%,790px);font-variant-numeric:tabular-nums}
 .ranking .modaltop{margin-bottom:14px}
+.ranking details{margin:14px 0;padding:0 14px;background:#fffdf7;border:1px solid #d7cfbf;border-radius:10px}
+.ranking summary{display:flex;align-items:center;gap:10px;list-style:none;min-height:48px;cursor:pointer;font-size:16px;font-weight:800;padding:10px 0}
+.ranking summary::-webkit-details-marker{display:none}
+.ranking summary:after{content:"";width:8px;height:8px;margin:0 5px 4px auto;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);flex:none}
+.ranking details[open]>summary:after{transform:rotate(225deg);margin-block:4px 0}
+.ranking details[open]>summary{border-bottom:1px solid #ded6c8}
+.ranking details[open]{padding-bottom:8px}
+.ranking summary:hover{color:#2353a3}
+.ranking summary:focus-visible{outline:3px solid #2353a3;outline-offset:2px;border-radius:5px}
+#sheet:has(.winnerOptions){width:min(94%,610px)}
+.winnerInfo{font-size:19px;text-wrap:balance;border-radius:9px;padding:16px;background:#eee7d9;line-height:1.6;font-variant-numeric:tabular-nums;color:#393027;font-weight:700;text-align:center}
+.winnerOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 4px}
+.winnerOptions button{min-height:52px;padding:11px 6px;font-size:17px;font-weight:800;border:2px solid #1c1917;border-radius:8px;box-shadow:0 3px #1c1917;color:#fff}
+.winnerOptions [data-winner=red]{background:#b83223}
+.winnerOptions [data-winner=blue]{background:#2353a3}
+.winnerOptions [data-winner=none]{background:#fffdf7;color:#1c1917}
+.winnerOptions button:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+.winnerOptions button:not(:disabled):hover{filter:brightness(1.1)}
+.winnerOptions button:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px #1c1917}
+.winnerOptions button:focus-visible{outline-offset:4px}
 .rankSummary,.scorePending,.boardActions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .rankSummary>b{font-size:18px}
 .ranking button{font-size:15px}
@@ -114,19 +172,34 @@ body.home{background:#1c1917;color:#fff9ee}
 .ranking .scoreline>span:last-child{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .rPlus{color:#b02c1e}.bPlus{color:#2353a3}
 .boardActions{margin:18px 0 8px}
-@media(max-width:1130px){#hostbar #settleHint{display:none}}
-@media(max-width:800px){#hostbar>div,.hosttools{flex-wrap:wrap;gap:7px}#hostbar .hosttools{margin-left:auto;justify-content:flex-end}}
 @media(max-width:570px){
- #sheet.ranking{padding:14px}
+ #sheet.ranking,#sheet:has(.winnerOptions){padding:14px}
+ .ranking details{padding-inline:9px}
+ .winnerOptions{grid-template-columns:1fr 1fr;gap:13px 9px}
+ .winnerOptions button{font-size:15px;min-height:46px}
+ .winnerOptions [data-winner=none]{grid-column:1/-1}
+ .winnerInfo{padding:11px;font-size:15px}
+ #sheet:has(.winnerOptions) .modaltop h2{font-size:clamp(18px,5vw,22px)}
+ #sheet:has(.winnerOptions) .modaltop button{flex:none}
+ .ranking .scorecards b{font-size:clamp(16px,5vw,21px);letter-spacing:0;padding:12px 4px}
+ .boardNote,.scorePending{font-size:14px;line-height:1.7;text-wrap:balance}
+ .scorePending>div{display:flex;gap:4px;flex-wrap:wrap}
+ .ranking .scoreline>div{text-wrap:balance}
  .rankSummary>b{font-size:16px}
- .ranking .scoreline,.scoreLabels{grid-template-columns:1.3fr .74fr .95fr;gap:6px;font-size:14px}
+ .ranking .scoreline,.scoreLabels{grid-template-columns:1.3fr minmax(47px,.74fr) minmax(71px,.95fr);gap:6px;font-size:14px}
  .ranking .scoreline small{font-size:12px}
  .ranking .scoreline>span:last-child{display:grid}
  .ranking button{font-size:14px;padding:9px 10px}
 }
 
+@media(max-width:380px){
+ .ranking .scoreline,.scoreLabels{font-size:13px}
+ .ranking details{padding-inline:6px}
+ .ranking .boardActions button{padding-inline:7px}
+ .winnerInfo{padding-inline:6px;font-size:14px}
+}
+
 /* The GM enters cumulative totals. Keep both sides visible on a small screen. */
-#hostbar #manual{border-color:#f4c444;color:#ffe2a5}
 .manualTeams,.manualActions{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .manualTeams section{background:#ac3227;color:#fff9ee;padding:18px 12px;border-radius:12px;min-width:0}
 .manualTeams section+section{background:#214f82}
@@ -137,6 +210,4 @@ body.home{background:#1c1917;color:#fff9ee}
 .manualTeams button{background:transparent;color:inherit;border:2px solid currentColor;border-radius:50%;height:44px;width:44px;font-size:23px;padding:0;box-shadow:none}
 #manualPreview{font-weight:800;font-size:18px;text-align:center;margin:19px 0}
 .manualActions button{padding:13px 6px}
-@media(max-width:1250px){#hostbar #settleHint{display:none}}
-@media(max-width:960px){#hostbar>div{flex-wrap:wrap}}
 @media(max-width:560px){.manualTeams{grid-template-columns:1fr}.manualActions{gap:6px}.manualActions button{font-size:14px}#manualPreview{font-size:15px}}
