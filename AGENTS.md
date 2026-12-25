@@ -13,3 +13,10 @@
 - Run `npm run check:media` with a real AAC-capable browser to verify playback. Use PHONES=14 for full-room relay testing. Keep age-independent nickname limits separate from the participant cap.
 - Directions shared by two artists are independent holds. Every driver needs a valid spawn, and a cake controller contributes at most 1/N of total thrust. Preserve partial-turn scores and protect private clues from spectators.
 - In the two-scene game, submitting a line or vote changes just that player's card. Broadcast to everyone on phase, deadline and roster changes. Sending every private card for every new vote can exceed the per-second room limit at fourteen players.
+
+## Team scoring
+
+- Keep all seven games' in-game scores separate from the team stars. One completed session awards its winner one whole star. Ties award zero to both teams. Replaying uses a fresh session ID. In the relay, one question per team completes a round. The optional second round adds to the same session.
+- Require an explicit GM choice of red, blue or neither for early finishes. Preserve the actual score, automatic result and GM decision separately. A judged red turn can be worth zero and still needs a resumable draft. An untouched game must never earn a star.
+- Keep the GM controls stable. Use `#record` to end a session, `#manual` to edit totals, `#saveManual` to keep playing and `#settleManual` to finish after editing. Phone votes and timers can change the score while the editor is open. Check for newer results before saving edits.
+- Keep personal stars and legacy points separate from team totals. Preserve legacy history on clear. Undo must restore the same ID to editable drafts without private relay data. A repeated click or refresh must never award twice. Run `node --test tests/scorebook.test.cjs` and verify undo, correction and re-entry in the GM browser.
