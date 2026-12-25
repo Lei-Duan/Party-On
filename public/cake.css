@@ -105,3 +105,14 @@
 @media(max-width:360px){.ckPower{font-size:13px;gap:5px}.cakeRemote header{font-size:14px;padding:10px}}
 /* Keep names readable alongside handle numbers, directions and live pushes. */
 .ckSeats:has(.ckSeat:nth-child(5)){display:grid;grid-template-columns:repeat(auto-fit,minmax(max(124px,23%),1fr))}
+/* On short phones the task and power readout would push the joystick below the fold. */
+@media (orientation:landscape) and (max-height:500px) {
+  .cakeRemote:not(.ckWaiting){display:grid;grid-template-columns:57% 40%;gap:4px 3%;align-items:center;padding:8px 0}
+  .cakeRemote header{padding:7px;font-size:14px}
+  .cakeRemote h2{font-size:18px;margin:0}
+  .cakeRemote .ckPower{margin:0;font-size:13px;gap:5px}
+  .cakeRemote [data-cake-stick]{grid-column:2;grid-row:1/6;width:min(100%,68dvh);margin:0 auto}
+  .cakeRemote [data-cake-stick] div{font-size:min(32px,8dvh);line-height:1}
+  .cakeRemote .ckSpin{margin:0}
+  .cakeRemote footer{font-size:13px;padding:6px 0 0;margin:0}
+}

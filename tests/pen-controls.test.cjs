@@ -67,11 +67,13 @@ test('drawing phone supports diagonal holds, safe releases and team-specific pri
   assert.doesNotMatch(await page.innerText('.pen-hand'),/向日葵/)
   for(const [width,height] of [[320,568],[390,844],[568,320],[740,360]]){
     await page.setViewportSize({width,height})
-    await deal({turn:15})
-    const buttons=await page.locator('.pen-hand button').evaluateAll(keys=>keys.map(key=>key.getBoundingClientRect().toJSON()))
-    assert.equal(buttons.length,4)
-    assert(buttons.every(r=>r.bottom<=height&&r.right<=width&&r.x>=0&&r.y>=0&&r.height>=48&&r.width>=48),width+'×'+height+' touch targets')
-    assert(buttons[0].y<buttons[1].y&&buttons[2].x<buttons[3].x)
+    for(const dirs of [[0,1,2,3],[2,3],[0]]){
+      await deal({turn:15,dir:dirs[0],dirs})
+      const buttons=await page.locator('.pen-hand button').evaluateAll(keys=>keys.map(key=>key.getBoundingClientRect().toJSON()))
+      assert.equal(buttons.length,dirs.length)
+      assert(buttons.every(r=>r.bottom<=height&&r.right<=width&&r.x>=0&&r.y>=0&&r.height>=48&&r.width>=48),width+'×'+height+' touch targets, '+dirs.length+' keys')
+      if(dirs.length===4)assert(buttons[0].y<buttons[1].y&&buttons[2].x<buttons[3].x)
+    }
   }
   await deal({turn:16,coop:true,role:undefined,team:undefined,dirs:[0,1]})
   assert.equal(await page.locator('.pen-hand button').count(),2)
