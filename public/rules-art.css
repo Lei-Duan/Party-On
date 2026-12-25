@@ -1,0 +1,32 @@
+.rules-guide {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  list-style:none; padding:0; margin:0 0 23px; gap:12px;
+}
+.rules-guide li {
+  display:grid; grid-template-rows:auto 1fr;
+  background:#fffdf6; border:2px solid #1c1917; border-radius:11px;
+  overflow:hidden; box-shadow:0 3px #1c1917;
+}
+.rules-guide li>div { aspect-ratio:2; border-bottom:2px solid #1c1917 }
+.rules-guide section { padding:10px 4px 12px; text-align:center }
+.rules-guide b { display:flex; justify-content:center; align-items:center; gap:7px; font-size:18px }
+.rules-guide i {
+  font:800 15px/22px "Avenir Next",sans-serif; font-style:normal;
+  color:#fff9eb; background:#1c1917; border-radius:50%; width:22px; text-align:center;
+}
+.rules-guide span { display:block; margin-top:4px; font-size:15px; color:#51473f; font-weight:600 }
+#sheet .rules-guide~.directions { font-size:16px; margin:9px 0 18px; line-height:1.65 }
+@media(max-width:680px) {
+  #sheet:has(.rules-guide) { padding:15px; width:95%; max-height:94dvh }
+  #sheet:has(.rules-guide) .modaltop {padding-bottom:10px; margin-bottom:12px}
+  #sheet:has(.rules-guide) .modaltop button { flex:none; padding:8px 10px }
+  #sheet:has(.rules-guide) h2 { font-size:20px }
+  .rules-guide { grid-template-columns:1fr; gap:9px; margin-bottom:18px }
+  .rules-guide li { grid-template-columns:min(38%,164px) 1fr; grid-template-rows:auto }
+  .rules-guide li>div { aspect-ratio:auto; min-height:65px; border-bottom:0; border-right:2px solid #1c1917 }
+  .rules-guide section { align-self:center; padding:8px 9px; text-align:left }
+  .rules-guide b { justify-content:flex-start; font-size:16px }
+  .rules-guide span { font-size:14px }
+  .rules-guide~h3 { font-size:16px }
+  #sheet .rules-guide~.directions { font-size:15px }
+}
