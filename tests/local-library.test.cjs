@@ -60,3 +60,54 @@ test('inventory keeps the import state of the personal library',t=>{
   const store=createStore(dir);
   assert.deepEqual(store.inventory(),info);
 });
+
+test('a broken catalog leaves the lobby usable and can recover without replacing the host',async t=>{
+  const dir=temp(t),manifest=path.join(dir,'manifest.json');
+  fs.writeFileSync(manifest,'[');
+  const app=createParty({port:0,bind:'127.0.0.1',mediaDir:dir});
+  await app.start();t.after(()=>app.close());
+  const root='http://127.0.0.1:'+app.server.address().port;
+  const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH});
+  t.after(()=>browser.close());
+  const page=await browser.newPage();page.setDefaultTimeout(3500);
+  const failure=page.waitForResponse(r=>new URL(r.url()).pathname==='/library');
+  await page.goto(root);
+  assert.equal((await failure).ok(),false);
+  await page.waitForSelector('#launch:enabled');
+  await page.click('[data-pick=reverse]');
+  assert.match(await page.innerText('.under a'),/曲库.*失败/);
+  await page.click('#launch');
+  await page.waitForSelector('.rewindPage');
+  page.once('dialog',d=>d.accept());
+  await page.click('#back');
+  await page.click('[data-pick=song]');
+  fs.writeFileSync(manifest,'[]');
+  await page.click('#launch');
+  await page.waitForSelector('#song-host');
+  assert.match(await page.innerText('#song-host'),/可播放歌曲不足/);
+  page.once('dialog',d=>d.accept());
+  await page.click('#back');
+  await page.waitForSelector('.under a');
+  assert.match(await page.innerText('.under a'),/派对曲库.*0 首/);
+});
+
+test('slow initial catalog reads cannot block setup or replace a later refresh',async t=>{
+  const app=createParty({port:0,bind:'127.0.0.1',mediaDir:temp(t)});
+  await app.start();t.after(()=>app.close());
+  const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH});
+  t.after(()=>browser.close());
+  const page=await browser.newPage();page.setDefaultTimeout(3500);
+  const first=Promise.withResolvers();
+  await page.route('**/library?*',route=>first.resolve(route),{times:1});
+  const started=page.waitForRequest(r=>new URL(r.url()).pathname==='/library');
+  await page.goto('http://127.0.0.1:'+app.server.address().port);
+  await started;
+  await page.waitForSelector('#launch:enabled');
+  await page.evaluate(()=>Party.refresh());
+  const delivered=page.waitForResponse(r=>new URL(r.url()).pathname==='/library');
+  await (await first.promise).fulfill({json:[{id:'stale'}]});
+  await (await delivered).finished();
+  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
+  assert.deepEqual(await page.evaluate(()=>Party.catalog()),[]);
+  assert.match(await page.innerText('.under a'),/派对曲库.*0 首/);
+});

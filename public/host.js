@@ -184,9 +184,15 @@ const Party=(()=>{
   if(sheet.open&&panel==='winner')updateDecision();
  }
  const artFor=i=>i===3?cakeArt():i===6?convoyArt():art(i+1);
+ let libraryState='正在读取曲库…';
+ function showLibraryState(){
+  const link=stage.querySelector('.under a[href="ready.html"]');
+  if(link)link.textContent=libraryState+'　↗';
+ }
  function lobby(){
   document.body.className='home';const n=picked;
-  stage.innerHTML=partyBar()+'<section class="feature"><div class="keyart">'+artFor(n).replace('<svg ','<svg preserveAspectRatio="xMaxYMid meet" ')+'</div><div class="headline"><small>圣诞特辑　 /　 0'+(n+1)+'</small><h1>'+names[n]+'</h1><b id="lineup"></b><p>'+(mini()&&n===2?'同时按画斜线，松开一边就能转弯。':hook[n])+'</p><div><button id="launch">▶　'+(mini()?'开始试测':'开始玩')+'</button> <button id="rules">规则与玩法</button> <button id="trial" title="两人同队，分数不进总榜">双人试测</button></div></div></section><div class="lobbytitle"><h2>今晚玩什么　<small id="availability"></small></h2><span>'+(room?.cloud?'扫码或分享邀请链接':'同一 Wi-Fi 扫码入场')+'</span></div><div class="games">'+keys.map((k,i)=>'<button data-pick="'+k+'" class="'+(i===n?'chosen':'')+'">'+artFor(i)+'<small>'+badges[i]+'</small><b>'+names[i]+'</b></button>').join('')+'</div><div class="under"><span>'+(mini()?'试测不计入整晚总榜':'每场赢 1 颗星　·　再玩再累积')+'</span><a href="ready.html" target="_blank" rel="noopener">派对曲库　'+library.length+' 首　↗</a></div>';
+  stage.innerHTML=partyBar()+'<section class="feature"><div class="keyart">'+artFor(n).replace('<svg ','<svg preserveAspectRatio="xMaxYMid meet" ')+'</div><div class="headline"><small>圣诞特辑　 /　 0'+(n+1)+'</small><h1>'+names[n]+'</h1><b id="lineup"></b><p>'+(mini()&&n===2?'同时按画斜线，松开一边就能转弯。':hook[n])+'</p><div><button id="launch">▶　'+(mini()?'开始试测':'开始玩')+'</button> <button id="rules">规则与玩法</button> <button id="trial" title="两人同队，分数不进总榜">双人试测</button></div></div></section><div class="lobbytitle"><h2>今晚玩什么　<small id="availability"></small></h2><span>'+(room?.cloud?'扫码或分享邀请链接':'同一 Wi-Fi 扫码入场')+'</span></div><div class="games">'+keys.map((k,i)=>'<button data-pick="'+k+'" class="'+(i===n?'chosen':'')+'">'+artFor(i)+'<small>'+badges[i]+'</small><b>'+names[i]+'</b></button>').join('')+'</div><div class="under"><span>'+(mini()?'试测不计入整晚总榜':'每场赢 1 颗星　·　再玩再累积')+'</span><a href="ready.html" target="_blank" rel="noopener"></a></div>';
+  showLibraryState();
   header()
  }
  function openGame(k){
@@ -199,11 +205,23 @@ const Party=(()=>{
  function move(k){
   if(!active||pending)return; pending=k;send({type:'switch',game:k,size:size||undefined,testers:k==='lobby'?null:trialIds})
  }
+ // A slow initial read must not overwrite a newer refresh after switching Wi-Fi.
+ let libraryRequest=0;
  async function loadMusic(){
-  const addr=new URL(room.codes[ipIndex].link).hostname;
-  const response=await fetch('/library?ip='+encodeURIComponent(addr));
-  if(!response.ok)throw Error('Library unavailable');
-  library=await response.json()
+  const request=++libraryRequest;
+  try{
+   const addr=new URL(room.codes[ipIndex].link).hostname;
+   const response=await fetch('/library?ip='+encodeURIComponent(addr));
+   if(!response.ok)throw Error('Library unavailable');
+   const next=await response.json();
+   if(request===libraryRequest){
+    library=next;
+    libraryState='派对曲库　'+library.length+' 首';
+   }
+  }catch(error){
+   if(request===libraryRequest)libraryState='曲库读取失败 · 查看曲库';
+   throw error
+  }finally{showLibraryState()}
  }
  // A Mac can join a different Wi-Fi while the same host tab and room stay
  // alive. Refresh only the local invitation, never reconnect or re-deal cards.
@@ -384,7 +402,7 @@ const Party=(()=>{
    try{await navigator.clipboard.writeText(input.value);b.textContent='已复制邀请链接'}catch{b.textContent='请复制上方已选中的链接'}
   }
   if(a==='close'){sheet.close();panel=''}
-  if(a==='ip'){ipIndex=(ipIndex+1)%room.codes.length;modal('guests');await loadMusic()}
+  if(a==='ip'){ipIndex=(ipIndex+1)%room.codes.length;modal('guests');await loadMusic().catch(()=>{})}
   if(a==='launch'||a==='play'||a==='trial'){const game=keys[picked];
    if(!active||pending||current!=='lobby')return;
    // Local servers can still be running old code while serving the latest files.
@@ -465,12 +483,11 @@ const Party=(()=>{
   }
  }
  $('#brand').innerHTML=logo();$('#guests').disabled=true;lobby();
- fetch('/setup').then(r=>r.json()).then(async r=>{room=r;
-  // Cold storage signing must not hold up the room or the other games.
-  if(room.cloud){
-   lobby();connect();
-   loadMusic().then(()=>{if(current==='lobby')lobby()}).catch(()=>{const link=stage.querySelector('a[href="ready.html"]');if(link)link.textContent='曲库连接失败 · 重试 ↗'});
-  }else{await loadMusic();lobby();connect()}}).catch(()=>$('#connect').textContent='请重启房间服务后刷新');
+ fetch('/setup').then(r=>r.json()).then(r=>{
+  // A failed or unfinished library import must not block joining or the other six games.
+  room=r;lobby();connect();
+  loadMusic().catch(()=>{}); // The library link shows the error. Starting a relay retries.
+ }).catch(()=>$('#connect').textContent='请重启房间服务后刷新');
  // Flush verdicts and undos after game handlers. The timer also catches
  // automatic deadlines; an explicit settlement always reads the live game.
  document.addEventListener('click',syncScore);
