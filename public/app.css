@@ -16,15 +16,15 @@ body{min-height:100dvh}
 .hosttools,.under,.lobbytitle,.modaltop,.scoreline,.guests>div,.phonebar{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #stage{padding-bottom:40px}
 body.home{background:#1c1917;color:#fff9ee}
-.home .feature{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;background:#254e73;min-height:clamp(302px,32vw,495px);display:flex;align-items:center}
+.home .feature{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;background:#254e73;min-height:clamp(270px,23.7vw,363px);display:flex;align-items:center}
 .keyart,.keyart:after{position:absolute;inset:0;z-index:-1}
 .keyart svg{position:absolute;right:0;width:65%;height:100%;object-fit:cover}
 .keyart:after{content:"";background:linear-gradient(92deg,#101923 4%,#101923ee 31%,#10192300 70%);z-index:0}
-.feature:has(.keyart) .headline{padding:3% 4.3%;max-width:65%}
+.feature:has(.keyart) .headline{padding:1.9% 4.3%;max-width:65%}
 .headline small{letter-spacing:4px;font-weight:800;font-size:15px;color:#ffda80}
-.headline h1{font-size:clamp(38px,4.8vw,74px);line-height:1.27;margin:.16em 0 .32em;letter-spacing:1px}
+.headline h1{font-size:clamp(36px,4.2vw,64px);line-height:1.27;margin:.16em 0 .32em;letter-spacing:1px}
 .headline b{color:#ffe3a0;font-size:clamp(15px,1.3vw,21px)}
-.headline p{margin:10px 0 24px;color:#fffcf5;font-size:clamp(16px,1.3vw,22px);font-weight:650}
+.headline p{margin:9px 0 19px;color:#fffcf5;font-size:clamp(16px,1.3vw,22px);font-weight:650}
 .headline button{font-size:18px;padding:.78em 1.5em;background:#fffaf0}
 .headline #rules{background:#26231e66;color:#fcf8ef;border-color:#ffffff88;margin-left:6px}
 .lobbytitle{margin:22px 0 13px}
@@ -32,15 +32,19 @@ body.home{background:#1c1917;color:#fff9ee}
 .under{padding:21px 0}
 .under a:hover{text-decoration:underline;color:white}
 .games{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
-.games button{border:0;border-radius:10px;overflow:hidden;padding:0;position:relative;box-shadow:none;transition:transform .15s}
-.games button:after{content:"";position:absolute;inset:15% 0 0;background:linear-gradient(transparent 30%,#1a1413d9)}
-.games button>b,.games button>small{position:absolute;z-index:1}
-.games button>b{bottom:7%;left:7%;font-size:clamp(13px,1.23vw,20px);color:#fffaf0;text-shadow:0 1px 5px #0008}
-.games button>small{font-size:12px;top:8%;left:6%;padding:3px 6px;color:white;background:#1c1917d9;border-radius:4px}
+.games button{background:#332e29;border:0;border-radius:10px;overflow:hidden;padding:0;position:relative;box-shadow:none;transition:transform .15s}
+.games button>b{display:block;padding:10px 1px 12px;font-size:clamp(14px,1.27vw,19px);font-weight:850;color:#fffaf0}
+.games button.chosen b{color:#ffda64}
+.games button>small{position:absolute;top:5%;left:5%;font-size:12px;padding:3px 6px;color:white;background:#1c1917d9;border-radius:4px}
+.games svg{display:block;width:116%;margin-left:-8%;height:auto}
+@media(min-width:721px){
+ .keyart{background:#101923}
+ .keyart svg{width:auto;max-width:57%;mask-image:linear-gradient(95deg,transparent,black 37%)}
+ .keyart:after{content:none}
+}
 @media(min-width:761px) and (max-width:1050px){.games{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .games .chosen{outline:3px solid #f1bf2c;outline-offset:3px}
 .games button:hover{transform:translateY(-3px)}
-.games svg{height:auto}
 #sheet{border:3px solid #1c1917;border-radius:14px;width:min(92%,765px);padding:26px;color:#1c1917;background:#f8f5ed}
 #sheet::backdrop{background:#151210bb}
 .modaltop{padding-bottom:14px;margin-bottom:18px;border-bottom:2px solid}
@@ -76,7 +80,7 @@ body.home{background:#1c1917;color:#fff9ee}
 @media(max-width:720px){
 #hostbar>div{gap:6px;flex-wrap:wrap}#hostbar button{font-size:12px;padding:9px 8px}
 #hostbar .hosttools{gap:5px}.playing #brand{display:none}.logo{font-size:16px}.logo svg{width:30px}
-.home .feature{min-height:390px;align-items:flex-end}.keyart svg{height:auto;width:100%;top:-6%}
+.home .feature{min-height:342px;align-items:flex-end}.keyart svg{height:auto;width:100%;top:-6%}
 .keyart:after{background:linear-gradient(0deg,#101923 23%,#101923ef 43%,#10192300 85%)}
 .feature:has(.keyart) .headline{max-width:100%;padding:20px}.headline h1{font-size:34px}.headline p{font-size:14px;margin:7px 0 16px}
 .games{grid-template-columns:repeat(2,1fr)}.games button>b{font-size:16px}
