@@ -32,7 +32,6 @@ const voicesGame = (() => {
   let rounds=3, count = 6, phase = 'ready', beat = 1, word = '', cards = [], muted = [], history = [];
   let clock = 0, end = 0, timer = 0;
   const root = () => document.getElementById('voices-stage');
-  const canBank = () => !trial && typeof Party!=='undefined' && typeof Party.bankSet==='function';
   const button = (action, label, style = '', disabled = false) =>
     '<button type="button" data-voices="'+action+'" class="'+style+'"'+(disabled?' disabled':'')+'>'+label+'</button>';
   const currentCaller = () => (beat + history.length) % 2;
@@ -135,12 +134,12 @@ const voicesGame = (() => {
       case 'done':
         cardsVisible = false;
         title = points[0]===points[1]?'两队平局': names[Number(points[0]<points[1])]+'胜出';
-        msg = '点右上角「结算」，按本场累计比分分配 10 分。';
+        msg = '确认局内分后，点右上角「结束并入榜」。';
         if(trial){title='试测得分　'+points[0]+' 分';msg='三题完成，本次试测不计入总榜。'}
-        action = button('again',(canBank()?'结算并':'')+'再来 '+rounds+' 题','selected');
+        if(trial)action = button('again','再来 '+rounds+' 题','selected');
         break;
     }
-    const progress = ['write','locked','judge','done'].includes(phase)? (done?'本项结算':phase==='judge'?'核对答案':trial?'背屏作答':'同时作答'):'第 '+beat+' / 3 拍';
+    const progress = ['write','locked','judge','done'].includes(phase)? (done?'本场结束':phase==='judge'?'核对答案':trial?'背屏作答':'同时作答'):'第 '+beat+' / 3 拍';
     const roles=(count+2)+' 人 · 2 人猜 · '+seats()+' 人喊 · 四字成语'+(count>4?' · '+(count-4)+' 人轮休':'');
     const setup = !trial&&!fixedSize()&&phase==='ready'&&!history.length?'<div class="vc-controls vc-setup"><b>参与人数</b>'+[2,3,4,5,6,7,8,9,10,11,12].map(n=>button('size'+n,(n+2)+' 人',count===n?'selected':'')).join('')+'<span>'+roles+'</span></div>':'';
     // Undoing an accidental buzz must not give away the answer. Verification
@@ -222,8 +221,7 @@ const voicesGame = (() => {
         if(state.phase==='write'){startClock('write',state.remaining);return}
         phase=state.phase;
       }else{phase='judge';judgingPoints=prior.points}
-    }else if(action==='again'&&phase==='done'){
-      if(canBank()&&Party.bankSet()===false)return;
+    }else if(action==='again'&&trial&&phase==='done'){
       history=[];beat=1;phase='ready';word='';cards=[];muted=[];
     }else return;
     paint();
@@ -257,9 +255,9 @@ const voicesGame = (() => {
     return '<section id="voices-stage">'+lead('全员异口不同声','每题猜一个四字成语。两队各派一位猜手，最多 4 人齐喊。听完就能抢答，前三拍分别得 4、3、2 分，最后写答得 1 分。')+
       '<div class="vc-play">'+screen()+'</div>'+
       context('怎么喊','看卡号一起喊，双字卡连着喊。超过 4 名喊手就按题轮换。后两拍轮流指定静音，2–3 人喊时静音 1 人，4 人喊时静音 2 人。')+
-      list([['随时抢答','每拍喊完，猜手可直接报答案。GM 点答对的队伍，本题立即结束。可撤销误判，或点「核对上题答案」亮题后重新判分。'],['八秒写答案','第三拍后 8 秒内仍可口答得 2 分。没有抢答时同时写、同时亮，写对得 1 分。'],['轮换猜手','每题换人，共玩 '+rounds+' 题。点右上角「结算」，两队按本场累计比分分配 10 分。']])+'</section>';
+      list([['随时抢答','每拍喊完，猜手可直接报答案。GM 点答对的队伍，本题立即结束。可撤销误判，或点「核对上题答案」亮题后重新判分。'],['八秒写答案','第三拍后 8 秒内仍可口答得 2 分。没有抢答时同时写、同时亮，写对得 1 分。'],['轮换猜手','每题换人，最多玩 '+rounds+' 题。每题判分后，都可点右上角「结束并入榜」。']])+'</section>';
   }
   return {html,roster,refreshScore:paint,leave(){leave();mounted=false;trial=false;judgingPoints=1;manualSize=false;history=[];beat=1;phase='ready';word='';cards=[];muted=[]},
-    standing:()=>!mounted||trial?null:{rounds:history.length,raw:scores()},
+    standing:()=>!mounted||trial?null:{rounds:history.length,raw:scores(),early:history.length<rounds},
     result:()=>!trial&&phase==='done'?scores():null};
 })();

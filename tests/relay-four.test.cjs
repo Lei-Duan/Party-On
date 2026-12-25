@@ -129,8 +129,14 @@ test('Four-seat relays only need the active pair online and keep the answer priv
   for(const i of [0,1,2])assert.deepEqual((await card(team[i])).review,sung[i]);
   assert.equal(await page.innerText('.relayview h2'),original.track.title);
   await host(red?'yes':'no');
+  assert.deepEqual(await standing(),red?{rounds:0,raw:[0,0],pending:true,early:true}:{rounds:1,raw:[1,0],pending:false,early:false});
+  if(!red){
+   for(const i of [0,1,2])assert.deepEqual((await card(team[i])).review,sung[i]);
+   assert.equal(await page.innerText('[data-song=next]'),'继续加赛');
+   await host('next');
+   assert.deepEqual(await standing(),{rounds:1,raw:[1,0],pending:false,early:true});
+  }
   assert(await page.evaluate(()=>Object.values(cards).every(c=>!c.review)));
-  assert.deepEqual(await standing(),red?{rounds:0,raw:[0,0],pending:true}:{rounds:1,raw:[1,0],pending:false});
  }
  assert.deepEqual(errors,[]);
 });

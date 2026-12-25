@@ -68,7 +68,7 @@ const page='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="
  assert.deepEqual(errors,[]);
  assert.equal(await p.evaluate(()=>typeof voicesGame.result),'function','shared scoreboard needs voicesGame.result()');
  assert.equal(await result(),null);
- assert.deepEqual(await standing(),{rounds:0,raw:[0,0]});
+ assert.deepEqual(await standing(),{rounds:0,raw:[0,0],early:true});
  // Lobby counts lock seats independently of online phones and allow each team to rotate.
  const mount=async(total,trial=false)=>p.evaluate(({total,trial})=>{
    window.saved=[];
@@ -90,10 +90,15 @@ const page='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="
      await click('quick1');
    }
    assert.deepEqual(await result(),[rounds*4,0]);
-   assert.equal(await btn('again').innerText(),'结算并再来 '+rounds+' 题');
-   await click('again');assert.equal(await result(),null);
-   assert.deepEqual(await p.evaluate(()=>saved),[{rounds,raw:[rounds*4,0]}]);
-   assert.deepEqual(await standing(),{rounds:0,raw:[0,0]});
+   assert.match(await p.innerText('.vc-stage'),/局内分.*右上角「结束并入榜」/);
+   assert.equal(await btn('again').count(),0);
+   await p.evaluate(()=>{
+     const stale=document.createElement('button');
+     stale.dataset.voices='again';
+     document.querySelector('#voices-stage').append(stale);stale.click();stale.remove();
+   });
+   assert.deepEqual(await p.evaluate(()=>saved),[]);
+   assert.deepEqual(await standing(),{rounds,raw:[rounds*4,0],early:false});
  }
  await mount(3,true);await click('show');
  assert.equal(await standing(),null);
@@ -118,9 +123,9 @@ const page='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="
  await btn('quick1').evaluate(b=>{b.click();b.click()});
  assert.match(await p.innerText('.vc-score'),/红队\s+4 分/);
  assert.equal(await p.locator('.vc-answer').count(),0);
- assert.deepEqual(await standing(),{rounds:1,raw:[4,0]});
+ assert.deepEqual(await standing(),{rounds:1,raw:[4,0],early:true});
  await click('undo');
- assert.deepEqual(await standing(),{rounds:0,raw:[0,0]});
+ assert.deepEqual(await standing(),{rounds:0,raw:[0,0],early:true});
  assert.deepEqual(await p.locator('.vc-card strong').allTextContents(),assignment);
  await click('quick1');
  await beatEnd(1);await beatEnd(2);await click('quick2');
@@ -130,8 +135,8 @@ const page='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="
  await click('undo');await run(5499);assert.equal(await btn('reveal').count(),0);
  await run(1);assert.equal(await btn('quick3').count(),0);await click('reveal');
  await click('verdict3');assert.deepEqual(await result(),[5,4]);
- await click('again');await beatEnd(1);await click('quick2');await click('verify');
- assert.deepEqual(await standing(),{rounds:0,raw:[0,0]});
+ await mount(4);await beatEnd(1);await click('quick2');await click('verify');
+ assert.deepEqual(await standing(),{rounds:0,raw:[0,0],early:true});
  assert.equal(await p.locator('.vc-answer').count(),1);
  assert.equal(await btn('quick1').count(),0);
  await click('verdict1');assert.match(await p.innerText('.vc-score'),/红队\s+4 分/);

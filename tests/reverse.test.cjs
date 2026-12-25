@@ -16,7 +16,7 @@ try{
  assert.deepEqual(await p.evaluate(()=>rewindDecks.map((d,i)=>[d.secs,d.lines.length,d.lines.every(l=>/^\p{Script=Han}+$/u.test(l)&&[...l].length===6+i)])),[[8,40,true],[10,40,true],[12,32,true]]);
  assert.match(await p.innerText('.timerboard'),/6 字句.*题库 56 题/);
  const current=()=>p.evaluate(()=>standing());
- assert.deepEqual(await current(),{rounds:0,raw:[0,0],pending:false});
+ assert.deepEqual(await current(),{rounds:0,raw:[0,0],pending:false,early:true});
  await action('expose');
  await p.evaluate(()=>{
      Object.defineProperty(document,'hidden',{configurable:true,value:true});
@@ -44,11 +44,11 @@ try{
  await p.evaluate(()=>document.querySelector('[data-a=wrong]').dispatchEvent(new MouseEvent('click',{bubbles:true,detail:2})));
  assert.equal(await p.evaluate(()=>phase),'rule');
  await action('correct');assert.deepEqual(await p.evaluate(()=>pts()),[5,0]);
- assert.deepEqual(await current(),{rounds:0,raw:[0,0],pending:true});
+ assert.deepEqual(await current(),{rounds:0,raw:[0,0],pending:true,early:true});
  await action('undo');
- assert.deepEqual(await current(),{rounds:0,raw:[0,0],pending:false});
+ assert.deepEqual(await current(),{rounds:0,raw:[0,0],pending:false,early:true});
  await action('wrong');assert.deepEqual(await p.evaluate(()=>pts()),[0,0]);
- assert.deepEqual(await current(),{rounds:0,raw:[0,0],pending:true});
+ assert.deepEqual(await current(),{rounds:0,raw:[0,0],pending:true,early:true});
  async function simulate(i){
  const ok=await p.evaluate(i=>{
  const r=activeRound(),sec=[8,10,12][Math.floor(i/4)];
@@ -76,29 +76,28 @@ try{
  if([390,1360].includes(w))if(process.env.TEST_SHOTS)await p.screenshot({path:path.join(__dirname,'answer-'+w+'.png')});
  }
  }
- if(i===1)assert.deepEqual(await current(),{rounds:0,raw:[0,0],pending:true});
+ if(i===1)assert.deepEqual(await current(),{rounds:0,raw:[0,0],pending:true,early:true});
  await p.evaluate(()=>{callRef('correct');callRef('correct')});
  if(i===1){
-   assert.deepEqual(await current(),{rounds:1,raw:[0,3],pending:false});
+   assert.deepEqual(await current(),{rounds:1,raw:[0,3],pending:false,early:true});
    await action('undo');
-   assert.deepEqual(await current(),{rounds:0,raw:[0,0],pending:true});
+   assert.deepEqual(await current(),{rounds:0,raw:[0,0],pending:true,early:true});
    await action('correct');
  }
- if(i===2)assert.deepEqual(await current(),{rounds:1,raw:[0,3],pending:true});
+ if(i===2)assert.deepEqual(await current(),{rounds:1,raw:[0,3],pending:true,early:true});
  }
  assert.deepEqual(await p.evaluate(()=>[pts(),ledger[1].manual,ledger.length]),[[20,23],true,12]);
- assert.deepEqual(await current(),{rounds:6,raw:[20,23],pending:false});
- assert.match(await p.innerText('.timerboard'),/「结算」/);
- assert.equal(await p.innerText('[data-a=restart]'),'结算并再来一场');
- await p.evaluate(()=>{window.Party={bankSet:()=>false}});
- await action('restart');
- assert.deepEqual(await current(),{rounds:6,raw:[20,23],pending:false});
- await p.evaluate(()=>{window.saved=[];window.Party={bankSet:()=>saved.push(standing())}});
- await action('restart');
- assert.deepEqual(await p.evaluate(()=>saved),[{rounds:6,raw:[20,23],pending:false}]);
- assert.deepEqual(await current(),{rounds:0,raw:[0,0],pending:false});
- assert.equal((await p.evaluate(()=>ledger.length)),0);
- const next=await p.evaluate(()=>[...rounds,...dealRewind(),...dealRewind(),...dealRewind().slice(0,8)].flatMap(r=>r.words));
+ assert.deepEqual(await current(),{rounds:6,raw:[20,23],pending:false,early:false});
+ assert.match(await p.innerText('.timerboard'),/局内分.*右上角「结束并入榜」/);
+ assert.equal(await p.locator('[data-a=restart]').count(),0);
+ await p.evaluate(()=>{window.saved=[];window.Party={bankSet:()=>saved.push(standing())};callRef('restart')});
+ assert.deepEqual(await p.evaluate(()=>saved),[]);
+ assert.deepEqual(await current(),{rounds:6,raw:[20,23],pending:false,early:false});
+ await action('undo');
+ assert.deepEqual(await current(),{rounds:5,raw:[16,19],pending:true,early:true});
+ await action('correct');
+ assert.deepEqual(await current(),{rounds:6,raw:[20,23],pending:false,early:false});
+ const next=await p.evaluate(()=>[...dealRewind(),...dealRewind(),...dealRewind(),...dealRewind().slice(0,8)].flatMap(r=>r.words));
  assert.equal(new Set([...dealt,...next]).size,112,'56 two-choice turns before any repeats');
  assert(await p.evaluate(()=>Array.from({length:20},(_,i)=>dealRewind(i%2===0)).every((deal,i)=>{
    const size=i%2===0?6:12;
@@ -149,7 +148,7 @@ try{
  assert.match(await solo.innerText('.timerboard'),/共 6 题/);
  await solo.evaluate(()=>{reverseGame.leave();delete window.Party;stage.innerHTML=reverseGame.html()});
  assert.match(await solo.innerText('.timerboard'),/共 12 题/);
- assert.deepEqual(await solo.evaluate(()=>reverseGame.standing()),{rounds:0,raw:[0,0],pending:false});
+ assert.deepEqual(await solo.evaluate(()=>reverseGame.standing()),{rounds:0,raw:[0,0],pending:false,early:true});
  assert.equal(await solo.evaluate(()=>{reverseGame.leave();return reverseGame.standing()}),null);
  assert.deepEqual(errors,[]);
  console.log('PASS 56 pairs of 6–8 character lines, separate 3s preview and 8/10/12s timers, 320–1360px including mobile, GM, countdown, freeze, undo, bonus, manual timeout, scoreboard, restart');

@@ -37,7 +37,7 @@ const source=local?__dirname:shared;
  const standing=()=>p.evaluate(()=>songGame.standing());
  assert.equal(await standing(),null);
  await p.evaluate(()=>mount());
- assert.deepEqual(await standing(),{rounds:0,raw:[0,0],pending:false});
+ assert.deepEqual(await standing(),{rounds:0,raw:[0,0],pending:false,early:true});
  if(process.env.SONG_SHOTS) await p.locator('#stage').screenshot({path:path.join(__dirname,'host.png')});
  assert.equal(await p.locator('#stage .relayview svg').count(),1);
  assert.match(await p.innerText('#stage'),/无声/);
@@ -145,14 +145,15 @@ const source=local?__dirname:shared;
  await p.click('[data-song=reveal]');
  await p.evaluate(()=>h('yes'));
  assert.equal(await p.evaluate(()=>out.p2.mode),'quiet','a second tap on reveal must not score');
- assert.deepEqual(await standing(),{rounds:0,raw:[0,0],pending:false});
+ assert.deepEqual(await standing(),{rounds:0,raw:[0,0],pending:false,early:true});
  await p.click('[data-song=yes]');
- assert.deepEqual(await standing(),{rounds:0,raw:[0,0],pending:true});
+ assert.deepEqual(await standing(),{rounds:0,raw:[0,0],pending:true,early:true});
  assert.equal(await p.evaluate(()=>out.p4.mode),'check');
  assert.equal(await p.evaluate(()=>Object.values(out).some(c=>c.review)),false);
  await p.evaluate(()=>{songPhone.leave();window.current=null});
  const sing=async ids=>p.evaluate(ids=>{
    ids.forEach(id=>doOp(id,'ready'));h('start');
+   window.answer=out[ids[0]].track.title;
    doOp(ids[0],'time',{time:1,playing:true});doOp(ids[0],'memorized');
    const urls=[];
    ids.slice(1).forEach((id,i)=>{
@@ -167,13 +168,20 @@ const source=local?__dirname:shared;
     assert.equal((await sing(team))[0],'guess');
     await p.click('[data-song=reveal]');
     const before=team[0]==='p4'?0:1;
-    assert.deepEqual(await standing(),{rounds:before,raw:[before,0],pending:team[0]!=='p1'});
+    assert.deepEqual(await standing(),{rounds:before,raw:[before,0],pending:team[0]!=='p1',early:true});
     await p.click(team[0]==='p1'?'[data-song=yes]':'[data-song=no]');
+    if(team[0]==='p4'){
+      assert.match(await p.innerText('.relayview'),/红蓝各答一题.*右上角「结束并入榜」/);
+      assert.equal(await p.innerText('[data-song=next]'),'继续加赛');
+      assert.equal(await p.locator('[data-song=restart],.song-live').count(),0);
+      assert.deepEqual(await standing(),{rounds:1,raw:[1,0],pending:false,early:false});
+      await p.click('[data-song=next]');
+    }else assert.equal(await p.locator('[data-song=next]').count(),0);
     const after=team[0]==='p5'?2:1;
-    assert.deepEqual(await standing(),{rounds:after,raw:[after,0],pending:team[0]==='p1'});
+    assert.deepEqual(await standing(),{rounds:after,raw:[after,0],pending:team[0]==='p1',early:team[0]!=='p5'});
  }
  assert.deepEqual(await p.evaluate(()=>songGame.result()),[2,0]);
- assert.match(await p.innerText('#stage'),/「结算」/);
+ assert.match(await p.innerText('#stage'),/局内分.*右上角「结束并入榜」/s);
  await p.evaluate(()=>{
     songPhone.leave();window.current=null;songGame.leave();
     people[3].online=true;
@@ -332,13 +340,20 @@ const source=local?__dirname:shared;
  for(const ids of [['p0','p1','p2','p3','p4'],['p5','p6','p7','p8']]){
    assert.deepEqual(await order(),ids);
    assert.deepEqual(await sing(ids),['guess',ids.length-1]);
-   await p.click('[data-song=reveal]');await p.click('[data-song=yes]');
+   await p.evaluate(id=>doOp(id,'submit',{picks:[out[id].options.indexOf(answer)]}),ids.at(-1));
+   assert.equal(await p.innerText('[data-song=next]'),ids[0]==='p0'?'下一题':'继续加赛');
+   if(ids[0]==='p5'){
+     assert.equal(await p.locator('[data-live-choice][data-answer][data-chosen=true]').count(),1);
+     assert.match(await p.innerText('.relayview'),/红蓝各答一题.*右上角「结束并入榜」/);
+     assert.deepEqual(await standing(),{rounds:1,raw:[1,1],pending:false,early:false});
+   }
+   await p.click('[data-song=next]');
  }
- assert.deepEqual(await standing(),{rounds:1,raw:[1,1],pending:false});
+ assert.deepEqual(await standing(),{rounds:1,raw:[1,1],pending:false,early:true});
  assert.deepEqual(await roster(),[['p1','首唱'],['p2','接唱'],['p3','接唱'],['p4','接唱'],['p0','猜手']]);
  await p.evaluate(()=>{['p1','p2','p3','p4','p0'].forEach(id=>doOp(id,'ready'));h('start');h('restart')});
  assert.equal(await p.evaluate(()=>out.p1.mode),'memory');
- assert.deepEqual(await standing(),{rounds:1,raw:[1,1],pending:false},'restarting a relay must preserve completed scores');
+ assert.deepEqual(await standing(),{rounds:1,raw:[1,1],pending:false,early:true},'restarting a relay must preserve completed scores');
  await p.evaluate(()=>{songGame.leave();Party.headcount=()=>10;people[4].online=false;mount()});
  assert.equal(await p.locator('.song-empty').count(),1);
  await p.evaluate(()=>{people[9].online=true;songGame.roster()});
@@ -351,7 +366,7 @@ const source=local?__dirname:shared;
  assert.equal(await standing(),null);
  await p.evaluate(()=>{people=people.slice(0,2);Party.trial=()=>true;mount()});
  assert.equal(await standing(),null);
- assert.doesNotMatch(await p.innerText('#stage'),/「结算」|红蓝各答/);
+ assert.doesNotMatch(await p.innerText('#stage'),/「结束并入榜」|红蓝各答/);
  await p.evaluate(()=>songGame.leave());
  assert.deepEqual(errors,[]);
  console.log('Song checks passed');

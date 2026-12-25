@@ -84,7 +84,7 @@ function standing(){
  if(tab!==3||trial)return null;
  // Derive from the current ledger so undoing a blue verdict rolls back the entire pair.
  const count=Math.floor(ledger.length/2);
- return {rounds:count,raw:pts(ledger.slice(0,count*2)),pending:ledger.length%2===1};
+ return {rounds:count,raw:pts(ledger.slice(0,count*2)),pending:ledger.length%2===1,early:ledger.length<rounds.length};
 }
 const person=()=>trial?duo[(ledger.length+1)%2]:nowJudge?'指定裁判':'GM';
 const rev=s=>[...s].reverse().join('');
@@ -98,7 +98,7 @@ function reverseView(){
  let panel='';
  if(trial&&!cur){
   panel='<h2>六句完成　·　共得 '+sc[0]+' 分</h2><p>两人各答三句，每句最高 5 分。本次试玩满分 30 分。</p>'+judgeBtn('restart','再来一场','selected')+' '+judgeBtn('undo','撤销上一判');
- }else if(!cur){panel='<h2>'+(sc[0]===sc[1]?'平局':(sc[0]>sc[1]?'红队':'蓝队')+'获胜')+'</h2><p>红蓝已完成 '+standing().rounds+' 轮。点右上角「结算」，本场按累计比分分 10 分。</p>'+judgeBtn('restart','结算并再来一场','selected')+' '+judgeBtn('undo','撤销上一判')}
+ }else if(!cur){panel='<h2>'+(sc[0]===sc[1]?'平局':(sc[0]>sc[1]?'红队':'蓝队')+'获胜')+'</h2><p>红蓝已完成 '+standing().rounds+' 轮。确认局内分后，点右上角「结束并入榜」。</p>'+judgeBtn('undo','撤销上一判')}
  else {
  let word=cur.words[selectedWord],team=trial?duo[ledger.length%2]:cur.team?'蓝队':'红队';
  let header='<div class="linehead"><b>'+team+'出战　·　第 '+(trial?ledger.length+1:Math.floor(ledger.length/2)+1)+' / '+(trial?6:turns)+' 棒</b><span>'+person()+' 停表　·　倒念 '+cur.secs+' 秒</span></div>';
@@ -115,7 +115,7 @@ function reverseView(){
  '<div class="scorecards"><b class="red">●　红队　'+sc[0]+' 分</b><b class="blue">'+(trial?'蓝队空位　·　跳过':'▲　蓝队　'+sc[1]+' 分')+'</b></div><div class="broadcast timerboard">'+panel+'</div>'+
  (last&&cur?'<div class="recent"><span>上一棒　'+(trial?duo[(ledger.length-1)%2]:last.team?'蓝队':'红队')+'　'+last.word+'　+ '+last.score+' 分</span>'+(phase==='ready'?judgeBtn('undo','撤销上一判'):'')+'</div>':'')+
  context('计分例子','答对 3 分，提前每满 1 秒再加 1 分，最多加 2 分。还剩 2.40 秒答对得 5 分，剩 1.25 秒得 4 分，剩 0.90 秒得 3 分。答错或超时 0 分。')+
- list(trial?[['一人选题，一人倒念','裁判在大屏选题。答题人说完最后一个字后，裁判按空格停表，再核对倒序答案。'],['每句轮换','两人交替作答，每人挑战 6、7、8 字句各一次。'],['合计得分','两人合计最高 30 分，试玩成绩只在本场显示。']]:[['先停表，后判分','以最后一个字念完为准。按空格或点停表，显示倒序答案，计时冻结。GM 可换一位朋友执裁，在大屏使用同一套按键。'],['越往后越难','统一看原句 3 秒。原句消失后，6、7、8 字句分别有 8、10、12 秒倒念。逐字倒念，同音算对。'],['统一计分','红蓝各答一句算一轮。只计算双方都答过的轮次，点右上角「结算」，本场按累计比分分 10 分。']])+(ledger.length?sub('判分记录','最新一棒在上方。')+history:'')+'</div>'
+ list(trial?[['一人选题，一人倒念','裁判在大屏选题。答题人说完最后一个字后，裁判按空格停表，再核对倒序答案。'],['每句轮换','两人交替作答，每人挑战 6、7、8 字句各一次。'],['合计得分','两人合计最高 30 分，试玩成绩只在本场显示。']]:[['先停表，后判分','以最后一个字念完为准。按空格或点停表，显示倒序答案，计时冻结。GM 可换一位朋友执裁，在大屏使用同一套按键。'],['越往后越难','统一看原句 3 秒。原句消失后，6、7、8 字句分别有 8、10、12 秒倒念。逐字倒念，同音算对。'],['局内分','红蓝各答一句算一轮。点右上角「结束并入榜」，只计双方都已判分的完整轮次。']])+(ledger.length?sub('判分记录','最新一棒在上方。')+history:'')+'</div>'
 }
 function advanceClock(ts){
  if(!['preview','running'].includes(phase))return;
@@ -152,8 +152,7 @@ function callRef(action,i){
  const cur=activeRound();let pass=action==='correct';ledger.push({team:cur.team,word:cur.words[selectedWord],score:judge(remain,pass),answered:remain>0,remain,manual:pass&&!remain});selectedWord=0;phase='ready'
  }
  if(action==='undo'&&phase==='ready'&&ledger.length){let prev=ledger.pop();remain=prev.remain;selectedWord=activeRound().words.indexOf(prev.word);phase='rule'}
- if(action==='restart'&&!activeRound()){
-   if(!trial&&typeof Party!=='undefined'&&Party.bankSet?.()===false)return;
+ if(action==='restart'&&trial&&!activeRound()){
    phase='ready';ledger=[];selectedWord=0;rounds=dealRewind(trial)
  }
  render();
