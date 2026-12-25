@@ -16,11 +16,10 @@ if /usr/bin/curl -fsS --max-time 2 "http://127.0.0.1:$PORT/setup" 2>/dev/null | 
   exit 0
 fi
 echo '请保留这个窗口。聚会结束后，在这里按 Control + C 关闭房间。'
-node server.cjs "$@" &
+node server.cjs &
 party_pid=$!
 trap 'kill $party_pid 2>/dev/null || true' EXIT
-# The first local media conversion can exceed the old seven-second launch window.
-while true; do
+for attempt in {1..35}; do
   kill -0 "$party_pid" 2>/dev/null || exit 1
   if /usr/bin/curl -fsS --max-time 1 "http://127.0.0.1:$PORT/" >/dev/null 2>&1; then
     if [[ -z "$GAME_NIGHT_NO_OPEN" ]]; then /usr/bin/open "http://127.0.0.1:$PORT/"; fi

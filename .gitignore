@@ -17,8 +17,7 @@ test-results/
 *.aac
 *.rar
 *.zip
-/imports/*
-!/imports/README.md
+/imports/
 /.media-init-*/
 *.songbook.json
 *.mp4
