@@ -18,21 +18,22 @@ function setup(t){
   encode:(_,out)=>fs.writeFileSync(out,'inert test bytes'),speech:()=>cues,disk:()=>1e9,log:()=>{}};
  return {src,write,timed,hooks,dest,read:()=>JSON.parse(fs.readFileSync(path.join(dest,'manifest.json')))}
 }
-test('One selected folder > 141 matched titles > partial checkpoint > resume and skip. No real audio.',t=>{
+test('One selected folder > all matched titles > partial checkpoint > resume and skip. No real audio.',t=>{
  const {src,write,timed,hooks,read}=setup(t);
- for(const s of require('../catalog.json').songs){
+ const {songs}=require('../catalog.json');
+ for(const s of songs){
   write('WAV/'+s.title+'.WAVN');write('歌词/'+s.title+'.lrc',timed);
  }
  write('黄昏.wav.download');write('demo/十年(Live).wav');
  let n=0;
  const part=run(src,{...hooks,disk:()=>++n>4?0:1e9});assert(part.stopped);assert(read().length>0);
  const result=run(src,hooks);
- assert.equal(read().length,141);
- assert.equal(result.entries.filter(e=>e.source==='sidecar').length,141);
- assert.equal(result.entries.length,141);
- assert.equal(new Set(read().map(e=>e.id)).size,141);
+ assert.equal(read().length,songs.length);
+ assert.equal(result.entries.filter(e=>e.source==='sidecar').length,songs.length);
+ assert.equal(result.entries.length,songs.length);
+ assert.equal(new Set(read().map(e=>e.id)).size,songs.length);
  const again=run(src,{...hooks,encode:()=>{throw Error('unnecessary encode')}});
- assert.equal(again.entries.filter(e=>e.status==='cached').length,141);
+ assert.equal(again.entries.filter(e=>e.status==='cached').length,songs.length);
 });
 test('Tags, duplicate recordings, confirmed manual records, native fallback and failure isolation',t=>{
  const {src,write,timed,hooks,dest,read}=setup(t);

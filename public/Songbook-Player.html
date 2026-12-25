@@ -99,11 +99,11 @@ body.focused{overflow:hidden}
 <body>
 <header><div class="bar"><div id="brand"></div><b>A 歌 B 调 2.0　 /　 选段与接力</b><div class="fileops"><button id="load">载入进度</button><button id="save">导出曲库</button></div></div></header>
 <main>
-<div class="line"><div><h1>今晚听哪一首？</h1><p class="introText">141 首歌　·　选择本地音频和同步歌词，文件只在这台设备上读取。</p></div><div class="fileops"><button id="demo" class="demo">试看双屏滚词</button><button id="directory" class="solid">选曲库文件夹</button><button id="many">批量选文件</button><button id="single">关联当前歌曲</button></div></div>
+<div class="line"><div><h1>今晚听哪一首？</h1><p class="introText">94 首歌　·　选择本地音频和同步歌词，文件只在这台设备上读取。</p></div><div class="fileops"><button id="demo" class="demo">试看双屏滚词</button><button id="directory" class="solid">选曲库文件夹</button><button id="many">批量选文件</button><button id="single">关联当前歌曲</button></div></div>
 <input type="file" id="folder" webkitdirectory multiple hidden><input type="file" id="files" hidden multiple accept="audio/*,.mp3,.m4a,.ogg,.wav,.wave,.wavn,.flac,.aac,.lrc,.mp4"><input type="file" id="readJson" hidden accept=".json">
 <p id="sizeHint" style="font-size:14px;margin:6px 0 0"></p><div role="status" class="notice" id="status"></div>
 <details id="issues" hidden><summary id="trouble"></summary><p>可在曲库里选中目标曲，点「关联当前歌曲」，手动指定同一版本的音频与 LRC。</p><ul id="filesToCheck"></ul></details><div class="layout">
-<section class="panel"><div class="tools"><input id="search" placeholder="搜歌名、歌手或榜单年份" type="search" aria-label="搜索歌曲"><select id="filter" aria-label="筛选"><option value="all">全部 141 首</option><option value="year">年度榜 64 首</option><option value="extra">补充单新增 77 首</option><option value="dup">合并记录 22 首</option><option value="linked">已有音频</option><option value="noAudio">缺少音频</option><option value="noLrc">有音频，缺歌词</option><option value="pending">建议待确认</option><option value="ready">可用于接唱</option></select></div>
+<section class="panel"><div class="tools"><input id="search" placeholder="搜歌名、歌手或榜单年份" type="search" aria-label="搜索歌曲"><select id="filter" aria-label="筛选"><option value="all">全部 94 首</option><option value="year">年度榜</option><option value="extra">补充单新增</option><option value="dup">合并记录</option><option value="linked">已有音频</option><option value="noAudio">缺少音频</option><option value="noLrc">有音频，缺歌词</option><option value="pending">建议待确认</option><option value="ready">可用于接唱</option></select></div>
 <div class="caption"><span id="result"></span><b id="count"></b></div><div id="list" class="list"></div></section>
 <div class="right"><section class="stage" id="stage"><nav class="tabs"><button id="wait" class="active">等候畅听</button><button id="receive">听上一棒</button><button id="sing">轮到我唱</button><button id="focus" aria-pressed="false">全屏歌词</button></nav>
 <div class="now"><div class="info"><div class="cover" id="cover"></div><div><span id="kicker" class="kicker"></span><h2 id="title"></h2><p id="author"></p></div></div>
@@ -126,11 +126,11 @@ body.focused{overflow:hidden}
 <p>③ 只有已经确认选段、音频可用且片段里有带时间的歌词，才进入自动接唱候选。本页在素材不齐时只切换流程示意，不播放示例音乐。歌词跟随音频播放位置，拖动进度也会同步。</p>
 <p>④ 导出 JSON 保存编号、来源、选段时间和文件指纹，不包含音频或歌词正文。下次先载入 JSON 再选择原文件。版本变化需要重新核对。关闭页面前请保存进度。要在派对使用，请运行「导入曲库.command」，选择同一源文件夹及这份 JSON。</p>
 </details>
-<footer><span>今晚开局　/　音乐准备间　·　先导出进度，再用导入工具加入游戏。</span><a href="Songbook-141.csv" download>下载去重清单 CSV</a></footer>
+<footer><span>今晚开局　/　音乐准备间　·　先导出进度，再用导入工具加入游戏。</span><a href="Songbook.csv" download>下载曲目清单 CSV</a></footer>
 <audio id="audio" preload="metadata"></audio></main>
 <script>
 const collection={
-  "songCount": 141,
+  "songCount": 94,
   "clipPolicy": {
     "minSeconds": 30,
     "preferredSeconds": 30,
@@ -414,18 +414,6 @@ const collection={
       "audio": null
     },
     {
-      "id": "GN024",
-      "title": "小酒窝",
-      "artist": "林俊杰",
-      "chartYears": [
-        2008
-      ],
-      "extraIndex": 74,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
       "id": "GN025",
       "title": "爱情买卖",
       "artist": "慕容晓晓",
@@ -433,30 +421,6 @@ const collection={
         2009
       ],
       "extraIndex": null,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN026",
-      "title": "我叫小沈阳",
-      "artist": "小沈阳",
-      "chartYears": [
-        2009
-      ],
-      "extraIndex": null,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN027",
-      "title": "偏爱",
-      "artist": "张芸京",
-      "chartYears": [
-        2009
-      ],
-      "extraIndex": 49,
       "clip": null,
       "lyrics": null,
       "audio": null
@@ -510,18 +474,6 @@ const collection={
       "audio": null
     },
     {
-      "id": "GN032",
-      "title": "后会无期",
-      "artist": "汪苏泷 / 徐良",
-      "chartYears": [
-        2011
-      ],
-      "extraIndex": null,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
       "id": "GN033",
       "title": "爱的供养",
       "artist": "杨幂",
@@ -546,47 +498,11 @@ const collection={
       "audio": null
     },
     {
-      "id": "GN035",
-      "title": "最炫民族风",
-      "artist": "凤凰传奇",
-      "chartYears": [
-        2012
-      ],
-      "extraIndex": null,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
       "id": "GN036",
       "title": "有点甜",
       "artist": "汪苏泷 / By2",
       "chartYears": [
         2012
-      ],
-      "extraIndex": null,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN037",
-      "title": "致青春",
-      "artist": "王菲",
-      "chartYears": [
-        2013
-      ],
-      "extraIndex": null,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN038",
-      "title": "修炼爱情",
-      "artist": "林俊杰",
-      "chartYears": [
-        2013
       ],
       "extraIndex": null,
       "clip": null,
@@ -621,18 +537,6 @@ const collection={
       "id": "GN041",
       "title": "平凡之路",
       "artist": "朴树",
-      "chartYears": [
-        2014
-      ],
-      "extraIndex": null,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN042",
-      "title": "匆匆那年",
-      "artist": "王菲",
       "chartYears": [
         2014
       ],
@@ -727,18 +631,6 @@ const collection={
       "audio": null
     },
     {
-      "id": "GN050",
-      "title": "追光者",
-      "artist": "岑宁儿",
-      "chartYears": [
-        2017
-      ],
-      "extraIndex": null,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
       "id": "GN051",
       "title": "体面",
       "artist": "于文文",
@@ -751,107 +643,11 @@ const collection={
       "audio": null
     },
     {
-      "id": "GN052",
-      "title": "学猫叫",
-      "artist": "小潘潘 / 小峰峰",
-      "chartYears": [
-        2018
-      ],
-      "extraIndex": null,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN053",
-      "title": "卡路里",
-      "artist": "火箭少女",
-      "chartYears": [
-        2018
-      ],
-      "extraIndex": null,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN054",
-      "title": "野狼disco",
-      "artist": "宝石Gem",
-      "chartYears": [
-        2019
-      ],
-      "extraIndex": null,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN055",
-      "title": "芒种",
-      "artist": "音阙诗听",
-      "chartYears": [
-        2019
-      ],
-      "extraIndex": null,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN056",
-      "title": "飞鸟和蝉",
-      "artist": "任然",
-      "chartYears": [
-        2020
-      ],
-      "extraIndex": null,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN057",
-      "title": "少年",
-      "artist": "梦然",
-      "chartYears": [
-        2020
-      ],
-      "extraIndex": null,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
       "id": "GN058",
       "title": "Mojito",
       "artist": "周杰伦",
       "chartYears": [
         2020
-      ],
-      "extraIndex": null,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN059",
-      "title": "白月光与朱砂痣",
-      "artist": "大籽",
-      "chartYears": [
-        2021
-      ],
-      "extraIndex": null,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN060",
-      "title": "星辰大海",
-      "artist": "黄霄雲",
-      "chartYears": [
-        2021
       ],
       "extraIndex": null,
       "clip": null,
@@ -876,30 +672,6 @@ const collection={
       "artist": "程响",
       "chartYears": [
         2022
-      ],
-      "extraIndex": null,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN063",
-      "title": "跳楼机",
-      "artist": "LBI利比",
-      "chartYears": [
-        2025
-      ],
-      "extraIndex": null,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN064",
-      "title": "大展鸿图",
-      "artist": "揽佬",
-      "chartYears": [
-        2025
       ],
       "extraIndex": null,
       "clip": null,
@@ -1007,16 +779,6 @@ const collection={
       "audio": null
     },
     {
-      "id": "GN075",
-      "title": "独家记忆",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 15,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
       "id": "GN076",
       "title": "浮夸",
       "artist": null,
@@ -1057,46 +819,6 @@ const collection={
       "audio": null
     },
     {
-      "id": "GN080",
-      "title": "会呼吸的痛",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 21,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN081",
-      "title": "唯一",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 22,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN082",
-      "title": "老人与海",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 23,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN083",
-      "title": "波斯猫",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 24,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
       "id": "GN084",
       "title": "2002年的第一场雪",
       "artist": null,
@@ -1117,61 +839,11 @@ const collection={
       "audio": null
     },
     {
-      "id": "GN086",
-      "title": "东风破",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 28,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN087",
-      "title": "发如雪",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 29,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN088",
-      "title": "给我一首歌的时间",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 30,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN089",
-      "title": "好心分手",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 31,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
       "id": "GN090",
       "title": "画心",
       "artist": null,
       "chartYears": [],
       "extraIndex": 32,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN091",
-      "title": "灰色空间",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 33,
       "clip": null,
       "lyrics": null,
       "audio": null
@@ -1187,41 +859,11 @@ const collection={
       "audio": null
     },
     {
-      "id": "GN093",
-      "title": "今天你要嫁给我",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 35,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
       "id": "GN094",
       "title": "精舞门",
       "artist": null,
       "chartYears": [],
       "extraIndex": 36,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN095",
-      "title": "菊花台",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 37,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN096",
-      "title": "可惜不是你",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 38,
       "clip": null,
       "lyrics": null,
       "audio": null
@@ -1277,16 +919,6 @@ const collection={
       "audio": null
     },
     {
-      "id": "GN102",
-      "title": "你不是真正的快乐",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 45,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
       "id": "GN103",
       "title": "宁夏",
       "artist": null,
@@ -1327,51 +959,11 @@ const collection={
       "audio": null
     },
     {
-      "id": "GN107",
-      "title": "亲爱的，那不是爱情",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 52,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
       "id": "GN108",
       "title": "情非得已",
       "artist": null,
       "chartYears": [],
       "extraIndex": 54,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN109",
-      "title": "晴天",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 55,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN110",
-      "title": "秋天不回来",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 56,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN111",
-      "title": "求佛",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 57,
       "clip": null,
       "lyrics": null,
       "audio": null
@@ -1387,16 +979,6 @@ const collection={
       "audio": null
     },
     {
-      "id": "GN113",
-      "title": "说爱你",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 62,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
       "id": "GN114",
       "title": "套马杆",
       "artist": null,
@@ -1407,31 +989,11 @@ const collection={
       "audio": null
     },
     {
-      "id": "GN115",
-      "title": "天黑黑",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 65,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
       "id": "GN116",
       "title": "天路",
       "artist": null,
       "chartYears": [],
       "extraIndex": 66,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN117",
-      "title": "听妈妈的话",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 67,
       "clip": null,
       "lyrics": null,
       "audio": null
@@ -1497,16 +1059,6 @@ const collection={
       "audio": null
     },
     {
-      "id": "GN124",
-      "title": "心墙",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 76,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
       "id": "GN125",
       "title": "星月神话",
       "artist": null,
@@ -1557,31 +1109,11 @@ const collection={
       "audio": null
     },
     {
-      "id": "GN130",
-      "title": "樱花草",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 84,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
       "id": "GN131",
       "title": "勇气",
       "artist": null,
       "chartYears": [],
       "extraIndex": 85,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN132",
-      "title": "雨爱",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 86,
       "clip": null,
       "lyrics": null,
       "audio": null
@@ -1627,51 +1159,11 @@ const collection={
       "audio": null
     },
     {
-      "id": "GN137",
-      "title": "爱不单行",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 93,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
       "id": "GN138",
       "title": "爱你",
       "artist": null,
       "chartYears": [],
       "extraIndex": 95,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN139",
-      "title": "爱情转移",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 96,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN140",
-      "title": "暗香",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 97,
-      "clip": null,
-      "lyrics": null,
-      "audio": null
-    },
-    {
-      "id": "GN141",
-      "title": "背对背拥抱",
-      "artist": null,
-      "chartYears": [],
-      "extraIndex": 98,
       "clip": null,
       "lyrics": null,
       "audio": null
@@ -1814,7 +1306,7 @@ function visible(){
 }
 function table(scroll=false){
  let items=visible(),n=songs.filter(ready).length;
- txt('result',items.length+' 首　·　已关联音频 '+songs.filter(t=>t.file).length);txt('count','可接唱 '+n+' / 141');
+ txt('result',items.length+' 首　·　已关联音频 '+songs.filter(t=>t.file).length);txt('count','可接唱 '+n+' / '+songs.length);
  const seconds=songs.filter(ready).reduce((s,t)=>s+t.clip.end-t.clip.start,0);
  txt('sizeHint',seconds?'已确认片段约 '+(seconds*.016).toFixed(1)+' MB。点「导出曲库」，再打开「导入曲库.command」压缩并加入房间。':'导入后按 AAC 128 kbps 保存，每首 30 秒约 0.48 MB。仅转换已确认的片段，原文件保留。');
  $('list').innerHTML=items.map(t=>'<button class="row '+(t===chosen?'active':'')+'" data-id="'+t.id+'"><i>'+t.id.slice(2)+'</i><span class="track"><b>'+esc(t.title)+'</b><small>'+esc([t.artist||'歌手待定',...t.chartYears].join(' · '))+'</small></span><span class="badge '+(ready(t)?'matched':t.file?'linked':'')+'">'+state(t)+'</span></button>').join('')||'<p class="hint">未找到匹配的歌曲。可以试试一个更短的词，或切换筛选条件。</p>';
@@ -2068,14 +1560,20 @@ $('folder').onchange=$('files').onchange=async e=>{
 };
 $('save').onclick=()=>{
  const out={...collection,songs:songs.map(t=>{let {id,title,artist,chartYears,extraIndex}=t;let item={id,title,artist,chartYears,extraIndex};let old=progress[id];return {...item,...(old&&!t.file?{audioKey:old.audioKey,lyricKey:old.lyricKey,clip:old.clip}:{audioKey:t.file?sig(t.file):null,lyricKey:t.lrc?sig(t.lrc):null,clip:t.clip||null})}})};
- let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));link.download='party-on-141-progress.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+ let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));link.download='party-on-progress.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
 };
 $('load').onclick=()=>{$('readJson').value='';$('readJson').click()};
 $('readJson').onchange=async e=>{
  let f=e.target.files[0];if(!f)return;
- try{let c=JSON.parse(await f.text());if(!Array.isArray(c.songs)||c.songs.length!==141||!c.songs.every((t,i)=>t.id===songs[i].id&&t.title===songs[i].title))throw Error();
- progress=Object.fromEntries(c.songs.map(t=>[t.id,t]));say('已载入记录。请选择对应版本的文件，匹配后自动恢复选段。')
- }catch{say('文件与这 141 首歌不匹配，已保留原状态。')}
+ try{
+  const {songs:rows}=JSON.parse(await f.text());
+  if(!Array.isArray(rows))throw Error();
+  // Older exports include retired titles. Match stable IDs, never list positions.
+  const saved=new Map(rows.map(t=>[t.id,t]));
+  if(saved.size!==rows.length||!songs.every(t=>saved.get(t.id)?.title===t.title))throw Error();
+  progress=Object.fromEntries(songs.map(t=>[t.id,saved.get(t.id)]));
+  say('已载入记录。请选择对应版本的文件，匹配后自动恢复选段。')
+ }catch{say('文件与当前曲目清单不匹配，已保留原状态。')}
 };
 // Both views consume one playback clock. The projection receives no audio, artist,
 // song title, answer metadata or file handles.
