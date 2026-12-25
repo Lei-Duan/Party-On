@@ -2,7 +2,7 @@
   "songCount": 141,
   "clipPolicy": {
     "minSeconds": 30,
-    "preferredSeconds": 45,
+    "preferredSeconds": 30,
     "maxSeconds": 60
   },
   "songs": [

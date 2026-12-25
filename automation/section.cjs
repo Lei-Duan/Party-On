@@ -2,6 +2,7 @@
 
 const { execFileSync } = require('node:child_process');
 const { resolve } = require('node:path');
+const { preferredSeconds } = require('../catalog.json').clipPolicy;
 
 function checkDuration(duration) {
   if (!Number.isFinite(duration) || duration < 30 || duration > 720)
@@ -82,7 +83,7 @@ function choose(duration, lines=[], features=null) {
       const keys = new Set();
       while (k<Math.abs(j-i) && cues[i+k] && cues[j+k] && cues[i+k].key===cues[j+k].key) {
         if (k && [i,j].some(p => cues[p+k].time-cues[p+k-1].time>12)) break;
-        if (cues[i+k].time-cues[i].time>=60) break;
+        if (cues[i+k].time-cues[i].time>=preferredSeconds) break;
         keys.add(cues[i+k].key);
         k++;
       }
@@ -92,16 +93,14 @@ function choose(duration, lines=[], features=null) {
   }
 
   let result, high = -Infinity;
-  function consider(start,end,count,repeated,exact) {
-    const span = end-start;
-    if (span<30 || span>60) return;
+  function consider(start,end,count,repeated) {
     const energy = evidence?.energy(start,end) || 0;
     if (evidence && energy<.12) return;
     const recurrence = evidence?.recurrence(start,end) || 0;
     const matched = Math.min(count,repeated);
     const score = energy + .95*recurrence - .26*edge(start,end,duration)
-      - .012*Math.abs(span-45) + .18*Math.min(count/10,1)
-      + (matched>=3 ? 1.6 - .18*start/duration + .08*Math.min(matched,12) + (exact ? .26 : 0) : 0);
+      + .18*Math.min(count/10,1)
+      + (matched>=3 ? 1.6 - .18*start/duration + .08*Math.min(matched,12) : 0);
     if (score<=high) return;
     high = score;
     let method, confidence;
@@ -118,18 +117,18 @@ function choose(duration, lines=[], features=null) {
     result = {start,end,method,confidence};
   }
   for (let i=0;i<cues.length;i++) {
-    const start = cues[i].time;
-    const repeated = repeatedCount(i);
-    for (let j=i+3;j<=cues.length;j++) {
-      const end = cues[j]?.time ?? duration;
-      if (end-start>60) break;
-      consider(start,end,j-i,repeated,j-i===repeated);
-    }
+    // A pre-cut source may have a short lead-in before its first lyric.
+    // Keep it playable even when exactly 30 seconds remain in the file.
+    const start = Math.min(cues[i].time, duration-preferredSeconds);
+    const end = +(start+preferredSeconds).toFixed(3);
+    let j = i;
+    while (j<cues.length && cues[j].time<end) j++;
+    if (j-i>=3) consider(start,end,j-i,repeatedCount(i));
+    if (end>=duration) break;
   }
   if (!result && evidence && !cues.length) {
-    for (let start=0;start<=duration-30;start+=.5)
-      for (const span of [45,40,35,30])
-        if (start+span<=duration) consider(start,start+span,0,0,false);
+    for (let start=0;start<=duration-preferredSeconds;start+=.5)
+      consider(start,start+preferredSeconds,0,0);
   }
   if (!result) throw new Error('缺少可用于选段的时间轴或有效声音依据');
   return result;

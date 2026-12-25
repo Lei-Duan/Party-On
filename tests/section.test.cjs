@@ -14,11 +14,11 @@ function sequence() {
   });
 }
 
-test('Select the first complete repeated block at exact cue boundaries', () => {
+test('Start the 30-second excerpt on the first repeated lyric', () => {
   const lines = [{time:9, content:'序'}, ...group(42), {time:82,content:'间'}, ...group(131), {time:175,content:'尾'}];
   const cut = choose(201, lines, null);
   assert.equal(cut.method,'repeated-lyrics');
-  assert.deepEqual([cut.start,cut.end],[42,82]);
+  assert.deepEqual([cut.start,cut.end],[42,72]);
   assert(cut.confidence > .5 && cut.confidence <= 1);
 });
 
@@ -26,7 +26,7 @@ test('A repeated filler or pair alone cannot establish a chorus', () => {
   const lines = group(16,22).map(({time},i) => ({time,content:String(i%2)}));
   const cut = choose(160, lines);
   assert.equal(cut.method,'cue-density');
-  assert.equal(cut.end-cut.start,45);
+  assert.equal(cut.end-cut.start,30);
   assert(lines.some(l => l.time===cut.start));
   assert(lines.some(l => l.time===cut.end));
 });
@@ -35,7 +35,7 @@ test('Recurrence outweighs an isolated power spike', () => {
   const cut = signal(sequence());
   assert.equal(cut.method,'repeated-audio');
   assert(Math.abs(cut.start-42)<6 || Math.abs(cut.start-130)<6,JSON.stringify(cut));
-  assert(cut.end-cut.start>=30 && cut.end-cut.start<=60);
+  assert.equal(cut.end-cut.start,30);
 });
 
 test('Audio corroboration favors the louder of two repeated blocks', () => {
@@ -60,6 +60,17 @@ test('No guess from missing evidence, silence, one burst or invalid duration', (
   assert.throws(()=>signal(frames),/有效声音/);
   frames[22].power=200;
   assert.throws(()=>choose(60,[...group(1),...group(21)],frames),/有效声音/);
+});
+
+test('Automatically selected excerpts last 30 seconds even between lyric cues', () => {
+  const policy = require('../catalog.json').clipPolicy;
+  assert.equal(policy.preferredSeconds,30);
+  const lines = [3.32,7.01,10.7,15.2,20.4,27.3,37.41].map((time,i)=>({time,content:'line '+i}));
+  const cut = choose(39,lines);
+  assert.equal(cut.start,3.32);
+  assert.equal(cut.end,33.32);
+  const exact = choose(30,lines);
+  assert.deepEqual([exact.start,exact.end],[0,30]);
 });
 
 test('Synchronous extraction is available to the local importer', () => {

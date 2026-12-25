@@ -50,3 +50,10 @@ test('Tags, duplicate recordings, confirmed manual records, native fallback and 
  assert.equal(read().length,3);assert(!fs.readdirSync(dest).some(f=>f.startsWith('.pending-')));
  assert.equal(report.entries.filter(e=>e.source==='speech').length,1);
 });
+
+test('A fractional first cue cannot make a 30-second import too short',t=>{
+ const {src,write,hooks,read}=setup(t);
+ write('黄昏.wav');
+ run(src,{...hooks,choose:()=>({start:8.3,end:38.3,method:'repeated-audio'})});
+ assert.equal(read()[0].duration,30);
+});

@@ -110,7 +110,7 @@ body.focused{overflow:hidden}
 <div class="viewbox"><div id="rollBox" hidden><div id="ribbon"></div></div><div id="fallback" class="lyricwindow"><small id="prevLine"></small><strong id="line"></strong><small id="nextLine"></small></div></div><div class="listenrow"><span id="timeInfo"></span><button id="toggleRange">切换片段</button></div>
 <div class="player"><button class="solid" id="play" disabled>播放</button><input aria-label="播放进度" id="seek" type="range" min="0" max="1" step=".05" value="0" disabled><span id="timer">--:-- / --:--</span></div>
 <div class="miniopt"><button id="prev">上一首</button><button id="next">下一首</button><button id="shuffle">随机听</button><button id="inOrder" aria-pressed="true">连播开</button><button id="assign" class="solid">模拟接棒 →</button></div><p class="statehelp" id="desc"></p></div></section>
-<div class="openTv"><button id="shared">双屏预览</button><button id="projection">独立大屏 ↗</button><small id="mirrorStatus">同一台电脑可接电视</small></div><section class="panel edit"><div class="line"><h3>选一个最有辨识度的片段</h3><small>30–60 秒 · 优先 45 秒</small></div>
+<div class="openTv"><button id="shared">双屏预览</button><button id="projection">独立大屏 ↗</button><small id="mirrorStatus">同一台电脑可接电视</small></div><section class="panel edit"><div class="line"><h3>选一个最有辨识度的片段</h3><small>默认 30 秒 · 可调至 60 秒</small></div>
 <div class="inputs"><label>从第几秒开始<input id="start" type="number" step=".1" min="0" disabled placeholder="待匹配"></label><label>片段时长（秒）<input id="len" type="number" step=".1" min="30" max="60" disabled placeholder="30–60"></label><label>结束时间<input id="end" disabled placeholder="--:--"></label></div>
 <div class="fileops"><button id="mark">从当前秒数开始</button><button id="suggest" disabled>定位重复段</button><button id="listen" disabled>从起点试听</button><button id="accept" class="red" disabled>确认选段</button></div><p id="review"></p><p class="tip" id="attached"></p></section>
 </div>
@@ -133,7 +133,7 @@ const collection={
   "songCount": 141,
   "clipPolicy": {
     "minSeconds": 30,
-    "preferredSeconds": 45,
+    "preferredSeconds": 30,
     "maxSeconds": 60
   },
   "songs": [
@@ -1750,23 +1750,22 @@ function parseLrc(source){
  clean.push(l)}
  return clean;
 }
+const defaultClipSeconds=collection.clipPolicy.preferredSeconds;
 function findChorus(all,duration){
  const a=all.filter(l=>l.content&&l.time<duration).slice(0,1500);
  const keys=a.map(l=>norm(l.content).replace(/[\p{P}\p{S}]/gu,''));
  let best=null;
  for(let i=0;i<a.length;i++){
   const start=Math.floor(a[i].time*10)/10;
-  if(duration-start<30||!keys[i])continue;
+  if(duration-start<defaultClipSeconds||!keys[i])continue;
   for(let j=i+3;j<a.length;j++){
    if(keys[i]!==keys[j]||a[j].time-start<22)continue;
    let repeat=0;
-   while(repeat<18&&i+repeat<j&&j+repeat<a.length&&a[i+repeat].time-start<59&&keys[i+repeat]&&keys[i+repeat]===keys[j+repeat])repeat++;
+   while(repeat<18&&i+repeat<j&&j+repeat<a.length&&a[i+repeat].time-start<defaultClipSeconds&&keys[i+repeat]&&keys[i+repeat]===keys[j+repeat])repeat++;
    if(repeat<3||new Set(keys.slice(i,i+repeat)).size<3)continue;
-   const timings=a.slice(i+1).map(l=>l.time).concat(duration).filter(x=>x>=start+30&&x<=start+60);
-   const end=timings.sort((a,b)=>Math.abs(a-start-45)-Math.abs(b-start-45))[0];
-   if(end===undefined)continue;
-   const score=repeat*12+Math.min(a[i+repeat-1].time-start,42)*.5-Math.abs(start/duration-.33);
-   if(!best||score>best.score)best={start,end:Math.floor(end*10)/10,score,repeat,confirmed:false,method:'repeated-lines'}
+   const end=+(start+defaultClipSeconds).toFixed(3);
+   const score=repeat*12+(a[i+repeat-1].time-start)*.5-Math.abs(start/duration-.33);
+   if(!best||score>best.score)best={start,end,score,repeat,confirmed:false,method:'repeated-lines'}
   }
  }
  return best;
@@ -1817,7 +1816,7 @@ function table(scroll=false){
  let items=visible(),n=songs.filter(ready).length;
  txt('result',items.length+' 首　·　已关联音频 '+songs.filter(t=>t.file).length);txt('count','可接唱 '+n+' / 141');
  const seconds=songs.filter(ready).reduce((s,t)=>s+t.clip.end-t.clip.start,0);
- txt('sizeHint',seconds?'已确认片段约 '+(seconds*.016).toFixed(1)+' MB。点「导出曲库」，再打开「导入曲库.command」压缩并加入房间。':'导入后按 AAC 128 kbps 保存，每首 45 秒约 0.72 MB。仅转换已确认的片段，原文件保留。');
+ txt('sizeHint',seconds?'已确认片段约 '+(seconds*.016).toFixed(1)+' MB。点「导出曲库」，再打开「导入曲库.command」压缩并加入房间。':'导入后按 AAC 128 kbps 保存，每首 30 秒约 0.48 MB。仅转换已确认的片段，原文件保留。');
  $('list').innerHTML=items.map(t=>'<button class="row '+(t===chosen?'active':'')+'" data-id="'+t.id+'"><i>'+t.id.slice(2)+'</i><span class="track"><b>'+esc(t.title)+'</b><small>'+esc([t.artist||'歌手待定',...t.chartYears].join(' · '))+'</small></span><span class="badge '+(ready(t)?'matched':t.file?'linked':'')+'">'+state(t)+'</span></button>').join('')||'<p class="hint">未找到匹配的歌曲。可以试试一个更短的词，或切换筛选条件。</p>';
  if(scroll){let row=$('list').querySelector('.active');if(row)$('list').scrollTop+=row.getBoundingClientRect().top-$('list').getBoundingClientRect().top}
 }
@@ -1912,7 +1911,7 @@ $('mark').onclick=()=>{
  if(mode!=='wait'||!chosen.file||demoMode)return;
  const start=Math.floor(lastTime*10)/10,dur=Math.floor((chosen.duration-start)*10)/10;
  if(dur<30){say('距离结尾不足 30 秒，请往前拖动。');return}
- $('start').value=start;$('len').value=Math.min(45,dur);setManual()
+ $('start').value=start;$('len').value=Math.min(defaultClipSeconds,dur);setManual()
 }
 function updateControls(){
  const r=fileRange(),canPlay=!!r;
@@ -1947,7 +1946,7 @@ function draw(){
  txt('screenStatus',mode==='wait'?'第 1 → 2 棒':r?'第 2 → 3 棒':'第 3 → 4 棒');
  txt('screenHint','演唱时只显示干扰曲歌词。');
  $('seek').disabled=!read;$('play').disabled=!read;$('seek').max=ok?c.end-c.start:1;$('seek').value=0;txt('timer','--:-- / --:--');
- $('start').disabled=$('len').disabled=!edit;$('start').value=c?+c.start.toFixed(2):'';$('len').value=c?+(c.end-c.start).toFixed(2):t.file?45:'';$('end').value=c?clock(c.end):'';
+ $('start').disabled=$('len').disabled=!edit;$('start').value=c?+c.start.toFixed(2):'';$('len').value=c?+(c.end-c.start).toFixed(2):t.file?defaultClipSeconds:'';$('end').value=c?clock(c.end):'';
  $('suggest').disabled=!edit||!t.lines?.length;$('accept').disabled=$('listen').disabled=!(edit&&ok);
  txt('review',!t.file?'匹配实际演唱版本后再定时间。仅有歌名时不猜测副歌起点。':c?.confirmed?'已确认片段。'+(usable(t)?'可参与干扰曲分配。':'此段缺少有效时间轴，暂不进入分配池。'):c?.repeat?'找到 '+c.repeat+' 句连续重复，仅作副歌候选。请试听后确认。':c?'手动片段，试听后确认。':'没有可靠的重复段，请填写起点和时长试听。');
  txt('attached',[t.file?.name,t.duration?clock(t.duration):'',t.lrc?.name,t.lines?.length?t.lines.length+' 行时间轴':''].filter(Boolean).join('　·　'));

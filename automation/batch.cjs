@@ -134,7 +134,8 @@ function processSources(src,dest,opts){
     encode(input,tmp,cut);
     if(rar)fs.unlinkSync(unpacked);
    }
-   const length=cut.end-cut.start;
+   // Cue timestamps use milliseconds. Decimal subtraction can turn 30 into 29.999999999999996.
+   const length=+(cut.end-cut.start).toFixed(3);
    if(!(length>=30&&length<=60&&cut.start>=0&&cut.end<=duration+.01))throw Error('无有效选段');
    let cues=trim(lines,cut),method=source,flags=[],confidence=1,coverage;
    if(!quality(cues,length)){
