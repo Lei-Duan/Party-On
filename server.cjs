@@ -162,8 +162,10 @@ function createParty({port=4286,bind='0.0.0.0',media=true,mediaDir=path.join(__d
  async function start(){
   await new Promise((ok,fail)=>{server.once('error',fail);server.listen(port,bind,ok)});
   if(online)storage=onlineStore||require('./cloud-store.cjs').createCloudStore(online.bucket);
-  else if(media){const starter=path.resolve(mediaDir)===path.join(__dirname,'media')?path.join(__dirname,'starter'):null;
-   storage=require('./storage.cjs').createStore(mediaDir,starter);await storage.start(bind)}
+  else if(media){
+   storage=require('./storage.cjs').createStore(mediaDir);
+   await storage.start(bind);
+  }
   heartbeat=setInterval(()=>wss.clients.forEach(ws=>{if(!ws.alive)return ws.terminate();ws.alive=false;ws.ping()}),5000);
  }
  function close(){clearInterval(heartbeat);storage?.close();wss.clients.forEach(w=>w.terminate());wss.close();server.close()}

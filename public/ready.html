@@ -133,7 +133,6 @@ function message(content) {
   get('lines').replaceChildren(node('p',content,'hint'));
 }
 function sourceName(item) {
-  if (item.source==='starter') return '内置曲目 · 公版乐谱与原创唱词';
   if (!item.playable) return issues[item.status] || '选段不可用';
   return isAuto(item) ? labels.speech : labels[item.method] || labels[item.source] || '本地选段';
 }

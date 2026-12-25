@@ -2,7 +2,7 @@
 const fs=require('node:fs'),http=require('node:http'),path=require('node:path');
 const {randomBytes}=require('node:crypto');
 // Object bytes travel directly from this dedicated local store. There is no directory listing.
-function createStore(dir=path.join(__dirname,'media'),starter=null){
+function createStore(dir=path.join(__dirname,'media')){
  const tickets=new Map();
  const server=http.createServer((req,res)=>{
   const deny=(status,headers={})=>{res.writeHead(status,headers);res.end()};
@@ -28,33 +28,23 @@ function createStore(dir=path.join(__dirname,'media'),starter=null){
   const file=fs.createReadStream(ref.file,{start,end});
   file.on('error',()=>res.destroy());res.on('close',()=>file.destroy());file.pipe(res);
  });
- // Re-evaluate after import. The default library only supplements small personal libraries.
- function folders(){
-  const files=folder=>{
-   const index=path.join(folder,'manifest.json');
-   if(!fs.existsSync(index))return [];
-   return JSON.parse(fs.readFileSync(index,'utf8')).filter(({blob})=>
-    /^[a-f0-9]{32}$/.test(blob)&&fs.lstatSync(path.join(folder,blob+'.m4a'),{throwIfNoEntry:false})?.isFile());
-  };
-  const custom=files(dir);
-  return starter && custom.length<24 ? [[dir,custom],[starter,files(starter)]] : [[dir,custom]];
- }
+ // Re-read the room's own library on refresh, including an unfinished import.
  function inventory(){
-  // Keep local import metadata (e.g. stopped) even when supplementing a short library.
-  const lists=folders().map(([folder])=>{
-   const index=path.join(folder,'inventory.json');
-   return fs.existsSync(index)?JSON.parse(fs.readFileSync(index,'utf8')):{entries:[]};
-  });
-  return {...lists[0],entries:lists.flatMap(list=>list.entries||[])};
+  const index=path.join(dir,'inventory.json');
+  return fs.existsSync(index)?JSON.parse(fs.readFileSync(index,'utf8')):{entries:[]};
  }
  function catalog(ip){
   for(const [token,item] of tickets)if(item.until<Date.now())tickets.delete(token);
-  return folders().flatMap(([folder,list])=>list.map(({id,title,artist,duration,lines,source,method,confidence,flags,blob})=>{
-   const file=path.join(folder,blob+'.m4a');
+  const index=path.join(dir,'manifest.json');
+  if(!fs.existsSync(index))return [];
+  return JSON.parse(fs.readFileSync(index,'utf8')).filter(({blob})=>
+   /^[a-f0-9]{32}$/.test(blob)&&fs.lstatSync(path.join(dir,blob+'.m4a'),{throwIfNoEntry:false})?.isFile()
+  ).map(({id,title,artist,duration,lines,source,method,confidence,flags,blob})=>{
+   const file=path.join(dir,blob+'.m4a');
    const route='/clip/'+randomBytes(24).toString('hex');
    tickets.set(route,{file,until:Date.now()+90*60*1000});
    return {id,title,artist,duration,lines,source,method,confidence,flags,url:'http://'+ip+':'+server.address().port+route}
-  }));
+  });
  }
  return {catalog,inventory,start:bind=>new Promise((ok,fail)=>{server.once('error',fail);server.listen(0,bind,ok)}),close:()=>server.close()}
 }

@@ -9,7 +9,7 @@ test-results/
 *.pem
 *.key
 *.m4a
-!/starter/*.m4a
+/starter/
 *.mp3
 *.wav
 *.lrc

@@ -6,7 +6,7 @@
 - Use the same trusted Wi-Fi. Do not deploy, set up cloud billing, expose ports to the internet or upload media for local installation. A new party uses its own host process and QR.
 - Keep the default game A 歌 B 调 2.0. Do not autoplay at page load. Players opt in to headphone audio using Ready. When the song library is missing, show recovery instructions. Only isolated test rooms may use simulated playback.
 - Keep the automatic import and Songbook defaults aligned at 30 seconds. Round decimal cue differences to milliseconds before validating the lower bound. Preserve existing clips and manual choices up to 60 seconds.
-- The tracked starter pack is rendered from source editions documented in starter/README.md. Imported media is private under media/. Preserve inventory metadata when adding fallback tracks. Never publish personal recordings, synced lyrics, credentials, private invitations or local QA captures.
+- The song catalog contains 94 titles. Keep their stable IDs when updating the list. Only playable local clips count as ready. Never mix in another library or simulate playback in a live room. Personal audio, synchronized lyrics, credentials and captures stay outside Git.
 - Keep host startup independent of import tools. Play pre-cut clips from the local library, and keep source files and temporary indexes outside the repository. Verify the current library counts before describing a release in the README.
 
 ## Verify a change

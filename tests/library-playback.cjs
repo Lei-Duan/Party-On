@@ -74,6 +74,9 @@ async function run() {
           key => same(item[key],track[key])), track.id+' library API mismatch');
     }
     await page.locator('#audio').evaluate(el => { el.muted = true; });
+    const total = new Set([...entries.keys(),...byId.keys()]).size;
+    check(await page.locator('[data-key=all]').textContent() === '全部 '+total, 'all filter count');
+    check(await page.locator('[data-key=ready]').textContent() === '已就绪 '+count, 'ready filter count');
     await page.locator('[data-key=ready]').click();
     const shown = await page.locator('#list .track').evaluateAll(rows => rows.map(r => r.dataset.id));
     check(same(shown.sort(),[...byId.keys()].sort()), 'ready filter mismatch');

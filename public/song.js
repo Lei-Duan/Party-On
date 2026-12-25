@@ -584,7 +584,7 @@ const songGame = (() => {
 
   function draw() {
     if (phase==='unavailable') {
-      root.innerHTML='<h2>可播放歌曲不足</h2><p>请在派对曲库检查内置选段，或导入自己的歌曲，再回大厅重新进入。</p><a href="ready.html" target="_blank" rel="noopener">打开派对曲库 ↗</a>';
+      root.innerHTML='<h2>可播放歌曲不足</h2><p>请房主先在「派对曲库」准备选段，再回大厅进入接力。其他六款游戏可直接开玩。</p><a href="ready.html" target="_blank" rel="noopener">打开派对曲库 ↗</a>';
       return;
     }
     const shown=Party.adjusted?.(scores)??scores;
