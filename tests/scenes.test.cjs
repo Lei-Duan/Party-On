@@ -237,6 +237,27 @@ for(const id of ['u0','u2','u3']){
  await vote(id,2,0);
 }
 assert.deepEqual(await score(),[0,3]);
+// The first private card after a network interruption owns draft recovery.
+const writing={role:'writer',phase:'write',round:1,pair:['场景甲','场景乙'],ms:20000};
+const pauseEdit=async()=>{
+ await show(writing);
+ await phone.fill('#sc-text','未交草稿');
+ assert(await phone.evaluate(()=>scenesPhone.suspendDraft()));
+ assert.equal(await phone.locator('#sc-text').count(),0);
+};
+await pauseEdit();
+await show({...writing,phase:'missing',ms:0});
+await show(writing);
+assert.equal(await phone.inputValue('#sc-text'),'未交草稿','carry through makeup time');
+for(const change of [{round:2},{pair:['另一题','另一场']},{mine:'已确认'}]){
+ await pauseEdit();
+ await show({...writing,...change});
+ assert.equal(await phone.inputValue('#sc-text'),change.mine||'','never import stale drafts');
+}
+await pauseEdit();
+await phone.evaluate(()=>scenesPhone.leave());
+await show(writing);
+assert.equal(await phone.inputValue('#sc-text'),'','leaving drops even a matching draft');
 await host.evaluate(()=>scenesGame.leave());
 assert.equal(await standing(),null);
 assert.equal(await score(),null);assert.deepEqual(errors,[]);

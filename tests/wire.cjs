@@ -40,6 +40,11 @@ async function main() {
     async function connect(i) {
       const p = await page(true);
       const cards = [];
+      if (i===7) await p.addInitScript(() => {
+        window.WebSocket = class extends WebSocket {
+          constructor(...args) { super(...args); window.dropConnection = () => this.close(); }
+        };
+      });
       p.on('websocket', ws => ws.on('framereceived', frame => {
         const message = JSON.parse(frame.payload);
         if (message.type === 'card') cards.push(message.data);
@@ -216,7 +221,16 @@ async function main() {
       await phase('write',round);
       const answers = seats.map((_,i) => '你听我解释'+round+'号'+i);
       assert(seats.every(s => s.card.role === 'writer'));
+      const writer = seats[7].p;
+      assert.equal(await writer.inputValue('#sc-text'),'','a new question never inherits a draft');
       await Promise.all(seats.map(({p},i) => p.fill('#sc-text',answers[i])));
+      if (round === 1) {
+        // A peer reconnect alone does not exercise local transport teardown.
+        await writer.evaluate(() => window.dropConnection());
+        await writer.waitForSelector('#sc-text',{state:'detached'});
+        assert.equal(await writer.inputValue('#sc-text'),answers[7],'private draft survives a brief socket loss');
+        assert.equal(await writer.locator('.sc-sent').count(),0,'draft recovery never submits an answer');
+      }
       // Other submissions must neither leak nor wipe an in-progress draft.
       await seats[0].p.tap('#scenes-pad form button');
       await seats[0].p.waitForSelector('.sc-sent');

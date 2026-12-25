@@ -12,8 +12,9 @@ const Party=(()=>{
   clearTimeout(loungeHold);loungeHold=null;el('control').inert=false;
  }
  function deactivate(){releaseHold();mod?.leave?.();mod=null;el('control').replaceChildren()}
- function enter(m){
-  deactivate(); epoch=m.epoch;info('');
+ function enter(m,resumeDraft=false){
+  if(!resumeDraft)deactivate();
+  epoch=m.epoch;info('');
   trial=!!m.trial;who(identity);
   if(m.observer){
    el('identity').textContent='旁观　'+identity.name;
@@ -36,13 +37,15 @@ const Party=(()=>{
    if(ws!==self)return;let m=JSON.parse(e.data);
    if(m.type==='denied'){deactivate();waiting=true;localStorage.removeItem(seat);info(m.msg);el('entry').hidden=false;return}
    if(m.type==='welcome'){
-    // Only retain lounge audio for the same authenticated seat and game.
-    // The next private card still decides whether to keep or stop this track.
-    if(loungeHold && m.hostOnline && m.id===identity.id && m.epoch===epoch &&
-       m.game==='song' && !m.observer && !!m.trial===trial){
+    // A replacement seat, spectator or new game must never inherit private state.
+    const sameSeat=m.hostOnline && m.id===identity?.id && m.epoch===epoch &&
+      !m.observer && !!m.trial===trial;
+    if(loungeHold && sameSeat && m.game==='song'){
       releaseHold();info('');mod.rejoined();return
     }
-    who(m);localStorage.setItem(seat,m.key);enter(m);if(!m.hostOnline)info('大屏已离线，等待房主重新打开。')
+    const resumeDraft=sameSeat && m.game==='scenes' && mod===scenesPhone;
+    who(m);localStorage.setItem(seat,m.key);enter(m,resumeDraft);
+    if(!m.hostOnline)info('大屏已离线，等待房主重新打开。')
    }else if(m.type==='me')who(m);
    else if(m.type==='switch')enter(m);
    else if(m.type==='offline'){deactivate();info('大屏已离线，等待重连。')}
@@ -54,7 +57,7 @@ const Party=(()=>{
    if(mod?.inLounge?.()){
     el('control').inert=true;
     loungeHold ||= setTimeout(deactivate,8000);
-   }else deactivate();
+   }else if(!mod?.suspendDraft?.())deactivate();
    info('连接中断，正在恢复原席位…');retry=setTimeout(()=>connect(name),1300)
   }
  }

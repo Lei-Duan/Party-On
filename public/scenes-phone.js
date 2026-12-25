@@ -1,9 +1,16 @@
 const scenesPhone=(()=>{
- let timer,root,until=0,last='',draft='';
+ let timer,root,until=0,last='',draft='',draftKey='';
  const titles={ready:'全员创作',write:'写一句话',missing:'交卷时间到',vote:'匿名投票',reveal:'本题揭晓'};
  const esc=x=>Party.esc(x);
  function leave(){
-  clearInterval(timer);root?.remove();root=null;last='';until=0;draft='';
+  clearInterval(timer);root?.remove();root=null;last='';until=0;draft=draftKey='';
+ }
+ function suspendDraft(){
+  const text=root?.querySelector('#sc-text')?.value??draft;
+  if(!text)return false;
+  // Retain only local text, never a usable form or timer while disconnected.
+  clearInterval(timer);root?.remove();root=null;last='';draft=text;
+  return true;
  }
  function tick(){
   const clock=root?.querySelector('.sc-time');
@@ -16,8 +23,10 @@ const scenesPhone=(()=>{
   const key=JSON.stringify(writing?{phase,role,round,pair,mine,trial}:{...card,ms:0});
   until=performance.now()+ms;
   if(root?.isConnected&&last===key){tick();return}
-  const pending=phase==='missing'?(root?.querySelector('#sc-text')?.value??draft):draft;
-  clearInterval(timer);last=key;draft=phase==='missing'?pending:'';
+  // A new prompt or an accepted submission supersedes the interrupted edit.
+  const prompt=role==='writer'&&(writing||phase==='missing')?JSON.stringify([round,pair,mine,trial]):'';
+  const pending=prompt&&prompt===draftKey?(root?.querySelector('#sc-text')?.value??draft):'';
+  clearInterval(timer);last=key;draftKey=prompt;draft=phase==='missing'?pending:'';
   root=document.createElement('section');root.id='scenes-pad';
   document.getElementById('control').replaceChildren(root);
   let message='',body='';
@@ -64,5 +73,5 @@ const scenesPhone=(()=>{
   root.querySelectorAll('[data-scenes]').forEach(b=>b.onclick=()=>Party.send({action:'vote',round,index:Number(b.dataset.scenes)}));
   if(ms){tick();timer=setInterval(tick,200)}
  }
- return {update,leave};
+ return {update,leave,suspendDraft};
 })();
