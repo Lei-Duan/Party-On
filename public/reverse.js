@@ -67,7 +67,8 @@ let rounds=dealRewind();
 function configure(){
  trial=typeof Party!=='undefined'&&!!Party.trial?.();
  const total=typeof Party!=='undefined'&&Party.headcount?.();
- const next=trial?3:total?Math.max(3,Math.ceil(total/2)):6;
+ const online=typeof Party!=='undefined'&&Party.players?.().filter(p=>p.online).length;
+ const next=trial?3:total?Math.max(3,Math.ceil(total/2)):online>10?Math.ceil(online/2):6;
  if(!rounds.length||trial||turns!==next){
    turns=next;
    rounds=dealRewind(trial);

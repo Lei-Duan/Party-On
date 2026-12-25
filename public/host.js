@@ -16,24 +16,28 @@ const Party=(()=>{
  const names=['A 歌 B 调 2.0','全员异口不同声','四人一支笔','蛋糕别翻车','一句话救两个场','嘴巴倒带机','一个都不能少'];
  const badges=['耳机接力','听觉解谜','合力画画','迷宫竞速','双关脑洞','反向挑战','车队竞速'];
  const saved=Number(localStorage.getItem('gn-headcount'));
- let size=Number.isInteger(saved)&&saved>=2&&saved<=10?saved:0;
+ let size=Number.isInteger(saved)&&saved>=2&&saved<=14?saved:0;
  const mini=()=>size===2||size===3;
  const planned=()=>size||(online()>=4?online():8);
- const split=()=>[Math.ceil(planned()/2),Math.floor(planned()/2)];
+ const split=()=>{
+   const total=planned(),connected=people.filter(p=>p.online);
+   if(connected.length===total)return [0,1].map(team=>connected.filter(p=>p.team===team).length);
+   return [Math.ceil(total/2),Math.floor(total/2)];
+ };
  const roundCount=()=>Math.max(3,Math.ceil(planned()/2));
  function format(i){
    if(mini())return ['一人唱、一人猜　·　两题换位','一人喊、一人猜　·　3 题','上下和左右分工　·　合画 3 题','双人共抬一个托盘　·　3 轮','各写一句、互相投票　·　2 题','轮流倒念、判分　·　共 6 句','一人一车，两车一起到站　·　3 轮'][i];
    const n=planned(),[a,b]=split();
    return [(a===b?'每队 '+b+' 棒':'红队 '+a+' 棒，蓝队 '+b+' 棒')+'　·　每队 2 题',
-     '2 人猜，'+Math.min(4,n-2)+' 人喊　·　四字成语　·　'+(size?roundCount():3)+' 题',
+     '2 人猜，'+Math.min(4,n-2)+' 人喊　·　四字成语　·　'+(size||n>10?roundCount():3)+' 题',
      (a===b?'每队 '+(a-1)+' 人画，1 人猜':(a-1)+' 人画 vs '+(b-1)+' 人画，各 1 人猜')+'　·　3 × 60 秒',
      a+' 对 '+b+' 同屏竞速　·　'+cakeLevels.length+' 关任选　·　3 轮',
      n+' 人各写一句，'+(n-1)+' 选 1　·　2 题',
-     '每队 '+(size?roundCount():6)+' 句　·　先看 3 秒，再倒念',
-     '每队 '+Math.min(b,4)+' 辆车，'+(n>8||a!==b?'多出的人轮换':'全员到达才算赢')+'　·　3 轮'][i];
+     '每队 '+(size||n>10?roundCount():6)+' 句　·　先看 3 秒，再倒念',
+     '每队 '+Math.min(a,b)+' 辆车，'+(a!==b?'多出的人轮换':'全员到达才算赢')+'　·　3 轮'][i];
  }
  function partyBar(){
-   const options=[0,2,3,4,5,6,7,8,9,10].map(n=>'<button type="button" data-size="'+n+'" aria-pressed="'+(size===n)+'" aria-label="'+(n?n+' 人':'自动')+'">'+(n||'自动')+'</button>').join('');
+   const options=[0,2,3,4,5,6,7,8,9,10,11,12,13,14].map(n=>'<button type="button" data-size="'+n+'" aria-pressed="'+(size===n)+'" aria-label="'+(n?n+' 人':'自动')+'">'+(n||'自动')+'</button>').join('');
    return '<section class="partySize" aria-label="现场总人数"><b>今晚几人玩</b><div>'+options+'</div><span id="partySummary"></span></section>';
  }
  function preview(){
@@ -207,6 +211,8 @@ const Party=(()=>{
  sheet.addEventListener('close',()=>clearInterval(inviteTimer));
  window.addEventListener('online',refreshInvite);
  window.addEventListener('focus',refreshInvite);
+ let swapId=null;
+ sheet.addEventListener('close',()=>{swapId=null});
  function modal(which){
   panel=which;let body='',title='';
   sheet.classList.toggle('ranking',which==='ranks'||which==='solo');
@@ -215,9 +221,13 @@ const Party=(()=>{
    body=manualPanel();
   }
   if(which==='guests'){
+   const swapping=people.find(p=>p.id===swapId);
+   if(!swapping)swapId=null;
+   const swapHint=swapping?'已选 '+esc(swapping.name)+'。点另一队的队名互换，再点本人取消。':
+    people.some(p=>people.filter(x=>x.team===p.team).length===7)?'每队最多 7 人。想换入满队，先点自己的队名，再点对方的队名。':'';
    title='加入房间'; const c=room.codes[ipIndex];const selection=room.codes.length>1?'<button data-host="ip">切换网络</button>':'';
    const invite=inviteError?'<p>正在重新连接房间，连接后会自动更新二维码。</p>':room.localOnly?'<p>电脑尚未连接局域网，连上 Wi-Fi 后会自动显示二维码。</p>':'<img src="'+c.qr+'" alt="手机扫码入场"><p>'+(room.cloud?'扫码或转发下方邀请链接':'手机与大屏连接同一 Wi-Fi')+'</p><input readonly aria-label="入场地址" id="roomurl" value="'+esc(c.link)+'" onclick="this.select()">'+selection+(room.cloud?'<button data-host="copy">复制邀请链接</button>':'');
-   body='<div class="pairing"><div>'+invite+'</div><div class="guests"><h3>已入场　'+online()+' / 10</h3>'+ (people.map(p=>'<div><span>'+esc(p.name)+(p.observer?' · 旁观':'')+(p.online?'':' · 离线')+'</span><button data-team="'+p.id+'" class="'+(trialIds?'red':p.team?'blue':'red')+'" '+(current!=='lobby'?'disabled':'')+'>'+(trialIds?(trialIds.includes(p.id)?'试测队':'旁观'):(p.team?'▲ 蓝队':'● 红队'))+'</button><button data-out="'+p.id+'">移除</button></div>').join('')||'<p>扫完码输入昵称，系统自动分队。</p>')+'<p>'+(room.localOnly?'请让手机和电脑连接同一 Wi-Fi。':'在大厅点队名可以换队。刷新手机会回到原位。')+'</p></div></div>'
+   body='<div class="pairing"><div>'+invite+'</div><div class="guests"><h3>已入场　'+online()+' / 14</h3>'+(swapHint&&current==='lobby'?'<p class="swapHint" role="status">'+swapHint+'</p>':'')+ (people.map(p=>'<div><span>'+esc(p.name)+(p.observer?' · 旁观':'')+(p.online?'':' · 离线')+'</span><button data-team="'+p.id+'" aria-pressed="'+(swapId===p.id)+'" class="'+(trialIds?'red':p.team?'blue':'red')+'" '+(current!=='lobby'?'disabled':'')+'>'+(trialIds?(trialIds.includes(p.id)?'试测队':'旁观'):(p.team?'▲ 蓝队':'● 红队'))+'</button><button data-out="'+p.id+'">移除</button></div>').join('')||'<p>扫完码输入昵称，系统自动分队。</p>')+'<p>'+(room.localOnly?'请让手机和电脑连接同一 Wi-Fi。':'在大厅点队名可以换队。刷新手机会回到原位。')+'</p></div></div>'
   }
   if(which==='rules'){
    title=names[picked];body='<h3>'+format(picked)+'</h3><p class="directions">'+(mini()?[
@@ -230,13 +240,13 @@ const Party=(()=>{
     '两人各开一辆车。看大屏按自己的车号推手机摇杆，窄门一次只放一辆。两车都到绿旗才算完成，不入总榜。'
    ][picked]+(size===3?' 第三位负责主持。':''):[
 
-    '每队至少两人。本队全员接力，开场前可拖动队员卡调整顺序。戴好耳机点 Ready，GM 点开始。首棒记住原曲，点「听清了，准备唱」切到干扰曲。唱手点「可以唱了」邀请下一棒，对方摘下耳机确认后才开唱。用新词传原来的调。接棒人听清后戴回耳机，点「听清楚了」交棒。末棒从 20 首歌里选 1 至 3 首。命中原曲得 1 分，提交后自动揭晓。唱手可回听自己的干扰曲。',
-    '每题猜一个四字成语，两名猜手背屏。第一拍按卡号齐喊，双字卡连着喊。超过 4 名喊手时每题轮换。4–5 人时后两拍各静音一人，6–10 人时各静音两人。每拍喊完可直接抢答，GM 点答对队伍，按第 1、2、3 拍加 4、3、2 分并结束本题。无人抢答则同时写答，答对加 1 分。',
-    '每队留 1 人猜，其他队友合画。两队同时画不同的题，只有本队画手的手机显示题目。1 人画管四向，2 人画分上下和左右，3 人画分上下、左、右，4 人画各管一向。轻点微调，横竖错开按画弧线。只能喊方向，不能写字。先猜对得 1 分，猜手逐题轮换。',
+    '每队 2–7 人。本队全员接力，开场前可拖动队员卡调整顺序。戴好耳机点 Ready，GM 点开始。首棒记住原曲，点「听清了，准备唱」切到干扰曲。唱手点「可以唱了」邀请下一棒，对方摘下耳机确认后才开唱。用新词传原来的调。接棒人听清后戴回耳机，点「听清楚了」交棒。末棒从 20 首歌里选 1 至 3 首。命中原曲得 1 分，提交后自动揭晓。唱手可回听自己的干扰曲。',
+    '每题猜一个四字成语，两名猜手背屏。第一拍按卡号齐喊，双字卡连着喊。超过 4 名喊手时每题轮换。4–5 人时后两拍各静音一人，6–14 人时各静音两人。每拍喊完可直接抢答，GM 点答对队伍，按第 1、2、3 拍加 4、3、2 分并结束本题。无人抢答则同时写答，答对加 1 分。',
+    '每队留 1 人猜，其他队友合画。两队同时画不同的题，只有本队画手的手机显示题目。1 人画管四向，2 人画分上下和左右，3 人画分上下、左、右，4 人各管一向，5–6 人按上下左右循环分配，同向不叠加速度。轻点微调，横竖错开按画弧线。只能喊方向，不能写字。先猜对得 1 分，猜手逐题轮换。',
     '每人控制一个编号把手。每人最多贡献全队推力的 1/N，3 人队每人最多约 33%。同向合推满速，反向抵消，绕盘心推可旋转。按序停靠解锁，绿旗停稳 1 秒。糖浆地面减速，闸门交替放行，见绿灯再过。先送达 3 分，后送达 2 分，同时送达各 3 分。超时完成至少一个任务得 1 分，否则 0 分。',
     '全员同时写，每人用一句话回应两个场景。30 秒内交卷，限 15 字。交齐后匿名展示，每人有 30 秒从其他人的答案里选一句，不能投自己。每票给作者所在队加 1 分，两题累计。',
     '答题人先背屏，锁题转身后，GM 按空格亮出原句 3 秒。原句消失才开始倒念计时，6、7、8 字的日常短句分别有 8、10、12 秒。GM 按空格停表，答对得 3 分，每提前一整秒加 1 分，最多 5 分。',
-    '两队同图竞速，标准每队 4 人。每人推手机摇杆开自己的车，朝大屏方向走。黄黑闸门一次过一辆，红灯等前车出闸。进绿旗自动停车，全队最后一辆到达才完赛。先到齐 3 分，后到齐 2 分，同到各 3 分。超时有车到达 1 分，否则 0 分。人数不足时按人数较少的一队派车，多出的玩家下一轮轮换。'
+    '两队同图竞速，每队最多 7 人。每人推手机摇杆开自己的车，朝大屏方向走。黄黑闸门一次过一辆，红灯等前车出闸。进绿旗自动停车，全队最后一辆到达才完赛。先到齐 3 分，后到齐 2 分，同到各 3 分。超时有车到达 1 分，否则 0 分。人数不足时按人数较少的一队派车，多出的玩家下一轮轮换。'
    ][picked])+'</p><button class="selected" data-host="play">'+(mini()?'开始试测':'开始玩')+'</button>'
   }
   if(which==='solo'){
@@ -360,7 +370,17 @@ const Party=(()=>{
    if(saved)saved.scores=adjusted(saved.scores);
    if(trialIds||confirm(saved?'比分已保存，红 '+saved.scores[0]+' 蓝 '+saved.scores[1]+'。下次从'+(saved.turn%2?'蓝队':'红队')+'重新出题。返回大厅？':session?.manual?'手动比分已保存，回大厅后可在总榜结算。返回大厅？':played?'返回大厅？已完成的 '+played+' 轮可稍后在总榜结算，未完成的一轮将放弃。':'离开本场？尚未完成双方都参加的一轮。'))move('lobby');
   }
-  if(d.team){const p=people.find(p=>p.id===d.team);if(p)send({type:'team',id:p.id,team:1-p.team})}
+  if(d.team&&current==='lobby'){
+   const p=people.find(p=>p.id===d.team),from=people.find(p=>p.id===swapId);
+   if(!p)return;
+   if(from&&from.team!==p.team){
+    swapId=null;
+    send({type:'team',id:from.id,team:p.team,swap:p.id});
+   }else if(from||people.filter(x=>x.team!==p.team).length>=7){
+    swapId=swapId===p.id?null:p.id;
+    modal('guests');
+   }else send({type:'team',id:p.id,team:1-p.team});
+  }
   if(d.out&&confirm('移除这位玩家？'))send({type:'remove',id:d.out});
   if(a==='undo'||a==='clear'){
    if(!confirm(a==='undo'?'从总榜扣回上次结算的分数？':'清空队榜的所有已结算成绩？个人星星和待结算场次会保留。'))return;

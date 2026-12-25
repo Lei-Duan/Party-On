@@ -72,3 +72,12 @@ test('a relay saves the red verdict even before a pair, without allowing a parti
  book.discard('other')
  assert.equal(open(storage).relay(),undefined)
 })
+
+test('Fourteen anonymous voters per round still settle into ten points once after reload',()=>{
+ const storage=memory()
+ open(storage).stage('ballot','Scenes',{rounds:2,raw:[26,2]})
+ const restored=open(storage)
+ assert.deepEqual(restored.settle('ballot').pts,[9.3,.7])
+ assert.equal(open(storage).settle('ballot'),null)
+ assert.deepEqual(totals(open(storage).entries()),[9.3,.7])
+})

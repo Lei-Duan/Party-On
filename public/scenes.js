@@ -113,7 +113,7 @@ const scenesGame=(()=>{
   players=Party.players().filter(p=>p.online).map(({id,name,team})=>({id,name,team}));
   valid=trial?players.length===2:[0,1].every(t=>{
    const n=players.filter(p=>p.team===t).length;
-   return n>=2&&n<=5;
+   return n>=2&&n<=7;
   });
  }
  function prepare(){
@@ -198,7 +198,7 @@ const scenesGame=(()=>{
   const title={ready:'全员创作',write:'已交卷 '+answers.size+' / '+writers().length,missing:'交卷时间到',vote:'匿名投票 '+votes.size+' / '+eligible().length,reveal:final?'两题结算':'本题揭晓'}[phase];
   let note='',controls='';
   if(ready){
-   note=valid?'每人写一句，同时回应两个场景。交齐后从其他 '+(players.length-1)+' 句中选出最妙的一句。':'需要 4–10 人在线，红蓝各 2–5 人。请从右上角加入房间，或回大厅调整分队。';
+   note=valid?'每人写一句，同时回应两个场景。交齐后从其他 '+(players.length-1)+' 句中选出最妙的一句。':'需要 4–14 人在线，红蓝各 2–7 人。请从右上角加入房间，或回大厅调整分队。';
    if(trial&&!valid)note='请等待两位队员上线。';
    if(valid)controls=button('start','出题　·　开始 30 秒',true);
   }else if(phase==='write'){

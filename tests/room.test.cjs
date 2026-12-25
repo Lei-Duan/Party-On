@@ -32,16 +32,16 @@ test('Only the GM controls the room, private sends stay private, offline seats r
  gm.sendObj({type:'remove',id:me.id});await once(anew,'close');
 });
 
-test('Ten devices can join, capped game seats exclude spectators until the lobby', {timeout:6500}, async t=>{
+test('Fourteen devices can join, capped game seats exclude spectators until the lobby', {timeout:6500}, async t=>{
  const {connect,host,join}=await setup(t);
  const gm=await connect({type:'host',token:host});await gm.expect('ready');
  const phones=[],seats=[];
  const guest=(i,key)=>connect({type:'join',name:'P'+i,token:join,key});
- for(let i=0;i<10;i++){
+ for(let i=0;i<14;i++){
    phones.push(await guest(i));seats.push(await phones[i].expect('welcome'));
  }
- assert.equal(seats.filter(p=>p.team===0).length,5);
- assert.match((await (await guest(10)).expect('denied')).msg,/满/);
+ assert.equal(seats.filter(p=>p.team===0).length,7);
+ assert.match((await (await guest(14)).expect('denied')).msg,/满/);
  const change=async(game,size)=>{
    gm.msgs.length=0;
    gm.sendObj({type:'switch',game,size});
@@ -72,7 +72,18 @@ test('Ten devices can join, capped game seats exclude spectators until the lobby
  assert(!phones[0].msgs.some(m=>m.type==='card'));
  assert(!(await change('lobby')).players.some(p=>p.observer));
  assert(!(await phones[0].expect('switch')).observer);
- assert(!(await change('cake',10)).players.some(p=>p.observer));
+ for(const size of [10,11,12,13,14]){
+   const roster=(await change('cake',size)).players;
+   assert.equal(roster.filter(p=>!p.observer).length,size);
+ }
+ await change('lobby');
+ gm.sendObj({type:'team',id:seats[0].id,team:1});
+ const full=(await change('lobby')).players;
+ assert.equal(full.filter(p=>p.team===1).length,7);
+ gm.sendObj({type:'team',id:seats[0].id,team:1,swap:seats[1].id});
+ assert.equal((await phones[0].expect('me')).team,1);
+ assert.equal((await phones[1].expect('me')).team,0);
+ assert.equal((await change('song',14)).players.filter(p=>p.team===1).length,7);
 });
 
 test('Open game seats accept late arrivals, keeping all teams unchanged', {timeout:6500}, async t=>{

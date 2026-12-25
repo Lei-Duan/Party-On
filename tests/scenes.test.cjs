@@ -67,7 +67,7 @@ for(const round of [1,2]){
 }
 assert(!/计入总榜|蓝队获胜|两队平局/.test(await host.innerText('#stage')));
 await host.evaluate(()=>{delete Party.trial});
-for(const n of [4,5,6,7,8,9,10]){
+for(const n of [4,5,6,7,8,9,10,11,12,13,14]){
  await begin(n);
  const seats=await all(), ids=Object.keys(seats);
  assert.equal(ids.length,n);
@@ -111,7 +111,7 @@ for(const n of [4,5,6,7,8,9,10]){
    labels.set(line,label);
   });
  }
- assert.deepEqual([...labels.values()].sort(),Array.from('ABCDEFGHIJ'.slice(0,n)));
+ assert.deepEqual([...labels.values()].sort(),Array.from('ABCDEFGHIJKLMN'.slice(0,n)));
  assert.equal(await host.locator('img').count(),0);
  await show(ballots.u0);
  assert.equal(await phone.locator('img').count(),0);
@@ -240,6 +240,6 @@ assert.deepEqual(await score(),[0,3]);
 await host.evaluate(()=>scenesGame.leave());
 assert.equal(await standing(),null);
 assert.equal(await score(),null);assert.deepEqual(errors,[]);
-console.log('Scenes passed for two-phone practice and 4–10 players, private writing, N-1 ballots, timeouts, reconnects and 390px phone.');
+console.log('Scenes passed for two-phone practice and 4–14 players, private writing, N-1 ballots, timeouts, reconnects and 390px phone.');
 }finally{await browser.close()}
 })();

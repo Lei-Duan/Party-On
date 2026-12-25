@@ -46,5 +46,22 @@ test('The GM can move any teammate on a short-handed night without opposing byes
  assert.deepEqual(await order(),['p3','p1','p4','p0','p2']);
  await p.click('[data-song=start]');
  assert.equal(await p.evaluate(()=>cards.p3.mode),'memory');
+ // A full lineup must still be draggable with the longest allowed names.
+ await p.evaluate(()=>{
+   people=Array.from({length:14},(_,i)=>({id:'p'+i,name:'ABCDEFGHIJ',online:true,team:i<7?0:1}));
+   Party.headcount=()=>14;
+   cards={};songGame.start();
+   for(let i=0;i<7;i++)ready(i);
+ });
+ assert.equal(await slots.count(),7);
+ for(const width of [320,390,768,1160,1360]){
+   await p.setViewportSize({width,height:850});
+   assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth&&
+     [...document.querySelectorAll('[data-baton]')].every(el=>el.scrollWidth<=el.clientWidth+1)),'seven seats fit at '+width);
+ }
+ await slots.last().dragTo(slots.first());
+ assert.deepEqual(await order(),['p6','p0','p1','p2','p3','p4','p5']);
+ await p.click('[data-song=start]');
+ assert.equal(await p.evaluate(()=>cards.p6.mode),'memory');
  assert.deepEqual(errors,[]);
 });

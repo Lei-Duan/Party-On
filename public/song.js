@@ -131,7 +131,9 @@ const songGame = (() => {
     // Reserve the answer titles BEFORE anyone gets a lounge card. Keep this
     // partition across both teams, restarts and recovered sessions. Even an
     // unlimited number of skips cannot pull a choice into the headphone mix.
-    const capacity=pool.length>=24?Math.min(40,pool.length-4):0;
+    // A seven-singer relay needs six distinct distractions. Keep the same
+    // answer bank for both teams even when the active lineups are uneven.
+    const capacity=pool.length>=24?Math.min(40,Math.max(20,pool.length-6)):0;
     if(!reserved || reserved.length!==capacity || reserved.some(id=>!pool.some(t=>t.id===id)))
       reserved=shuffle(pool).slice(0,capacity).map(t=>t.id);
     bank=pool.filter(t=>reserved.includes(t.id));
