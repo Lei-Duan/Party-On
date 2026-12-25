@@ -58,5 +58,18 @@ test('cake phones show seat and force share, release on role changes, and wait f
   assert.equal(await page.locator('[data-cake-turn="1"]').isVisible(),true)
   assert.equal(await stick.isVisible(),true)
   assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth))
+  for(const [width,height] of [[568,320],[640,360],[844,390]]){
+    await page.setViewportSize({width,height})
+    for(const n of [3,1,7]){
+      await deal({n,seat:n,hint:'1 · 取烛芯　松手停 0.3 秒'})
+      const controls=await page.locator('[data-cake-stick], [data-cake-turn]:visible')
+        .evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().toJSON()))
+      assert.equal(controls.length,n===1?3:1)
+      assert(controls.every(r=>r.top>=0 && r.left>=0 && r.bottom<=height && r.right<=width),
+        'Keep the joystick and turn buttons in the '+width+'×'+height+' viewport')
+      const thumb=await stick.locator('div').boundingBox()
+      assert(Math.abs(thumb.height-thumb.width)<1,'Thumb should remain circular')
+    }
+  }
   await page.evaluate(()=>cakePhone.leave())
 })
