@@ -115,7 +115,7 @@ const penGame = (() => {
       }else{
         title=shown[0]===shown[1]?'两队平局':team(+(shown[1]>shown[0]))+'获胜'
         hint=answers.map(([a,b],i)=>'<div>第 '+(i+1)+' 题　红队「'+a+'」　蓝队「'+b+'」　'+
-          (votes[i]<0?'超时':team(votes[i])+' +1')+'</div>').join('')+'点右上角「结算」，按累计比分分配 10 分。'
+          (votes[i]<0?'超时':team(votes[i])+' +1')+'</div>').join('')+'点右上角「结束并入榜」。'
       }
     }else if(playing()){
       if(trial){
@@ -329,6 +329,6 @@ const penGame = (() => {
     timer=setInterval(tick,20)
   }
   return {html:()=>'<section id="pen-game" class="broadcast"></section>',start,leave,input,roster,refreshScore:render,
-    standing:()=>!root||trial?null:{rounds:votes.length,raw:scores.slice()},
+    standing:()=>!root||trial?null:{rounds:votes.length,early:votes.length<3,raw:scores.slice()},
     result:()=>!trial&&phase==='done'?scores.slice():null}
 })()

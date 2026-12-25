@@ -195,7 +195,7 @@ const scenesGame=(()=>{
  function render(ackId){
   const shown=Party.adjusted?.(score)??score;
   const ready=phase==='ready',final=phase==='reveal'&&round===2;
-  const title={ready:'全员创作',write:'已交卷 '+answers.size+' / '+writers().length,missing:'交卷时间到',vote:'匿名投票 '+votes.size+' / '+eligible().length,reveal:final?'两题结算':'本题揭晓'}[phase];
+  const title={ready:'全员创作',write:'已交卷 '+answers.size+' / '+writers().length,missing:'交卷时间到',vote:'匿名投票 '+votes.size+' / '+eligible().length,reveal:final?'两题结束':'本题揭晓'}[phase];
   let note='',controls='';
   if(ready){
    note=valid?'每人写一句，同时回应两个场景。交齐后从其他 '+(players.length-1)+' 句中选出最妙的一句。':'需要 4–14 人在线，红蓝各 2–7 人。请从右上角加入房间，或回大厅调整分队。';
@@ -210,7 +210,7 @@ const scenesGame=(()=>{
    note='每人选一句，不能投自己。投出即锁定，全员投完立即揭晓。';
    if(eligible().some(p=>!online(p.id)&&!votes.has(p.id)))controls=button('extend','有人离线　·　加时 10 秒');
   }else{
-   note=final?(shown[0]===shown[1]?'两队平局':(shown[0]>shown[1]?'红队':'蓝队')+'获胜')+'。点右上角「结算」，按本场比分分配 10 分。':'每票给作者所在队加 1 分。可以点右上角「结算」进总榜，或继续下一题。';
+   note=final?(shown[0]===shown[1]?'两队平局':(shown[0]>shown[1]?'红队':'蓝队')+'获胜')+'。点右上角「结束并入榜」。':'每票给作者所在队加 1 分。可以点右上角「结束并入榜」，或继续下一题。';
    if(trial)note=final?'双人试玩结束，不计总榜。':'下一题继续各写一句，互相投票。';
    if(!final)controls=button('next','下一题',true);
   }
@@ -251,7 +251,7 @@ const scenesGame=(()=>{
   start(){leave();trial=!!Party.trial?.();root=document.getElementById('scenes-board');root.onclick=click;round=1;score=[0,0];prepare();timer=setInterval(tick,150)},
   roster(){if(!root)return;if(phase==='ready')seat();advance()},
   leave,input,refreshScore:render,
-  standing:()=>!root||trial?null:{rounds:phase==='reveal'?round:round-1,raw:score.slice()},
+  standing:()=>!root||trial?null:{rounds:phase==='reveal'?round:round-1,early:phase!=='reveal'||round<2,raw:score.slice()},
   result:()=>phase==='reveal'&&round===2?score.slice():null
  };
 })();

@@ -151,7 +151,7 @@ const convoyGame=(()=>{
   const lost=paused?missing():[];
   const controls=setup?button('go',trial?'双人发车':'两队发车',true,!ready()):phase==='running'?button('pause','暂停'):
    paused?button('return','重新选关')+button('retry','本轮重试',false,!!lost.length)+button('resume','继续',true,!!lost.length):
-   phase==='summary'?button('next','下一轮选关',true):trial?'试玩不计总榜':'点右上角「结算」进总榜';
+   phase==='summary'?button('next','下一轮选关',true):trial?'试玩不计总榜':'点右上角「结束并入榜」';
   const reserve=people().filter(p=>!sides.some(row=>row.some(a=>p.id===a.id)));
   const desc=setup&&!ready()?(trial?'请连接两部手机。':'红蓝两队各需至少 2 部手机。点右上角「加入房间」连接车手。'):
     lost.length?'等待 '+lost.map(p=>Party.esc(p.name)).join('、')+' 重连，或重新选关分配车位。':
@@ -242,6 +242,6 @@ const convoyGame=(()=>{
   prepare();
  }
  return {html:()=>'<section id="cvGame"></section>',start,leave,input,roster,refreshScore:()=>root&&paint(),
-  standing:()=>root&&!trial?{rounds:history.length,raw:scores()}:null,
+  standing:()=>root&&!trial?{rounds:history.length,early:history.length<3,raw:scores()}:null,
   result:()=>phase==='final'?scores():null};
 })();

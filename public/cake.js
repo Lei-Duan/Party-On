@@ -444,7 +444,7 @@ const cakeGame = (() => {
       running:act('pause','暂停'),
       paused:act('return',solo?'结束练习':'重新选关')+(waiting?'<button disabled data-cake="resume">等待重连</button>':act('retry','本轮重试')+act('resume','继续',true)),
       summary:solo?act('return','返回选关')+act('retry','再练一次',true):act('next','下一轮选关　→',true),
-      final:trial?'<b>双人试玩完成　·　累计 '+total(0)+' 分</b>':'<b>三轮完成　·　点右上角「结算」，按本场比分分配 10 分</b>'
+      final:trial?'<b>双人试玩完成　·　累计 '+total(0)+' 分</b>':'<b>三轮完成　·　点右上角「结束并入榜」</b>'
     })[phase];
     const headline=solo?'单人练习':phase==='final'?'三轮结束':phase==='summary'?'本轮结束':'第 '+(history.length+1)+' / 3 轮';
     const title=picking||trial?'蛋糕别翻车':phase==='final'?(total(0)===total(1)?'平局':total(0)>total(1)?'红队获胜':'蓝队获胜'):'蛋糕别翻车';
@@ -556,6 +556,6 @@ const cakeGame = (() => {
     transition('setup',true);
   }
   return {html:()=>'<section id="ckGame"></section>',start,leave,roster,input,refreshScore:render,
-    standing:()=>!root||trial?null:{rounds:history.length,raw:[baseTotal(0),baseTotal(1)]},
+    standing:()=>!root||trial?null:{rounds:history.length,early:history.length<3,raw:[baseTotal(0),baseTotal(1)]},
     result:()=>phase==='final'?[total(0),total(1)]:null,Track,points,racePoints,controls,live,handles,force,positionAt};
 })();
