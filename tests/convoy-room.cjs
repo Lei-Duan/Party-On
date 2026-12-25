@@ -169,11 +169,11 @@ async function main() {
     await shot(host,'convoy-result');
     stage = 'checking settlement on the leaderboard';
     await host.click('#record');
-    await host.waitForSelector('#sheet[open] .scoreline');
-    assert.match(await host.innerText('.scoreline'),/一个都不能少\s*2\s*:\s*3\s*红 \+4\s*蓝 \+6/);
+    await host.locator('#sheet[open] .boardNote').filter({hasText:'一个都不能少'}).waitFor();
+    assert.match(await host.innerText('#ranks'),/★\s*0\s*:\s*1/);
     const scores = await host.evaluate(() => JSON.parse(localStorage.getItem('gn-scores'))
       .map(({title,raw,pts,rounds}) => ({title,raw,pts,rounds})));
-    assert.deepEqual(scores,[{title:'一个都不能少',raw:[2,3],pts:[4,6],rounds:1}]);
+    assert.deepEqual(scores,[{title:'一个都不能少',raw:[2,3],pts:[0,1],rounds:1}]);
     await shot(host,'convoy-leaderboard');
     if (online) {
       stage = 'clearing the eight QA seats';

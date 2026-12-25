@@ -388,9 +388,9 @@ const {createParty}=require(path.join(base,'server.cjs'));
     });
     await gm.click('#record');
     await gm.waitForSelector('#launch:enabled',{timeout:6500});
-    assert.deepEqual(await gm.evaluate(()=>JSON.parse(localStorage.getItem('gn-scores')).map(({rounds,raw,pts})=>({rounds,raw,pts}))),[{rounds:2,raw:[1,2],pts:[3.3,6.7]}]);
+    assert.deepEqual(await gm.evaluate(()=>JSON.parse(localStorage.getItem('gn-scores')).map(({rounds,raw,pts})=>({rounds,raw,pts}))),[{rounds:2,raw:[1,2],pts:[0,1]}]);
     assert.deepEqual(errors,[]);
-    console.log(size+' connected phones, phone-only handoffs, mid-song reconnect, restart and proportional settlement passed.');
+    console.log(size+' connected phones, phone-only handoffs, mid-song reconnect, restart and single team star passed.');
   } finally {
     await browser.close();
     room.close();
