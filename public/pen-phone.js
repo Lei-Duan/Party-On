@@ -36,7 +36,7 @@ const penPhone = (() => {
   }
   function update(data){
     if(current&&Number.isInteger(data.turn)&&data.turn<current.turn)return
-    if(current && ['turn','round','phase','dir','role','team','word','coop','retired'].every(k=>current[k]===data[k]) &&
+    if(current && ['turn','round','phase','dir','role','team','word','coop','retired','shared'].every(k=>current[k]===data[k]) &&
        String(current.dirs)===String(data.dirs))return
     leave()
     current=data
@@ -71,6 +71,7 @@ const penPhone = (() => {
       title=team?'看'+team+'画布':'看大屏抢答'
       hint=phase==='practice'?'画手正在练习，先别猜。':'只猜本队画的内容，猜到就喊出来！'
     }
+    if(data.shared && (active||phase==='setup'))hint='你和队友共管'+task+'。同向不加速，两人都松手才停。'
     const tag=team?'<span class="pen-team '+(data.team===1?'pen-team-blue':'')+'">'+team+' · '+(artist?'画手':spectator?'观战':'猜手')+'</span>':''
     const pad=active?'<div class="pen-pad'+(dirs.length===4?' pen-cross':'')+'">'+dirs.map(i=>'<button type="button" data-axis="'+i+'"><span aria-hidden="true">'+arrows[i]+'</span>按住'+labels[i]+'</button>').join('')+'</div>':''
     root.innerHTML='<section class="pen-hand"><b>'+tag+'四人一支笔　·　第 '+round+' / 3 题</b><h2 class="pen-secret">'+Party.esc(title)+'</h2>'+pad+'<p>'+hint+'</p></section>'

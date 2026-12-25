@@ -48,9 +48,9 @@ test('the second gate is out of phase, locks follow tasks and syrup slows both a
     assert(speed(syrup)>0&&speed(syrup)<speed(normal)*.75);
   }
 });
-test('same full push from 1–5 hands gives identical velocity without rotating, inertia brakes gradually', () => {
+test('same full push from 1–7 hands gives identical velocity without rotating, inertia brakes gradually', () => {
   let expected;
-  for (let count=1; count<=5; count++) {
+  for (let count=1; count<=7; count++) {
     const t=track(0);
     move(t,1,...Array(count).fill(stick(1)));
     assert.ok(t.x>3.1 && t.x<3.8);
@@ -64,7 +64,7 @@ test('same full push from 1–5 hands gives identical velocity without rotating,
   }
 });
 test('every occupied seat has one equal share, including idle and opposing hands',()=>{
-  for(let n=1;n<=5;n++) {
+  for(let n=1;n<=7;n++) {
     const input=game.controls({token:'seat',x:300,y:400,turn:0},'seat');
     const hands=Array(n).fill(stick());
     for(let k=1;k<=n;k++) {
@@ -79,8 +79,13 @@ test('every occupied seat has one equal share, including idle and opposing hands
     }
   }
 });
-test('odd crews are evenly spaced clockwise from twelve o’clock',()=>{
-  for(const [n,positions] of [[3,['上侧','右下','左下']],[5,['上侧','右上','右下','左下','左上']]]) {
+test('elliptical crews are evenly spaced clockwise from twelve o’clock',()=>{
+  for(const [n,positions] of [
+    [3,['上侧','右下','左下']],
+    [5,['上侧','右上','右下','左下','左上']],
+    [6,['上侧','右上','右下','下侧','左下','左上']],
+    [7,['上侧','右上','右侧','右下','左下','左侧','左上']]
+  ]) {
     const points=game.handles(n);
     assert.equal(points.length,n);
     points.forEach(([x,y],i)=>{
@@ -94,7 +99,7 @@ test('keyboard assistance cannot accelerate or rotate a phone tray',()=>{
   const keyboard=track(0);
   keyboard.step(.1,[],stick(1));
   assert.ok(keyboard.vx>0);
-  for(let n=1;n<=5;n++){
+  for(let n=1;n<=7;n++){
     const phone=track(0),combo=track(0);
     const hands=[stick(.5),...Array(n-1).fill(stick())];
     phone.step(.1,hands);

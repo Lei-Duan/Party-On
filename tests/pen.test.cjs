@@ -14,7 +14,7 @@ async function ranked(t,count) {
   p.on('dialog',d=>d.accept())
   await p.clock.install()
   await p.setContent('<main id="stage"></main>')
-  await p.addStyleTag({content:read('base.css')+read('screens.css')+read('pen.css')})
+  await p.addStyleTag({content:read('base.css')+read('screens.css')+read('pen.css')+read('pen-duel.css')})
   await p.addScriptTag({content:`
     const players=Array.from({length:${count}},(_,i)=>({id:'p'+i,name:'人'+i,team:i%2,online:true}))
     const box={}, Party={players:()=>players,send:(id,data)=>box[id]=data,esc:String}
@@ -210,4 +210,34 @@ test('the only artist leaves and a fresh teammate can replace them after the que
   assert.deepEqual(artist.dirs,[0,1,2,3])
   assert.deepEqual(await standing(),{rounds:0,raw:[0,0]})
   assert.deepEqual(errors,[])
+})
+
+test('seven per side share independent holds without extra speed or spilling the secret',async t=>{
+  const {p,click,cards,tips}=await ranked(t,14)
+  await click('practice')
+  await p.clock.fastForward(5200)
+  await click('start')
+  const first=await cards()
+  for(const team of [0,1]){
+    const crew=Object.values(first).filter(c=>c.team===team)
+    assert.deepEqual(crew.filter(c=>c.role==='artist').map(c=>c.dir),[0,1,2,3,0,1])
+    assert.equal(crew.filter(c=>c.word).length,6)
+    assert.equal(crew.find(c=>c.role==='guesser').word,undefined)
+    assert.deepEqual(crew.filter(c=>c.shared).map(c=>c.dir),[0,1,0,1])
+    const lane=p.locator('[data-pen-team="'+team+'"]')
+    assert.equal(await lane.locator('.pen-slot span').count(),6)
+  }
+  await p.evaluate(()=>{move('p0',0);move('p8',0);move('p1',0)})
+  await p.clock.runFor(240)
+  const start=await tips()
+  assert.deepEqual(start[0],start[1])
+  await p.evaluate(()=>move('p0',0,false))
+  await p.clock.runFor(120)
+  const mid=await tips()
+  assert(mid[0][1]<start[0][1])
+  assert.deepEqual(mid[0],mid[1])
+  await p.evaluate(()=>move('p8',0,false))
+  await p.clock.runFor(100)
+  assert.deepEqual((await tips())[0],mid[0])
+  await p.evaluate(()=>penGame.leave())
 })

@@ -184,24 +184,25 @@ test('every start has to cross at least two bottlenecks on each course', () => {
   assert.equal(new Set(levels.map(l => l.name)).size, levels.length);
   assert.equal(new Set(levels.map(l => l.rows.join(''))).size, levels.length);
   for (const level of levels) {
-    const { name,rows } = level;
+    const { name } = level;
+    const { rows } = new Race(level,7);
     assert.equal(rows.length,9,name);
     assert.ok(rows.every(row => row.length === 15),name);
     const all = rows.join('');
-    assert.match(all,/^[#.1234GXIM<>^v]+$/,name);
-    for (const symbol of '1234G') assert.equal(all.split(symbol).length, 2, name);
-    for (const seat of '1234') {
+    assert.match(all,/^[#.1234567GXIM<>^v]+$/,name);
+    for (const symbol of '1234567G') assert.equal(all.split(symbol).length, 2, name);
+    for (const seat of '1234567') {
       assert.ok(route(rows,seat),name+' missing route for '+seat);
       assert.equal(route(rows,seat,1),undefined,name+' shortcut for '+seat);
     }
   }
 });
 
-test('four independent 15 Hz analogue sticks can finish every map before timeout', () => {
+for(const count of [4,5,6,7]) test(count+' independent 15 Hz analogue sticks can finish every map before timeout', () => {
   for (const level of levels) {
-    const race = new Race(level,4);
-    const paths = Array.from('1234', (seat,i) =>
-      route(level.rows, seat, Infinity, i % 2 ? [...deltas].reverse() : deltas));
+    const race = new Race(level,count);
+    const paths = Array.from('1234567'.slice(0,count), (seat,i) =>
+      route(race.rows, seat, Infinity, i % 2 ? [...deltas].reverse() : deltas));
     for (let tick = 0; tick < 15*level.secs && race.status === 'running'; tick++) {
       const hands = race.cars.map((car,i) => {
         const path = paths[i];
@@ -214,12 +215,12 @@ test('four independent 15 Hz analogue sticks can finish every map before timeout
       drive(race,4,...hands);
       for (const c of race.cars) {
         const x = Math.floor(c.x), y = Math.floor(c.y);
-        assert.notEqual(level.rows[y][x], '#');
-        if (!c.finished && level.rows[y][x] === 'X') assert.equal(race.gateOwner(x,y), c.id);
+        assert.notEqual(race.rows[y][x], '#');
+        if (!c.finished && race.rows[y][x] === 'X') assert.equal(race.gateOwner(x,y), c.id);
       }
     }
     assert.equal(race.status,'won',level.name+' '+JSON.stringify(race.cars));
-    assert.equal(race.done,4);
+    assert.equal(race.done,count);
   }
 });
 
@@ -236,5 +237,16 @@ test('minor phone drift still keeps the tutorial convoy on the straight', () => 
   const race = new Race(levels[0],4);
   const hands = [ .14, -.12, .21, -.23 ].map(y => ({ x:.97, y }));
   drive(race,480,...hands);
+  assert.equal(race.status,'won');
+});
+
+test('all seven reach the tutorial flag in order just by holding right',()=>{
+  const race = new Race(levels[0],7);
+  for (let i=0;i<900 && race.status==='running';i++){
+    race.step(1/60,Array(7).fill(right));
+    const active=race.cars.filter(c=>!c.finished);
+    for(let j=1;j<active.length;j++) assert.ok(active[j-1].x-active[j].x>.75);
+  }
+  assert.equal(race.done,7);
   assert.equal(race.status,'won');
 });

@@ -37,8 +37,8 @@ const cakeGame = (() => {
     return Array.from({length:n},(_,i)=>[.82*Math.sin(i*2*Math.PI/n),-.53*Math.cos(i*2*Math.PI/n)]);
   }
   function positionAt([dx,dy],angle,n) {
-    // Label odd seats by their clock position on the ellipse, including the two upper corners of a five-seat tray.
-    const a=angle+(n===3||n===5?Math.atan2(dy/.53,dx/.82):Math.atan2(dy,dx));
+    // Undo the ellipse stretch so adjacent handles retain distinct clock labels on large trays.
+    const a=angle+(n===3||n>=5?Math.atan2(dy/.53,dx/.82):Math.atan2(dy,dx));
     const sector=(a*2/Math.PI%4+4)%4;
     const index=n===5 && Math.abs(sector-Math.round(sector))>=1/6?Math.floor(sector)*2+1:Math.round(sector*2);
     return ['右侧','右下','下侧','左下','左侧','左上','上侧','右上'][index%8];
